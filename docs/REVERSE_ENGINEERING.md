@@ -1261,6 +1261,65 @@ relocation-equivalent, and so are `FRadixSortUpsweepCS`'s constructor (its vtabl
 no neighbour prediction left) and `ConstructCompiledInstance`, which calls it. Engine
 manifests: 26,606 entries, 17,163 exact, 9,210 relocation-equivalent, 233 partial.
 
+### Fourth batch: shader types and shader platforms (2026-11-28)
+
+**Finding it.** The 28 zeroed bytes in `FVertexFactoryType`'s constructor are read in one place:
+`cmp byte ptr [rdi + rcx + 0xb8], 0` with the platform in `rdi`, in
+`FVertexFactoryType::AddReferencedUniformBufferIncludes` (`0x015C1E20`). It sets the flag and
+passes the platform to `CacheUniformBufferIncludes` (`0x015C4830`). The other caller of that,
+with its flags at `0x100` and its cache at `0xB0`, is `FShaderType`'s (`0x015C1880`).
+`FShaderType`'s constructor (`0x015B8480`) is the ShaderCore function that links into the
+reference's `GShaderTypeList` (`0x047C39B8`, read from `FShaderType::GetOutdatedTypes`). It gives
+the member order: the cache, the 28 flags, then `SerializationHistory`. In
+`CacheUniformBufferIncludes` the map elements are `0x1D0` apart, and the new declaration goes to
+`8 + Platform * 16`: 28 `TSharedPtr<FString>`. Public 4.20 caches one declaration for all
+platforms; this is the per-platform cache it replaced (its header still declares the
+platform-taking `CacheUniformBufferIncludes`).
+
+**28 shader platforms.** Both arrays have 28 entries, and public 4.20's `SP_NumPlatforms` is 30.
+The two it adds last are Lumin's. The reference holds neither shader format name `RHI.cpp`
+registers for them (`SF_VULKAN_SM5_LUMIN`, `SF_VULKAN_ES31_LUMIN`), while it holds their
+neighbours. A probe compile shows `IsVulkanPlatform` with the Lumin bits as a bit test with
+`0x303A0000`, which our objects held five times and the reference nowhere.
+
+**What matches.** With ENGINE_DIFFERENCES #25 and #26 modelled, these equal the reference
+outside relocations:
+- both constructors;
+- both `AddReferencedUniformBufferIncludes`, which end after the `GeneratedUniformBuffers.ush`
+  append (the reference has no `PLATFORM_SUPPORTS_SRV_UB`);
+- `CacheUniformBufferIncludes`.
+
+Three are exact. The `FShaderType` constructor waits on `TSet::Emplace`, and
+`CacheUniformBufferIncludes` on `CreateUniformBufferShaderDeclaration`. That function tests the
+platform in two clusters, `{1, 6, 13}` and `{24, 25}`, and calls the generator with `false` or
+`true`. In a probe, only two `if` groups with the same body reproduce the clusters: a `switch` or
+one `||` chain compiles to one bit test, and the function then inlines into its caller. Its
+bodies still differ: the reference inlines both string assignments, while v140 merges ours into
+one call. The generator itself is older than 4.20's and is not reconstructed.
+
+**Results.** 54,484 exact (54,405 before): 67 newly placed, 15 that were relocation-equivalent,
+among them the third batch's four `GPUSort.cpp` functions. Engine manifests: 26,792 entries,
+17,242 exact, 9,317 relocation-equivalent, 233 partial.
+
+**3 regressed, all through data order.** `FExternalTextureRegistry::Get`,
+`TShadowDepthVS<2,0,1,0>::ShouldCompilePermutation` and `FVoiceModule`'s
+`FStaticallyLinkedModuleRegistrant::InitializeModule` were exact through neighbour predictions,
+and both of each one's sides now predict addresses the reference does not hold:
+- Engine unit 14's first `.bss` statics had the reference's order (`Singleton`, then
+  `EnableMultiplayerWorldOriginRebasing` at `+8`, ...) and now come in another one.
+- In Renderer unit 10 and in Voice, new neighbours are data COMDATs that several objects define:
+  `FMaterial::WritesEveryPixel`'s `CVarStencilDitheredLOD` (6 objects; the reference's one copy,
+  `0x047DE950`, is observed only by Engine unit 21's `WritesEveryPixel`), `IModuleInterface`'s vtable (96) and `L""` (281).
+
+Rebuilding with subsets of the patches pins it to one line, the
+`TSharedPtr<FString> Declaration[SP_NumPlatforms]` member. Without it, all three units have their
+earlier order; spelled `[28]`, it reorders them just the same. `TStaticArray`, the only drop-in with the
+same layout, keeps Voice's order but breaks both `AddReferencedUniformBufferIncludes`: its
+`uint32` index loses the reference's `movsxd`. The array is therefore modelled as the evidence
+shows. Skipping shared COMDATs as neighbours would not have rescued Voice or Renderer: our
+distances still count the discarded copies' sizes, the model a first-definer rule tried before
+(STATUS, 2026-11-27).
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

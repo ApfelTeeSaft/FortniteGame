@@ -262,6 +262,118 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     "Runtime/CoreUObject/Public/UObject/CoreOnline.h": {
         147: ("633b48938360", DEVIRTUALIZE),
     },
+
+    # Shader platforms and the per-platform uniform buffer cache (ENGINE_DIFFERENCES #25, #26).
+
+    # No Lumin shader platforms: the reference holds neither SF_VULKAN_SM5_LUMIN nor
+    # SF_VULKAN_ES31_LUMIN (their neighbours SF_VULKAN_SM5, SF_VULKAN_ES31_ANDROID are there),
+    # never the IsVulkanPlatform mask 0x303A0000 (bits 28 and 29) that our objects hold, and its
+    # per-platform arrays have 28 entries (below): SP_NumPlatforms is 28.
+    "Runtime/RHI/Public/RHIDefinitions.h": {
+        64: ("a5c8d81fda4f", ""),                                  # SP_VULKAN_SM5_LUMIN
+        65: ("568b8dceca64", ""),                                  # SP_VULKAN_ES3_1_LUMIN
+        67: ("88386856d97d", "\tSP_NumPlatforms\t\t\t= 28,"),
+        816: ("767f388a6adf", "\t\t|| Platform == SP_VULKAN_ES3_1_ANDROID || Platform == SP_VULKAN_PCES3_1"),
+        849: ("5226be3d461f", "\treturn Platform == SP_VULKAN_SM5 || Platform == SP_VULKAN_SM4 || Platform == SP_VULKAN_PCES3_1 || Platform == SP_VULKAN_ES3_1_ANDROID;"),
+        854: ("6b6c1a3bc393", "\treturn Platform == SP_VULKAN_SM5;"),
+        864: ("0811f09c59ac", "\treturn Platform == SP_VULKAN_PCES3_1 || Platform == SP_VULKAN_ES3_1_ANDROID;"),
+        904: ("f12992adc02b", ""),                                 # GetMaxSupportedFeatureLevel
+        924: ("438ef68a5dba", ""),
+    },
+    "Runtime/RHI/Private/RHI.cpp": {
+        624: ("e0ba02657e8b", ""),                                 # NAME_VULKAN_ES3_1_LUMIN
+        631: ("14588402f55f", ""),                                 # NAME_VULKAN_SM5_LUMIN
+        693: ("f12992adc02b", ""),                                 # LegacyShaderPlatformToShaderFormat
+        694: ("4113b9007924", ""),
+        695: ("438ef68a5dba", ""),
+        696: ("429ce6129cf2", ""),
+        735: ("56625bd4f4cc", ""),                                 # ShaderFormatToLegacyShaderPlatform
+        738: ("eb6692720a73", ""),
+    },
+    "Runtime/Engine/Private/VolumeTexture.cpp": {
+        562: ("f12992adc02b", ""),                                 # ShaderPlatformSupportsCompression
+    },
+    "Runtime/VulkanRHI/Private/VulkanRHI.cpp": {                   # PLATFORM_LUMIN(GL4) are 0 here
+        69: ("90043f569547", "\t\tGMaxRHIShaderPlatform = PLATFORM_ANDROID ? SP_VULKAN_ES3_1_ANDROID : SP_VULKAN_PCES3_1;"),
+        79: ("00ebe2179bec", "\t\tGMaxRHIShaderPlatform = SP_VULKAN_SM5;"),
+    },
+
+    # The uniform buffer declarations are cached per shader platform, as before 4.20.
+    # FCachedUniformBufferDeclaration: the reference's cache maps step 0x1D0 per element (key,
+    # 28 TSharedPtr<FString>, hash links), and CacheUniformBufferIncludes (0x015C4830) takes the
+    # platform and stores Declaration[Platform] at 8 + Platform * 16.
+    # FShaderType (constructor 0x015B8480, 0x148 bytes, ours 0x130): after GlobalListLink (0x98)
+    # come ReferencedUniformBufferStructsCache (0xB0), bool[28] bCachedUniformBufferStructDeclarations
+    # (0x100, zeroed in the constructor body) and SerializationHistory (0x120).
+    # FVertexFactoryType (constructor 0x015B8700, 0x1C8 bytes, ours 0x1B0): bool[28] at 0xB8,
+    # SerializationHistory[6] at 0xD8.
+    # AddReferencedUniformBufferIncludes (FShaderType 0x015C1880, FVertexFactoryType 0x015C1E20)
+    # test and set the flag of the platform, pass it to CacheUniformBufferIncludes and end with
+    # the GeneratedUniformBuffers.ush append: the reference has no PLATFORM_SUPPORTS_SRV_UB.
+    # CreateUniformBufferShaderDeclaration (0x015C8FD0) takes the platform and calls
+    # CreateHLSLUniformBufferDeclaration (0x015C71C0) with a third argument, false for
+    # SP_OPENGL_SM4, SP_OPENGL_SM5, SP_OPENGL_ES31_EXT, SP_OPENGL_ES3_1_ANDROID and SP_SWITCH,
+    # true otherwise, testing {1, 6, 13} and {24, 25} apart (two if groups; a switch or one ||
+    # chain is one bit test and inlines the function). What the generator does with it is not
+    # reconstructed (its templates differ
+    # from 4.20's: no PLATFORM_SUPPORTS_SRV_UB_MACRO, another PrePadding format); the parameter
+    # is accepted and unused.
+    "Runtime/ShaderCore/Public/ShaderCore.h": {
+        1025: ("9fc5725a8157", "\tTSharedPtr<FString> Declaration[SP_NumPlatforms];"),
+    },
+    "Runtime/ShaderCore/Public/Shader.h": {
+        1042: ("26d9333261ee", "\t\tfor (int32 Platform = 0; Platform < SP_NumPlatforms; Platform++) { bCachedUniformBufferStructDeclarations[Platform] = false; }"),
+        1096: ("a53122c469cb", ""),                                # moved after the cache
+        1103: ("95805f8d89b1", ""),                                # moved after the cache
+        1110: ("dee63d965496", (1110, "bool bCachedUniformBufferStructDeclarations[SP_NumPlatforms];", 1096)),
+    },
+    "Runtime/ShaderCore/Public/VertexFactory.h": {
+        219: ("26d9333261ee", "\t\tfor (int32 Platform = 0; Platform < SP_NumPlatforms; Platform++) { bCachedUniformBufferStructDeclarations[Platform] = false; }"),
+        257: ("95805f8d89b1", "\tbool bCachedUniformBufferStructDeclarations[SP_NumPlatforms];"),
+    },
+    "Runtime/ShaderCore/Public/ShaderParameters.h": {
+        160: ("16a3a893b250", "extern SHADERCORE_API void CreateUniformBufferShaderDeclaration(const TCHAR* Name,const FUniformBufferStruct& UniformBufferStruct, EShaderPlatform Platform, FString& OutDeclaration);"),
+    },
+    "Runtime/ShaderCore/Private/Shader.cpp": {
+        156: ("26d9333261ee", "\tfor (int32 Platform = 0; Platform < SP_NumPlatforms; Platform++) { bCachedUniformBufferStructDeclarations[Platform] = false; }"),
+    },
+    "Runtime/ShaderCore/Private/VertexFactory.cpp": {
+        120: ("26d9333261ee", "\tfor (int32 Platform = 0; Platform < SP_NumPlatforms; Platform++) { bCachedUniformBufferStructDeclarations[Platform] = false; }"),
+    },
+    "Runtime/ShaderCore/Private/ShaderParameters.cpp": {
+        91: ("e77a8a41fc3d", "\tCreateUniformBufferShaderDeclaration(ParameterName, Struct, Platform, Declaration);"),
+        290: ("b7481f9622e0", "static FString CreateHLSLUniformBufferDeclaration(const TCHAR* Name,const FUniformBufferStruct& UniformBufferStruct, bool bFNPlatformOption)"),
+        328: ("e94a4a9019a2", "SHADERCORE_API void CreateUniformBufferShaderDeclaration(const TCHAR* Name,const FUniformBufferStruct& UniformBufferStruct, EShaderPlatform Platform, FString& OutDeclaration)"),
+        330: ("18dfa28597b4", "\tif (Platform == SP_OPENGL_SM4 || Platform == SP_OPENGL_SM5 || Platform == SP_OPENGL_ES31_EXT) { OutDeclaration = CreateHLSLUniformBufferDeclaration(Name, UniformBufferStruct, false); } else if (Platform == SP_OPENGL_ES3_1_ANDROID || Platform == SP_SWITCH) { OutDeclaration = CreateHLSLUniformBufferDeclaration(Name, UniformBufferStruct, false); } else { OutDeclaration = CreateHLSLUniformBufferDeclaration(Name, UniformBufferStruct, true); }"),
+        333: ("343fe81a2fda", "SHADERCORE_API void CacheUniformBufferIncludes(TMap<const TCHAR*,FCachedUniformBufferDeclaration>& Cache, EShaderPlatform Platform)"),
+        338: ("35c519fb48d0", "\t\tcheck(BufferDeclaration.Declaration[Platform].Get() == NULL);"),
+        345: ("f8766db2211e", "\t\t\t\tCreateUniformBufferShaderDeclaration(StructIt->GetShaderVariableName(), **StructIt, Platform, *NewDeclaration);"),
+        347: ("68cd7eae472b", "\t\t\t\tBufferDeclaration.Declaration[Platform] = MakeShareable(NewDeclaration);"),
+        # FShaderType::AddReferencedUniformBufferIncludes
+        357: ("53ba54755bc1", "\tif (!bCachedUniformBufferStructDeclarations[Platform])"),
+        359: ("af25a7bc118c", "\t\tCacheUniformBufferIncludes(ReferencedUniformBufferStructsCache, Platform);"),
+        360: ("0b2a044692bc", "\t\tbCachedUniformBufferStructDeclarations[Platform] = true;"),
+        367: ("42dd61c385dd", "\t\tcheck(It.Value().Declaration[Platform].Get() != NULL);"),
+        368: ("b301a94bd3c9", "\t\tcheck(!It.Value().Declaration[Platform].Get()->IsEmpty());"),
+        372: ("875da62cbe0f", "\t\t\tIt.Value().Declaration[Platform]"),
+        387: ("5ccbe762da82", ""),                                 # no PLATFORM_SUPPORTS_SRV_UB
+        388: ("b6db450779a1", ""),
+        389: ("60ba4b2daa4e", ""),
+        390: ("634293dfbf57", ""),
+        391: ("c2b7df6201fd", ""),
+        # FVertexFactoryType::AddReferencedUniformBufferIncludes
+        477: ("53ba54755bc1", "\tif (!bCachedUniformBufferStructDeclarations[Platform])"),
+        479: ("af25a7bc118c", "\t\tCacheUniformBufferIncludes(ReferencedUniformBufferStructsCache, Platform);"),
+        480: ("0b2a044692bc", "\t\tbCachedUniformBufferStructDeclarations[Platform] = true;"),
+        487: ("42dd61c385dd", "\t\tcheck(It.Value().Declaration[Platform].Get() != NULL);"),
+        488: ("b301a94bd3c9", "\t\tcheck(!It.Value().Declaration[Platform].Get()->IsEmpty());"),
+        492: ("875da62cbe0f", "\t\t\tIt.Value().Declaration[Platform]"),
+        507: ("5ccbe762da82", ""),                                 # no PLATFORM_SUPPORTS_SRV_UB
+        508: ("b6db450779a1", ""),
+        509: ("60ba4b2daa4e", ""),
+        510: ("634293dfbf57", ""),
+        511: ("c2b7df6201fd", ""),
+    },
 }
 
 
