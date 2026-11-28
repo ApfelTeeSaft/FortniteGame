@@ -1067,6 +1067,21 @@ def test_engine_layout() -> None:
             f = Path(tmp) / "Y.h"
             f.write_bytes(b"\xef\xbb\xbf#pragma once\r\nint a;\r\n")
             assert L.mirrored_file(f) == f.read_bytes()       # not patched: copied as it is
+        # A patched Private header makes its Private directory a root. The module's .cpp files
+        # there are overlaid with their own numbers, and their quote includes name the mirror.
+        import overlay as O
+        L.PATCHES = {"Runtime/D3D11RHI/Private/D3D11RHIPrivate.h": {1: (L.line_hash("x"), "y")}}
+        assert L.roots() == ["Runtime/D3D11RHI/Private"]
+        assert L.mirrored_root("Runtime\\D3D11RHI\\Private\\Windows") == "Runtime/D3D11RHI/Private"
+        cpp = L.T.ENGINE_SOURCE / "Runtime" / "D3D11RHI" / "Private" / "D3D11RHI.cpp"
+        assert O.final_numbering({})(0, cpp) == (1, [], O.original_file(cpp))
+        assert O.final_numbering({})(0, L.T.ENGINE_SOURCE / "Runtime" / "Core" / "Private" / "X.cpp") is None
+        L.PATCHES = {"Runtime/A/Inc/Z.h": {1: (L.line_hash("x"), "y")}}
+        try:
+            L.roots()
+            raise AssertionError("a header outside Public, Classes and Private was given a root")
+        except SystemExit:
+            pass
     finally:
         L.PATCHES = saved
     print("engine layout: ok")

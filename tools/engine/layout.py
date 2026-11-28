@@ -16,6 +16,11 @@ The whole root is copied because MSVC looks up a quote include in the including 
 physical directory and those of the files that included it before the /I paths: a single
 copied file would still find its neighbours, and they theirs, in the original tree. build.py
 passes /showIncludes and fails a unit that opens an original file of a mirrored root.
+A root is a module's Public or Classes directory, or its Private directory for a patched
+private header (D3D11's and D3D12's FDynamicRHI). The module's own .cpp files lie in a
+Private root and would find its original headers beside them, so tools/engine/overlay.py
+compiles each of them through an overlay (its own line numbers and __FILE__) whose quote
+includes name the mirror's copies.
 
 The copies carry no #line directive. A copied header's __FILE__ is therefore its path in the
 mirror (it reaches objects only through PURE_VIRTUAL stubs and the like, whose literal the
@@ -374,6 +379,59 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         510: ("634293dfbf57", ""),
         511: ("c2b7df6201fd", ""),
     },
+
+    # FDynamicRHI (ENGINE_DIFFERENCES #24): the reference's FD3D11DynamicRHI vtable (0x03546020)
+    # has 202 slots, ours 217. Aligned by placed functions and by the slot each *_RenderThread
+    # wrapper calls, the 15 absent are 4.20 additions: GPU fences, staging buffers, pipeline
+    # binary libraries, index-buffer UAVs (and their _RenderThread wrapper), the multi-GPU
+    # contexts (WITH_MGPU), timer calibration, and five _RenderThread wrappers. They become
+    # non-virtual, with the overrides of the compiled RHIs; D3D11's and D3D12's are in Private
+    # headers, mirrored as roots of their own (roots()).
+    "Runtime/RHI/Public/DynamicRHI.h": {
+        213: ("793627a6fc93", DEVIRTUALIZE),                       # RHICreateGPUFence
+        218: ("71452440049d", DEVIRTUALIZE),                       # RHICreateStagingBuffer
+        253: ("f28ffc0fcd6c", DEVIRTUALIZE),                       # ...PipelineState(..., PipelineBinary)
+        258: ("0efcb4895f87", DEVIRTUALIZE),
+        324: ("84a1896952c8", NONVIRTUAL),                         # RHICreateUnorderedAccessView(IndexBuffer)
+        888: ("8828765a25e6", DEVIRTUALIZE),                       # the FRHIGPUMask overloads
+        889: ("6b153cf320cc", DEVIRTUALIZE),
+        890: ("49b0266e2903", DEVIRTUALIZE),
+        937: ("0b1d35c45c41", DEVIRTUALIZE),                       # RHICreateShaderLibrary_RenderThread
+        938: ("c9571100d5c6", DEVIRTUALIZE),                       # RHICreateTextureReference_RenderThread
+        946: ("e52d55c7e7bf", DEVIRTUALIZE),                       # RHICreateUnorderedAccessView_RenderThread(IndexBuffer)
+        960: ("6dfd19f195f5", DEVIRTUALIZE),                       # RHILock/UnlockTextureCubeFace_RenderThread
+        961: ("6f306ea3c42f", DEVIRTUALIZE),
+        970: ("896ac16a797c", DEVIRTUALIZE),                       # RHIReadSurfaceFloatData_RenderThread
+        990: ("b22df11a2982", DEVIRTUALIZE),                       # RHICalibrateTimers
+    },
+    "Runtime/Windows/D3D11RHI/Private/D3D11RHIPrivate.h": {
+        379: ("229ba4e30a18", NONVIRTUAL),
+        447: ("97e86ff7dfaf", NONVIRTUAL),
+        448: ("b8c481d81021", NONVIRTUAL),
+        575: ("7ee9f3cad4a7", NONVIRTUAL),
+    },
+    "Runtime/D3D12RHI/Private/D3D12RHIPrivate.h": {
+        254: ("229ba4e30a18", NONVIRTUAL),
+        324: ("58a8ccc6e1f7", NONVIRTUAL),
+        325: ("71289a8d59a4", NONVIRTUAL),
+        326: ("f16af2266558", NONVIRTUAL),
+        419: ("7ee9f3cad4a7", NONVIRTUAL),
+    },
+    "Runtime/OpenGLDrv/Public/OpenGLDrv.h": {
+        365: ("229ba4e30a18", NONVIRTUAL),
+        734: ("ba3fde025fd6", NONVIRTUAL),
+        735: ("3b287b381026", NONVIRTUAL),
+        767: ("07ebfc4a9478", NONVIRTUAL),
+        949: ("f2e61d0c7673", NONVIRTUAL),
+    },
+    "Runtime/VulkanRHI/Public/VulkanDynamicRHI.h": {
+        65: ("229ba4e30a18", NONVIRTUAL),
+        222: ("07ebfc4a9478", NONVIRTUAL),
+        338: ("7ee9f3cad4a7", NONVIRTUAL),
+    },
+    "Runtime/NullDrv/Public/NullRHI.h": {
+        199: ("0ad8584e0d8a", NONVIRTUAL),
+    },
 }
 
 
@@ -425,13 +483,17 @@ def engine_rel(path: Path) -> str | None:
 
 
 def roots() -> list[str]:
-    """The include roots that hold a patched header (their module's Public or Classes
-    directory)."""
+    """The include roots that hold a patched header (their module's Public, Classes or Private
+    directory). A Private root is no include root of other modules, but its own .cpp files
+    find its headers beside them; tools/engine/overlay.py compiles every .cpp under a mirrored
+    root through an overlay whose quote includes name the mirror."""
     out = []
     for rel in PATCHES:
         if Path(rel).suffix in HEADER_SUFFIXES:
             parts = rel.split("/")
-            at = next(i for i, p in enumerate(parts) if p in ("Public", "Classes"))
+            at = next((i for i, p in enumerate(parts) if p in ("Public", "Classes", "Private")), None)
+            if at is None:
+                raise SystemExit(f"layout patch {rel}: no Public, Classes or Private directory to mirror")
             root = "/".join(parts[:at + 1])
             if root not in out:
                 out.append(root)

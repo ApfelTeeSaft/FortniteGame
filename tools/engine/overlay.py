@@ -16,7 +16,9 @@ copy of a .cpp, placed under FortniteGameCode/Build/Engine/, with
 
 An overlay also carries the line patches of tools/engine/layout.py (whole lines replaced one
 for one, where Fortnite's engine declares a class differently); a patched file with no
-renumbering is overlaid with its own numbers and name.
+renumbering is overlaid with its own numbers and name, and so is every .cpp under a mirrored
+root (a module's patched Private directory), whose quote includes then name the mirror's
+copies of that root's headers.
 
 The directives change only numbering and the presumed file name, not the code. A directive is
 placed only where it cannot fall inside a macro's arguments, a comment, a string or a
@@ -194,6 +196,8 @@ def overlay_text(src: Path, text: str, first: int, inserts: list[tuple[int, int]
     def absolute(m):
         target = src.parent / m.group(2)
         if target.is_file():
+            if layout.mirrored_root(target):    # a patched Private root's header: the mirror's copy
+                return f'{m.group(1)}"{os.path.normpath(str(layout.mirror_path(target)))}"'
             return f'{m.group(1)}"{os.path.normpath(str(target))}"'
         return m.group(0)
     lines = text.split("\n")
@@ -241,8 +245,9 @@ def overlay_unit(unit: Path, out_root: Path, module: str, numbering) -> tuple[Pa
         if not dst.exists() or dst.read_bytes() != data.encode("utf-8", errors="surrogateescape"):
             dst.write_bytes(data.encode("utf-8", errors="surrogateescape"))
         files.append(dst)
-        if src.parent not in dirs:
-            dirs.append(src.parent)
+        d = layout.mirror_path(src.parent) if layout.mirrored_root(src.parent) else src.parent
+        if d not in dirs:
+            dirs.append(d)
         return dst
 
     if not unit.name.startswith("Module."):
@@ -276,8 +281,9 @@ def load_lines() -> dict[str, list[tuple[int, int]]]:
 
 def final_numbering(lines: dict[str, list[tuple[int, int]]]):
     """numbering() for build.py: the recovered original line numbers, for the files whose
-    numbers differ, and the files tools/engine/layout.py patches with their own numbers; the
-    others are compiled as they are."""
+    numbers differ, and with their own numbers the files tools/engine/layout.py patches and
+    those under a mirrored root (a patched Private directory: their quote includes must name
+    the mirror); the others are compiled as they are."""
     cache: dict = {}
 
     def numbering(index: int, src: Path):
@@ -288,7 +294,7 @@ def final_numbering(lines: dict[str, list[tuple[int, int]]]):
                 first, inserts, _ = plan(lines[rel], read_source(src))
                 if first != 1 or inserts:
                     cache[rel] = (first, inserts, original_file(src))
-            if cache[rel] is None and layout.engine_rel(src) in layout.PATCHES:
+            if cache[rel] is None and (layout.engine_rel(src) in layout.PATCHES or layout.mirrored_root(src)):
                 cache[rel] = (1, [], original_file(src))
         return cache[rel]
     return numbering

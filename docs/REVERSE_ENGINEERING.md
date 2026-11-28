@@ -1320,6 +1320,53 @@ shows. Skipping shared COMDATs as neighbours would not have rescued Voice or Ren
 distances still count the discarded copies' sizes, the model a first-definer rule tried before
 (STATUS, 2026-11-27).
 
+### Fifth batch: `FDynamicRHI` (2026-11-28)
+
+**What is modelled.** The third batch identified the 15 virtuals the reference's `FDynamicRHI`
+lacks (ENGINE_DIFFERENCES #24). They become non-virtual in `DynamicRHI.h`, together with the
+overrides of the five compiled RHIs:
+- D3D11 and D3D12, declared in `Private` headers;
+- OpenGL, Vulkan and Null, declared in `Public` ones.
+
+The three `FRHIGPUMask` overloads are virtual only under `WITH_MGPU`, which is 1 on desktop. They
+are made non-virtual and `WITH_MGPU` is kept, since it reaches much further than the vtable.
+
+**Private roots.** A `Private` header is found by quote include from the `.cpp` files beside it.
+A copy elsewhere is therefore never reached. `layout.roots()` now also makes a module's
+`Private` directory a mirrored root when one of its headers is patched. The response files'
+`/I` of it (`D3D11RHI/Private` and `Private/Windows`, `D3D12RHI/Private`) then name the mirror,
+like a `Public` root's, and `build.py`'s `/showIncludes` check covers it. Every `.cpp` under such
+a root compiles through an overlay with its own line numbers and `__FILE__`. The overlay's
+quote includes are rewritten to the mirror's copies (`overlay.overlay_text`), and its extra
+search directory is the mirrored one. Both modules' sources all lie under `Private`, and no
+unit opened an original file of either root.
+
+**Check.** Our `FD3D11DynamicRHI` vtable has the reference's 202 slots (`0x03546020`). Of
+them, 67 hold placed functions, all at the reference's addresses. Before the build,
+the old manifests placed one slot elsewhere: our `RHICreateUnorderedAccessView_RenderThread`
+(vertex buffer) at `0x01A2DDD0`, which is the reference's slot 170. With the 15 extra slots, its
+call offset was another wrapper's, so the two bodies were byte-identical. After the cycle that
+address, and `0x01A2DD40` with it, belong to `RHICreateShaderResourceView_RenderThread`
+overloads.
+
+**Results.** 54,566 exact (54,484 before): 66 newly placed and 17 that were
+relocation-equivalent. The RHI module has 124 exact functions, 93 before. Engine manifests:
+27,051 entries, 17,324 exact, 9,493 relocation-equivalent, 234 partial. One
+relocation-equivalent function became partial: the body at `0x01A35820`, attributed to
+`FVertexBuffer::~FVertexBuffer`, stores a vtable that other functions now place elsewhere, so
+it belongs to another class with the same code.
+
+**1 regressed.** `UDeveloperSettings::GetCategoryName`'s statics were predicted from their
+left neighbours, `GetContainerName`'s (a run of 8, correct). The newly placed
+`FDistanceFieldVolumeTextureAtlas::InitializeIfNeeded` observes a right run of 12 that is 8 bytes
+off: between the two, our unit holds `UDeviceProfileManager::Get`'s `bEntered` and two guards of
+`UDialogueWave::BuildRecordedAudioFilename`, which the reference does not have there. The
+longer run wins, as the rule says. On this cycle's logged disagreements, on fields where the
+longer run decided and the reference holds one side, it was right 1,708 times and wrong 661.
+Where it and the nearer side differ, the nearer side was right 439 times and the longer run
+338. No simple criterion over distance and run length separates them cleanly (for example,
+an adjacent shorter side with a run of 2 is still wrong more often), so the rule is unchanged.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is
