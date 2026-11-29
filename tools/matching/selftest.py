@@ -1130,6 +1130,21 @@ def test_engine_lines() -> None:
     print("engine lines: ok")
 
 
+def test_engine_definitions() -> None:
+    """tools/engine/build.py: a project definition replaces UBT's; one UBT does not write goes
+    before the wrapper's first definition, ahead of its includes; the reference's target keeps
+    native delegates inline."""
+    sys.path.insert(0, str(REPO_ROOT / "tools" / "engine"))
+    import build as Bld
+    import ue_target as UT
+    src = "// PCH\n#define A 1\n#define B 0\n#include \"X.h\"\n"
+    got = Bld.apply_definitions(src, {"B": "1", "C": "0"})
+    assert got == "// PCH\n#define C 0\n#define A 1\n#define B 1\n#include \"X.h\"\n", got
+    assert Bld.apply_definitions("x\r\n#define A 1\r\n", {"C": "0"}) == "x\r\n#define C 0\r\n#define A 1\r\n"
+    assert UT.PROJECT_DEFINITIONS["USE_SMALL_DELEGATES"] == UT.PROJECT_DEFINITIONS["USE_SMALL_MULTICAST_DELEGATES"] == "0"
+    print("engine definitions: ok")
+
+
 def test_engine_layout() -> None:
     """tools/engine/layout.py: line patches replace one line for one and refuse a line that
     changed; include roots and their ancestors map into the mirror; a mirrored file without
@@ -1237,6 +1252,7 @@ def main() -> int:
     test_locate()
     test_engine_map()
     test_engine_lines()
+    test_engine_definitions()
     test_engine_layout()
     test_known_pointers()
     test_native_array_runs()

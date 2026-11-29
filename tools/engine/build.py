@@ -88,13 +88,28 @@ def cl_path(env: dict) -> str:
     return exe
 
 
+def apply_definitions(src: str, overrides: dict) -> str:
+    """A wrapper header's text with the project's definitions: each UBT writes is replaced; one
+    UBT does not write (its default is an engine header's #ifndef, such as CoreDefines.h's
+    delegate storage) is placed before the wrapper's first definition, ahead of every include."""
+    missing = []
+    for k, v in overrides.items():
+        src, n = re.subn(rf"^#define {re.escape(k)} .*$", f"#define {k} {v}", src, flags=re.M)
+        if not n:
+            missing.append(f"#define {k} {v}")
+    if missing:
+        nl = "\r\n" if "\r\n" in src else "\n"
+        m = re.search(r"^#define ", src, flags=re.M)
+        at = m.start() if m else 0
+        src = src[:at] + nl.join(missing) + nl + src[at:]
+    return src
+
+
 def wrapper_copy(path: Path, overrides: dict, mirrored: bool = False) -> Path:
     """A force-included wrapper header with the project's definitions applied. Its own
     includes are absolute, so the copy works from anywhere; with mirrored, those in a root
     tools/engine/layout.py mirrors name the mirror's copy."""
-    src = path.read_text(encoding="utf-8", errors="replace")
-    for k, v in overrides.items():
-        src, n = re.subn(rf"^#define {re.escape(k)} .*$", f"#define {k} {v}", src, flags=re.M)
+    src = apply_definitions(path.read_text(encoding="utf-8", errors="replace"), overrides)
     if mirrored:
         def mirror(m):
             return f'{m.group(1)}"{layout.mirror_path(m.group(2))}"' if layout.mirrored_root(m.group(2)) else m.group(0)

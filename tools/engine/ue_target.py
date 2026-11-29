@@ -46,7 +46,13 @@ UBT_CONFIG_XML = """<?xml version="1.0" encoding="utf-8" ?>
 # Where the reference's target differs from UE4Game's. Measured on Core (tools/engine/build.py,
 # then the locator): with logging in shipping 3,884 compiled functions locate uniquely instead of
 # 3,803 (+53 KB); with checks in shipping only 2,819. Fortnite's shipping client logs.
-PROJECT_DEFINITIONS = {"USE_LOGGING_IN_SHIPPING": "1"}
+# Native delegates keep their instance inline, as before 4.20 made heap storage the default
+# (ENGINE_DIFFERENCES #29): the reference's USceneComponent is 0x290 bytes (its
+# GetPrivateStaticClass, 0x024C64B0), ours 0x238, and its constructor (0x01F2B360) initializes
+# TransformUpdated at 0x260, 0x270 and 0x280 where ours does at 0x220, 0x228 and 0x230. With
+# both set to 0 our constructor equals it apart from relocations.
+PROJECT_DEFINITIONS = {"USE_LOGGING_IN_SHIPPING": "1", "USE_SMALL_DELEGATES": "0",
+                       "USE_SMALL_MULTICAST_DELEGATES": "0"}
 
 
 def export(force: bool = False) -> Path:

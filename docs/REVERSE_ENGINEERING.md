@@ -1549,6 +1549,79 @@ checks and `IntersectLightRay`. Nothing regressed. Three remain:
   `TSlateElementPS<2,0,1>`'s vtable. That vtable's destructor and `Serialize` are exact only under
   other classes' ICF-folded names, which the manifests do not link to ours.
 
+### Eighth batch: inline delegate storage (2026-11-29)
+
+**Finding it.** The survey (`nearmiss.py --survey`) now ranks `UPrimitiveComponent`'s family
+first: its subclasses' members 0x100 later from `0x560` (over 1,000 accesses), its own 0x58 later.
+Its property records (the scratch tool of the sixth batch) and those of `UCameraComponent`,
+`USpringArmComponent` and `UArrowComponent` put every member after `USceneComponent` 0x58
+later. Yet `USceneComponent`'s own records all match ours, the last at `0x200`
+(`PhysicsVolumeChangedDelegate`). Its `GetPrivateStaticClass` (`0x024C64B0`) registers `0x290`
+bytes, ours `0x238`. Its constructor (`0x01F2B360`, tail-called by
+`InternalConstructor<USceneComponent>`) equals ours except for `TransformUpdated`, a native
+multicast delegate. It sets the invocation list's pointer, count and compaction threshold at
+`0x260`, `0x270` and `0x280`, ours at `0x220`, `0x228` and `0x230`. That is 64 uninitialized
+bytes first and 16-byte steps after: an invocation list with one inline `FDelegateBase` of 0x40
+bytes, which holds 32 bytes of the delegate instance inline in 16-byte aligned blocks. 4.20 made
+heap storage the default (`CoreDefines.h`: `USE_SMALL_DELEGATES` and
+`USE_SMALL_MULTICAST_DELEGATES`, both 1, overridable by a target). Compiled with both 0, the
+constructor equals the reference apart from relocations. `/d1reportSingleClassLayout` then
+puts `UPrimitiveComponent`'s members from `MinDrawDistance` to `BodyInstance` where its records do
+(`0x298`–`0x310`). It also gives `FBodyInstance` 0x1E0 bytes, ours before 0x158.
+
+**Modelled** (ENGINE_DIFFERENCES #29) as target definitions: `ue_target.PROJECT_DEFINITIONS`
+sets both to 0. `build.py` writes a definition UBT does not write before the wrapper header's
+first one, ahead of its includes (`apply_definitions`, `selftest.py`).
+
+**Results.** 56,583 exact (54,966 before), 1,617 more. `map.py` places 29,771 engine functions
+(27,528 before), and 19,340 of them are exact (17,724 before). The largest gains are in Engine
+(+684), Slate (+246), AIModule (+175), Core (+112), UMG (+77), AppFramework (+58),
+NavigationSystem (+54) and BuildPatchServices (+40). MediaAssets and Sockets lose one each.
+
+**28 regressed.**
+- 18 deleting destructors of `TIntrusiveReferenceController<T>` (`MakeShared`'s control block),
+  17 for Slate widgets, one for `FMediaPlayerFacade`. Each deletes `sizeof(T)` plus the block's
+  header. With inline delegates our widgets are larger, for example `SEditableText`'s block
+  `0xA80` bytes where the reference body that matched it deletes `0x4B0`. These bodies are other
+  classes' destructors with the same code, equal to ours only while our widgets had the heap
+  delegates' sizes. 11 of the 18 are now exact elsewhere, where the reference deletes the new
+  size (`SEditableText`'s at `0x006D6580`). The other 7 are not placed.
+- `FNullHttpRequest::SetContentAsString`: the reference reads its payload at `0x68`, ours now at
+  `0x100`, behind `FHttpRequestImpl`'s three inline delegates. The class's other subclasses read
+  their members behind inline delegates (`FCurlHttpRequest::GetVerb` and
+  `FHttpRequestWinInet::GetVerb` are newly exact), but the fork's `FNullHttpRequest` is laid out
+  otherwise. Its vtable (`0x036303B0`) has its URL getter read `Url` at `0x28`, and the two delegate
+  accessors return `this + 0x80` and `this + 0xC0`: two inline delegates after the payload. The
+  slot where 4.20 has `OnHeaderReceived` holds `CancelRequest`. At HEAD the payload's offset
+  equalled ours by chance. Modelling it means modelling the fork's HTTP request classes: not done
+  here.
+- 9 now relocation-equivalent, each one data field. Statics that hold a delegate are larger now
+  (a multicast delegate 0x70 bytes, before 0x18), and the fields' neighbours decide differently:
+  - the singletons of `FThreadHeartBeat` and `FExternalTextureRegistry`;
+  - `TCppStructOps<FBox2D>`'s vtable (`Box2D_Ops`' initializer);
+  - literals of `UAISystemBase::GetAISystemModuleName` and `ISocketSubsystem::ShutdownAllSystems`;
+  - `FDirectionalLightSceneProxy::GetShadowTransitionScale`'s statics;
+  - two render-command tasks' vtables (`TGraphTask<...>::ExecuteTask`);
+  - and `ULocalLightComponent::execGetUnitsConversionFactor`: no matched function corroborates
+    its call to `GetUnitsConversionFactor` any more.
+
+  Rules tried for these, scored on this run's section-relative log, all trade regressions
+  rather than remove them:
+  - the nearer side before the longer run: 1,895 of the logged fields right against 1,712. It
+    loses 175 fields, 24 of them in exact entries;
+  - run length per item: 1,908 right. It loses 38 fields, 5 of them in exact entries, and fixes
+    2 of the 9;
+  - the shared-copy tie-break in `.rdata` too: 10 fields gained, 7 lost. It fixes 2 of the 9 and
+    breaks 3 exact entries.
+
+  The comparator is unchanged.
+
+**Measured, not modelled.** In `UPrimitiveComponent`, with inline delegates, the bitfields after
+`bNeverDistanceCull` sit one bit lower in the reference. One of our four texture-streaming flags
+(`bAttachedToStreamingManagerAsStatic` to `bIgnoreStreamingManagerUpdate`) is not there, so
+`bHasCustomNavigableGeometry` lies one byte earlier. `OnComponentHit` is at `0x510`, ours `0x4F0`:
+`FBodyInstance` is 0x20 bytes larger still.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is
