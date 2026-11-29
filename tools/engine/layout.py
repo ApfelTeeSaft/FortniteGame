@@ -509,6 +509,68 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         1273: ("7e86befb1e88", "\t\tCleanupArray[ObjectIndex]->FinishCleanup();"),
         1302: ("7e86befb1e88", "\t\tCleanupArray[ObjectIndex]->FinishCleanup();"),
     },
+
+    # FBodyInstance (ENGINE_DIFFERENCES #30), 0x200 bytes where ours is 0x1E0. Measured from the
+    # reference's constructor (0x021B1020, which its TCppStructOps' Construct jumps to), its
+    # destructor, its property records and FBodyInstance's near misses:
+    # - Scale3D, CollisionProfileName and CollisionResponses follow ObjectType (0x0C, 0x18,
+    #   0x20); MaskFilter, CollisionEnabled, CurrentSceneState, SleepFamily, DOFMode and the
+    #   bitfields follow them (0x50-0x57). The bitfields are 4.20's without bContactModification,
+    #   the two bHACK_ bits (the reference holds no "p.EnableDynamicPerBodyFilterHacks", the CVar
+    #   that guards them), bInterpolateWhenSubStepping (no property record, no name) and
+    #   bPendingCollisionProfileSetup (FBodyInstance::SetObjectType, 0x021CB8B0, clears no bit
+    #   when it invalidates the profile): bHasSharedShapes is bit 5 of 0x57
+    #   (GetAllShapes_AssumesLocked);
+    # - two pointer-sized members the constructor zeroes and the destructor does not free lie
+    #   after CharDebugName (0x100, 0x108; placeholders), then VelocitySolverIterationCount (0x110,
+    #   its record), OwnerComponent (0x114) and BodySetup (0x11C);
+    # - the constructor sets neither bOverrideMaxAngularVelocity nor bHasSharedShapes.
+    # What used the absent members goes: the deferred profile setup, contact modification,
+    # substep interpolation and the per-body filter hacks.
+    "Runtime/Engine/Classes/PhysicsEngine/BodyInstance.h": {
+        203: ("a404857801a8", (203, "public:", 360, "private:", 375, 379)),
+        243: ("cb23d7788f44", ""),
+        330: ("2aa9e5b88be9", ""),
+        332: ("6e1cf7f3603d", ""),
+        350: ("642d942dcd30", ""),
+        351: ("6b63b1e90903", ""),
+        354: ("07fb98bb18da", ""),
+        360: ("b83641ffd6c5", ""),
+        375: ("153f849a2c85", ""),
+        379: ("98c2fcdeaf6a", ""),
+        395: ("4615284c190b", "\tvoid UpdateInterpolateWhenSubStepping() {}"),
+        400: ("b2d7336c78e5", "\tbool ShouldInterpolateWhenSubStepping() const { return true; }"),
+        498: ("ea4b2e95ae9f", ""),
+        512: ("2b87749de7f2", (512, "void* FNLayout_BodyInstance100; void* FNLayout_BodyInstance108;")),
+        516: ("d4fc214a005e", (498, 516)),
+        803: ("3754b73ae72b", "\tvoid SetContactModification(bool bNewContactModification) {}"),
+        1081: ("4c2cd816095f", "\tvoid ApplyDeferredCollisionProfileName() {}"),
+    },
+    "Runtime/Engine/Private/PhysicsEngine/BodyInstance.cpp": {
+        63: ("47ac523bb4c5", Blank(69)),                              # CVarEnableDynamicPerBodyFilterHacks
+        471: ("31c1b3ff4a8c", ""),
+        475: ("ab23c71d04fe", ""),
+        476: ("3782c8d71290", ""),
+        477: ("76a051c88e0d", ""),
+        500: ("d48355867746", (500, ", FNLayout_BodyInstance100(nullptr), FNLayout_BodyInstance108(nullptr)")),
+        646: ("b6147e27fda3", ""),
+        684: ("ba6f2285acc4", Blank(691)),                             # ApplyDeferredCollisionProfileName
+        697: ("95d153ae08c3", ""),
+        707: ("c188c5157670", "\tif (GetCollisionProfileName() != InCollisionProfileName)"),
+        715: ("b6147e27fda3", ""),
+        814: ("b6147e27fda3", ""),
+        991: ("6875365ac49b", "\t\t\tbool bUseContactModification = false;"),
+        1173: ("74ab112308d5", "\t\tif (false)"),
+        1197: ("9a654cfde11a", "\t\tif (false)"),
+        3779: ("b7bcfc18ff82", Blank(3786)),                           # SetContactModification
+        4724: ("44db15465d65", "\tbool bUseContactModification = false;"),
+        5001: ("6265d7122f46", Blank(5026)),                           # UpdateInterpolateWhenSubStepping
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
+        243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
+        549: ("61019771839b", Blank(559)),
+        883: ("a4ecf305a195", ""),
+    },
 }
 
 

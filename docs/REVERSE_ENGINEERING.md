@@ -1620,7 +1620,76 @@ NavigationSystem (+54) and BuildPatchServices (+40). MediaAssets and Sockets los
 `bNeverDistanceCull` sit one bit lower in the reference. One of our four texture-streaming flags
 (`bAttachedToStreamingManagerAsStatic` to `bIgnoreStreamingManagerUpdate`) is not there, so
 `bHasCustomNavigableGeometry` lies one byte earlier. `OnComponentHit` is at `0x510`, ours `0x4F0`:
-`FBodyInstance` is 0x20 bytes larger still.
+`FBodyInstance` is 0x20 bytes larger still (the ninth batch).
+
+### Ninth batch: `FBodyInstance` (2026-11-29)
+
+**Finding it.** With inline delegates the survey's largest family is `UPrimitiveComponent`'s
+subclasses, whose members are 0x20 later in the reference from `0x640` on (about 1,100 accesses).
+`FBodyInstance` (from `0x310`) ends at `0x4F0` in ours and `0x510` in the reference.
+
+**Measuring it.** Five sources:
+- the reference's constructor (`0x021B1020`, which `TCppStructOps<FBodyInstance>::Construct`
+  jumps to) and destructor (`0x00569AB0`, through the ops' `Destruct`);
+- its property records (the scratch tool);
+- an operand-by-operand diff of its unplaced functions' near misses (`nearmiss.py Engine`);
+- `FBodyInstance::SetObjectType` (`0x021CB8B0`);
+- `UPrimitiveComponent::SetCollisionProfileName` (`0x02222390`), found through its vtable slot.
+
+What they show:
+- `Scale3D` (`0x0C`), `CollisionProfileName` (`0x18`) and `CollisionResponses` (`0x20`) follow
+  `ObjectType`. The enums come after them, at `0x50`–`0x54`: `MaskFilter`, `CollisionEnabled`,
+  `CurrentSceneState` (`TermBody` clears `0x52`), `SleepFamily` and `DOFMode`. The bitfields
+  follow at `0x55`–`0x57`;
+- the bitfields are 4.20's without five, and `bHasSharedShapes` is bit 5 of `0x57`
+  (`GetAllShapes_AssumesLocked`):
+  - `bContactModification`: the bits after `bNotifyRigidBodyCollision` are one lower;
+  - the two `bHACK_` bits: the image holds no `p.EnableDynamicPerBodyFilterHacks`, the console
+    variable that guards them;
+  - `bInterpolateWhenSubStepping`: no property record, and no name anywhere;
+  - `bPendingCollisionProfileSetup`: `SetObjectType` resets the profile without clearing it,
+    and `SetCollisionProfileName` has no deferred branch;
+- after `PositionSolverIterationCount` come the PhysX pointers and `CharDebugName` at their
+  4.20 offsets. Then come two pointer-sized members that the constructor zeroes and the
+  destructor does not free (`0x100`, `0x108`), then `VelocitySolverIterationCount` (`0x110`),
+  `OwnerComponent` (`0x114`) and `BodySetup` (`0x11C`). The delegates follow 16-aligned (`0x130`,
+  `0x170`), then `PhysxUserData` and `ShapeToBodiesMap` (`0x1F0`): 0x200 bytes;
+- the constructor sets neither `bOverrideMaxAngularVelocity` nor `bHasSharedShapes`.
+
+**Modelled** (ENGINE_DIFFERENCES #30):
+- the order;
+- two placeholder pointers (`FNLayout_BodyInstance100`, `FNLayout_BodyInstance108`),
+  initialized to null;
+- the five bits removed, with the code that used them:
+  - the console variable goes;
+  - the two hack conditions become `false`;
+  - contact modification is always off;
+  - `SetContactModification`, `UpdateInterpolateWhenSubStepping` and
+    `ApplyDeferredCollisionProfileName` become empty inline functions, so their callers lose
+    the calls;
+  - `ShouldInterpolateWhenSubStepping` returns true;
+  - `SetCollisionProfileName` compares the name only;
+- the two initializers the reference lacks;
+- UHT's record of `bInterpolateWhenSubStepping`.
+
+The constructor now equals the reference apart from relocations and one load: it reads
+`UPhysicsSettings::MaxAngularVelocity` at `0x80` where ours is `0x90`.
+
+**Results.** 57,126 exact (56,583 before), 543 more. `map.py` places 30,370 engine functions
+(29,771 before), and 19,882 of them are exact. The most new matches are in `USplineComponent`
+(98), `UParticleSystemComponent` (55), `UStaticMeshComponent` (26), `FBodyInstance` (26),
+`UPrimitiveComponent` (19), `UWidgetComponent` (19) and `USplineMeshComponent` (18), plus 25
+deleting destructors. No regressions.
+
+**Measured, not modelled.**
+- `UPhysicsSettings`. Its `PhysicErrorCorrection` is 4.19's `FRigidBodyErrorCorrection`: the
+  image names its seven members (`LinearDeltaThresholdSq` to `BodySpeedThresholdSq`) and none of
+  4.20's eleven, so the members after it are 0x10 earlier. It also has no
+  `bDisableKinematicStaticPairs`, `bDisableKinematicKinematicPairs` or
+  `DefaultBroadphaseSettings`. Modelling it means 4.19's physics replication code.
+- PhysX's vtables: calls through physics objects are five slots lower (`0x348 → 0x320` and
+  neighbours, over 190 call sites), an older SDK's interface.
+- `BodyInstance.cpp`'s line numbers: they are 37 lower in the reference (`0xBE4 → 0xBBF`).
 
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
