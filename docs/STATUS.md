@@ -3,17 +3,17 @@
 Stage 1 (exact-match client decompilation): **in progress**. A validated decrypted image of
 the reference build now supplies plaintext function bodies. Stages 2–4 have not started.
 
-| Item | State (verified 2026-11-28) |
+| Item | State (verified 2026-11-29) |
 | --- | --- |
 | Reference | `FortniteClient-Win64-Shipping.exe`, 82,298,304 bytes, SHA-256 `9731a6b5…eb449102`, linked 2018-02-14, `++Fortnite+Release-2.5-CL-3889387`, version resource `4.20.0-3889387` |
 | Decrypted reference | Owner-supplied PE dump, SHA-256 `c81fe58a…2f97370`, local only. After un-rebasing all 788,029 DIR64 sites it is byte-identical to the original over 23.5 MB of linker-produced plaintext. Prologues verify for 157,439 of 157,632 primary functions with unwind codes (99.88 %). See `analysis/decrypted-reference.json` |
 | Compiler evidence | Rich header: Utc1900 C/C++ build 24215, Linker 14.00.24215, no LTCG product ids. The local v140 `cl.exe` is 19.00.24215.1 and its objects carry `@comp.id` prodid 261, build 24215 |
 | VS2019 solution | `FortniteGameCode.sln` `ClientShipping\|x64` (toolset v140) builds with 0 errors and 0 warnings |
-| Exact functions | **54,566 / 157,719** primary `.pdata` functions (34.60 %, 6,806,160 bytes):
+| Exact functions | **54,966 / 157,719** primary `.pdata` functions (34.85 %, 6,894,810 bytes):
 - 2 matching on-disk plaintext (SEH filter funclets);
 - 188 hand-reconstructed functions matching the decrypted image;
 - 53 generated GameplayAbilities attribute getters (`tools/codegen/attribute_getters.py`);
-- 17,324 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
+- 17,724 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
   `docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction", "Engine line numbers" and
   "Engine class layouts");
 - 36,992 generated UHT functions:
@@ -26,9 +26,9 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
   - UENUMs: 1,088 `Z_Construct_UEnum_*`, 1,016 `<Enum>_StaticEnum` and 1,087 `FCompiledInDeferEnum` initializers.
 
 Generated code is compiled in 224 unity units in the reference's recovered source order (`docs/REVERSE_ENGINEERING.md`, "Module layout model"). Every relocation is resolved from independent or leave-one-out evidence. Also exact, outside the denominator: 1,216 `StaticClass` thunks, 3,174 `AutoInitialize` initializers, 212 leaf exec thunks, 208 native accessors, 182 vector-constant initializers, `FCommandLine::IsInitialized`, 50 hand-written leaves without `.pdata` (Kismet math, Core date, colour and string helpers, `FmodReportError`) and 41 dynamic initializers of the Kismet and UnrealMath units |
-| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 64,990 reconstructed and compiled; 54,566 exact; 10,424 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
-| Relocation-equivalent | 10,184 in the denominator, mostly:
-- 9,493 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
+| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 65,467 reconstructed and compiled; 54,966 exact; 10,501 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
+| Relocation-equivalent | 10,261 in the denominator, mostly:
+- 9,570 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
 - 487 `GetPrivateStaticClass` bodies, 453 of them waiting only on `InternalConstructor<C>`;
 - 25 registrars and `StaticStruct`s waiting on string-literal copies;
 - statics next to items not modelled yet.
@@ -70,17 +70,19 @@ Work follows `CLAUDE.md`'s adaptive workflow:
 - `tools/matching/regressions.py` gates each commit.
 
 Largest queue groups (2026-11-24):
-- Engine (bulk, `tools/engine/`): 9,493 relocation-equivalent engine functions; 32,701 compiled
+- Engine (bulk, `tools/engine/`): 9,570 relocation-equivalent engine functions; 32,701 compiled
   functions match several reference functions and 93,543 none (per-module symbol counts). Systematic
   fixes next (`docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction"): the internal fork's
   remaining class layouts. Modelled ("Engine class layouts"): the vtables of `UObject`,
   `IAssetRegistry`, `FArchive` (with its members), eight derived classes, `FMaterial`,
-  `FReferenceCollector`, `UAnimInstance`, `FUniqueNetId` and `FDynamicRHI` (its D3D11/D3D12
-  overrides through mirrored `Private` roots); the per-platform uniform buffer cache of
-  `FShaderType` and `FVertexFactoryType`, and 28 shader platforms (no Lumin). Measured but not
+  `FReferenceCollector`, `UAnimInstance`, `FUniqueNetId`, `FDynamicRHI` (its D3D11/D3D12
+  overrides through mirrored `Private` roots) and `FDeferredCleanupInterface`; `AActor`'s
+  members; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
+  and 28 shader platforms (no Lumin). Measured but not
   modelled: `UMaterialInterface`'s
-  vtable, the shader classes' members (`0x50` earlier in post-process shaders), `AActor`'s and
-  `UPrimitiveComponent`'s members, `UPathFollowingComponent`'s members (0xE0 later),
+  vtable, the shader classes' members (`0x50` earlier in post-process shaders),
+  `UPrimitiveComponent`'s members, `FAnimNode_Base`'s vtable (one virtual fewer before the
+  destructor), `UPathFollowingComponent`'s members (0xE0 later),
   `FConsoleVariable*` data, `FText` histories, `IFileManager`'s vtable and Slate's `FArguments`
   (`python tools/engine/nearmiss.py --survey` ranks them). Eight functions are
   relocation-equivalent or unplaced that were exact before the class layouts. Three are
@@ -92,8 +94,18 @@ Largest queue groups (2026-11-24):
   task, `FWidget3DHitTester`'s constructor and the sky-light task (each a vtable only neighbours
   place, now across corrected classes), and `FLargeMemoryWriter::GetArchiveName` (another
   class's folded getter, equal to ours only while `FArchive` was too large; the class itself is
-  most likely not linked). Identical-COMDAT folding and
-  discarded COMDAT copies are not in the layout model (a first-definer rule was tried; it cost
+  most likely not linked). With `AActor`'s members 9 more; `FDeferredCleanupInterface` and
+  the comparator's changes of 2026-11-29 made 6 of them exact again. The 3 left:
+  - the body at `0x00B87EB0`, once placed as `AMaterialInstanceActor`'s destructor, which is
+    another class's and is no longer placed (a correction);
+  - `NewObject<UCameraAnimInst>`: it and `APlayerCameraManager::PostInitializeComponents`
+    each resolve their shared literal from the other, and their copies lie in different
+    reference units;
+  - `FSlateRHIFontAtlasFactory`'s constructor: no neighbour of its vtable on either side
+    predicts it, and its slots hold no exact function.
+
+  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" and "Seventh batch". Identical-COMDAT
+  folding and discarded COMDAT copies are not in the layout model (a first-definer rule was tried; it cost
   more than it gave). Then the build root
   `D:\Build\++FN25\Sync\` for `__FILE__` literals (with a fix for what it does to data layout
   inference and lambda names), and unity composition. `__LINE__` offsets are done (42 files).
@@ -128,6 +140,31 @@ Largest queue groups (2026-11-24):
   registration objects and header statics, in MSVC's own order.
 - 22 units hold several `TClassCompiledInDefer` runs while their literals interleave. These
   are single objects whose data comes in batches; that is not modelled.
+
+Done (2026-11-29):
+- `FDeferredCleanupInterface` (`tools/engine/layout.py`; ENGINE_DIFFERENCES #28): `FinishCleanup`
+  first, deleting the object, then the destructor; `FPendingCleanupObjects` calls it. Every
+  shader's vtable has the reference's slot order.
+- `compare.py`, each change measured on full runs:
+  - a vtable is placed by its own slots before its neighbours (2,512 unique fits right, 9
+    wrong);
+  - a `??_E` slot holds its weak default `??_G`;
+  - two tie-breaks between disagreeing sides: another static of the same function on a held
+    slot, and, in `.bss`/`.data`, a nearest neighbour that is another object's kept copy of a
+    shared static.
+
+  59 more exact. 6 of the 9 regressions of the `AActor` batch are exact again, and none is
+  new; the 3 left are listed above.
+- `AActor`'s members (`tools/engine/layout.py`; ENGINE_DIFFERENCES #27):
+  - no `OnTakeRadialDamage` and no `bReplayRewindable`;
+  - `bNetCheckedInitialPhysicsState` after `RemoteRole`, measured from the reference's property
+    records, `SetBit` functions and `AActor::PostNetReceive`.
+
+  `layout.py` now also patches UHT's generated `.gen.cpp` files (keys `Intermediate/...`, with a
+  range form). A patched file compiles through an overlay. `compare.py` corroborates a unity
+  object's internal static within the entry's own source file where the object's files disagree
+  (the reference compiles them in different units). 341 more exact, 9 regressed (6 exact
+  again with the changes above).
 
 Done (2026-11-28):
 - `FDynamicRHI` (`tools/engine/layout.py`; ENGINE_DIFFERENCES #24): its 15 4.20 virtuals made

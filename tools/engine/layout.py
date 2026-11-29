@@ -35,6 +35,15 @@ Lambda and anonymous-namespace names follow the translation unit, not the header
 Patched .cpp files are compiled through tools/engine/overlay.py's overlays. The engine tree
 itself is never modified.
 
+UHT's generated files (Engine/Intermediate/Build/Win64/UE4/Inc/<Module>/) are patched too,
+where the reference lacks reflection data public 4.20 generated for a member or delegate:
+their keys are "Intermediate/..." (relative to Engine/). UBT's unity files include the
+.gen.cpp files by absolute path, and a patched one is compiled through an overlay like an
+engine .cpp. A Blank(last) entry empties lines n to last, a run of generated code the
+reference does not have; its hash is of the whole run. Generated headers are not patched
+(their directory is no Public, Classes or Private root): a delegate's macros there expand
+only where the patched engine header invokes them.
+
     python tools/engine/layout.py            # check every patch against the local engine tree
 """
 from __future__ import annotations
@@ -45,6 +54,7 @@ import re
 import sys
 import threading
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ue_target as T  # noqa: E402
@@ -75,7 +85,17 @@ DEVIRTUALIZE = "-virtual"
 # override written without `virtual`.
 NONVIRTUAL = "-nonvirtual"
 
-# path relative to Engine/Source -> {line: (hash of the original stripped line, replacement)}
+
+class Blank(NamedTuple):
+    """Lines n to last (1-based, inclusive) made empty: generated code the reference does not
+    have. The entry's hash is block_hash of those lines."""
+    last: int
+
+
+GENERATED = "Intermediate/"   # key prefix of UHT's generated files (relative to Engine/)
+
+# path relative to Engine/Source (or "Intermediate/..." relative to Engine/, generated code)
+# -> {line: (hash of the original stripped line, replacement)}
 PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     # UObject has no Serialize(FStructuredArchive::FRecord) overload: in the reference, every
     # UObject-derived vtable slot from Serialize(FArchive&) on is one slot (8 bytes) earlier
@@ -176,8 +196,49 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     # AActor has no virtual RewindForReplay: in all 376 reference AActor vtables
     # PreReplicationForReplay (overridden by ACharacter) is followed by OnRep_Instigator, which
     # AActor::execOnRep_Instigator (0x023F9910) calls at that slot.
+    # AActor has no OnTakeRadialDamage (nor its FTakeRadialDamageSignature) and no
+    # bReplayRewindable, and declares bNetCheckedInitialPhysicsState after RemoteRole
+    # (ENGINE_DIFFERENCES #27). The reference holds neither name, nor the delegate's, while
+    # OnTakeAnyDamage's and OnTakePointDamage's are there. Its AActor property records
+    # (0x0440C050...) put every member from OnActorBeginOverlap on 0x10 bytes earlier, and the
+    # SetBit functions of the bitfields after bRelevantForNetworkReplays store one bit lower,
+    # those from bActorEnableCollision on two bits lower. AActor::PostNetReceive (0x01D9C300)
+    # tests and sets bNetCheckedInitialPhysicsState at 0x86 bit 0, the byte after RemoteRole
+    # (0x85). bReplayRewindable stays as an unreflected bit after it (in that byte's padding):
+    # DemoNetDriver's 4.20 rewind code reads it, and nothing of the reference does.
     "Runtime/Engine/Classes/GameFramework/Actor.h": {
+        41: ("924fa02afa04", ""),
+        196: ("e5a967624216", ""),
+        285: ("c45059aadc98", ""),
+        338: ("da39a3ee5e6b", (285,)),
+        339: ("5055bd28810c", (339, 196)),
         507: ("f9505f2e6d84", DEVIRTUALIZE),
+        654: ("faa5a66ea595", ""),
+    },
+    # No OnTakeRadialDamage to broadcast (above): the reference's AActor::TakeDamage
+    # (0x01DA3630, in three .pdata parts) addresses only the delegates at 0x1A0 and 0x1B0.
+    "Runtime/Engine/Private/Actor.cpp": {
+        2185: ("e61f5e178668", ""),
+    },
+    # No bReplayRewindable (above) for AWorldSettings' constructor to set.
+    "Runtime/Engine/Private/WorldSettings.cpp": {
+        100: ("05366e9e9e63", ""),
+    },
+    # UHT's reflection data for the two (above): the delegate's signature function, the two
+    # property records with their PropPointers entries, and the package's singleton entry.
+    GENERATED + "Build/Win64/UE4/Inc/Engine/Actor.gen.cpp": {
+        37: ("6b99974beaa4", ""),
+        679: ("fd79a801b6cd", Blank(742)),
+        7001: ("83e06f353b9f", Blank(7004)),
+        7283: ("db4a99cdd318", Blank(7287)),
+        7662: ("63970d3a8ce1", Blank(7669)),
+        8237: ("b1e73535bb05", Blank(8247)),
+        8402: ("efd298d02ba4", ""),
+        8476: ("612d4ded6b15", ""),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/Engine.init.gen.cpp": {
+        37: ("6b99974beaa4", ""),
+        163: ("3b0701d5bd3a", ""),
     },
     # AController declares InitNavigationControl and UpdateNavigationComponents after
     # FailedToSpawnPawn, with bodies (FindComponentByClass, then a virtual call on the
@@ -432,11 +493,33 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     "Runtime/NullDrv/Public/NullRHI.h": {
         199: ("0ad8584e0d8a", NONVIRTUAL),
     },
+
+    # FDeferredCleanupInterface declares FinishCleanup first, and it deletes the object
+    # (ENGINE_DIFFERENCES #28): 286 reference vtable slots hold 0x022E6350, `if (this)` a call
+    # through the next slot with 1 (the deleting destructor), and nothing calls it directly.
+    # FPendingCleanupObjects' destructor (0x01A35500) calls slot 0 of each object, with no null
+    # test and no delete. Public 4.20 declares the destructor first and a final, empty,
+    # deprecated FinishCleanup after it, and deletes the objects itself.
+    "Runtime/RenderCore/Public/RenderingThread.h": {
+        625: ("49f9bd3df1c9", "\tvirtual void FinishCleanup() { delete this; }"),
+        627: ("a5f05ae38d39", ""),
+        628: ("aff6ff539aae", (625,)),
+    },
+    "Runtime/RenderCore/Private/RenderingThread.cpp": {
+        1273: ("7e86befb1e88", "\t\tCleanupArray[ObjectIndex]->FinishCleanup();"),
+        1302: ("7e86befb1e88", "\t\tCleanupArray[ObjectIndex]->FinishCleanup();"),
+    },
 }
 
 
 def line_hash(line: str) -> str:
     return hashlib.sha1(line.strip().encode("utf-8", errors="surrogateescape")).hexdigest()[:12]
+
+
+def block_hash(lines: list[str]) -> str:
+    """Hash of a run of lines (a Blank entry's): their stripped texts joined by newlines."""
+    text = "\n".join(x.strip() for x in lines)
+    return hashlib.sha1(text.encode("utf-8", errors="surrogateescape")).hexdigest()[:12]
 
 
 def patch_text(rel: str, text: str) -> str:
@@ -447,6 +530,14 @@ def patch_text(rel: str, text: str) -> str:
     lines = text.split("\n")
     original = list(lines)
     for n, (h, new) in sorted(patches.items()):
+        if isinstance(new, Blank):
+            if new.last < n or new.last > len(lines) or block_hash(original[n - 1:new.last]) != h:
+                raise SystemExit(f"layout patch {rel}:{n}-{new.last} does not match the engine tree")
+            if any(n < k <= new.last for k in patches):
+                raise SystemExit(f"layout patch {rel}:{n}-{new.last} overlaps another entry")
+            for k in range(n, new.last + 1):
+                lines[k - 1] = "\r" if original[k - 1].endswith("\r") else ""
+            continue
         if n > len(lines) or line_hash(lines[n - 1]) != h:
             raise SystemExit(f"layout patch {rel}:{n} does not match the engine tree "
                              f"({line_hash(lines[n - 1]) if n <= len(lines) else 'past the end'} != {h})")
@@ -475,11 +566,22 @@ def replacement(original: list[str], n: int, new) -> str:
 
 
 def engine_rel(path: Path) -> str | None:
-    """path relative to Engine/Source, posix-style, or None outside it."""
+    """path relative to Engine/Source, posix-style; a file under Engine/Intermediate (UHT's
+    generated code) as GENERATED + its path below it; None elsewhere."""
+    p = Path(os.path.normpath(path))
     try:
-        return Path(os.path.normpath(path)).relative_to(Path(os.path.normpath(T.ENGINE_SOURCE))).as_posix()
+        return p.relative_to(Path(os.path.normpath(T.ENGINE_SOURCE))).as_posix()
+    except ValueError:
+        pass
+    try:
+        return GENERATED + p.relative_to(Path(os.path.normpath(T.ENGINE / "Intermediate"))).as_posix()
     except ValueError:
         return None
+
+
+def source_path(rel: str) -> Path:
+    """The engine file a PATCHES key names."""
+    return T.ENGINE / rel if rel.startswith(GENERATED) else T.ENGINE_SOURCE / rel
 
 
 def roots() -> list[str]:
@@ -490,6 +592,8 @@ def roots() -> list[str]:
     out = []
     for rel in PATCHES:
         if Path(rel).suffix in HEADER_SUFFIXES:
+            if rel.startswith(GENERATED):
+                raise SystemExit(f"layout patch {rel}: generated headers are not patched")
             parts = rel.split("/")
             at = next((i for i, p in enumerate(parts) if p in ("Public", "Classes", "Private")), None)
             if at is None:
@@ -605,11 +709,14 @@ def check() -> int:
     """Check every patch against the engine tree; print what each changes."""
     bad = 0
     for rel, patches in sorted(PATCHES.items()):
-        src = T.ENGINE_SOURCE / rel
+        src = source_path(rel)
         _, text = _encode(src.read_bytes())
         lines = text.split("\n")
         for n, (h, new) in sorted(patches.items()):
-            got = line_hash(lines[n - 1]) if n <= len(lines) else None
+            if isinstance(new, Blank):
+                got = block_hash(lines[n - 1:new.last]) if new.last <= len(lines) else None
+            else:
+                got = line_hash(lines[n - 1]) if n <= len(lines) else None
             ok = got == h
             bad += not ok
             print(f"{'ok ' if ok else 'BAD'} {rel}:{n} -> {new!r}")

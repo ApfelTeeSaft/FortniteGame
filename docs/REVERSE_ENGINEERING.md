@@ -101,7 +101,10 @@ same import, and the manifest records which.
     *different* manifest function whose size and every non-relocation byte equal the
     reference. Internal-linkage symbols (literals, statics) count only within the same
     object file. Observations made in the function under test are never used for its own
-    fields, and conflicting observations resolve nothing;
+    fields, and conflicting observations resolve nothing. The one exception is an
+    internal-linkage symbol whose observations conflict: there, those of the function's own
+    source file decide if they agree, since the reference may compile a unity object's files
+    in different units ("Sixth batch");
   - **ICF-folded body (leave-one-out):** `/OPT:ICF` gives identical COMDAT functions one
     address. A function that is a whole relocation-free COMDAT of at most 16 bytes (`return
     nullptr`, an empty function) is identified by its section name and bytes as well as by its
@@ -112,21 +115,30 @@ same import, and the manifest records which.
   - **section-relative (leave-one-out):** a data symbol is predicted from neighbours that
     *other* functions observed. Neighbours are taken from the object's data layout, i.e.
     same-named sections, COMDATs included, in object order with their alignment, as the
-    linker places one object's contributions. Local first: on each side, the run of
-    observed neighbours nearest the symbol that agree with each other gives a prediction.
-    The prediction is used if the two sides agree, or if only one side has observed
-    neighbours. A layout gap elsewhere in a large unit therefore cannot outvote the
-    symbol's immediate neighbours. If the two sides disagree (a gap next to the symbol), a
-    vtable goes where its exact slot functions' pointers are together and nowhere else (its
-    first slot need not be among them). Otherwise each side's run of agreeing observed
-    neighbours is counted, and the strictly longer run decides. Equal runs go to the vtable
-    and slot-elimination rules, then to the side whose nearest observed neighbour has fewer
-    layout items between it and the symbol, then fewer bytes (2026-11-27, "Engine class
-    layouts"). In `.bss` and `.data` a slot that other entries
-    observe holding another symbol is never predicted, since writable data is not folded. A
-    side whose prediction lands there is dropped and the other side decides. If both sides
-    land on such slots, nothing is resolved. A prediction that then fails to reproduce the
-    reference bytes is reported as an unresolved field, not as a byte difference.
+    linker places one object's contributions. A vtable comes first: it goes where its exact
+    slot functions' pointers are together and nowhere else (its first slot need not be among
+    them). A slot naming a weak external, MSVC's `??_E` deleting destructor, holds its
+    default `??_G`; where the default fits nowhere with the other slots, those decide alone.
+    Then local: on each side, the run of observed neighbours nearest the symbol that agree
+    with each other gives a prediction. The prediction is used if the two sides agree, or if
+    only one side has observed neighbours. A layout gap elsewhere in a large unit therefore
+    cannot outvote the symbol's immediate neighbours. In `.bss` and `.data` a slot that
+    other entries observe holding another symbol is never predicted, since writable data is
+    not folded. If the two sides disagree (a gap next to the symbol), these decide in turn:
+    - a side whose prediction lands on such a held slot loses (both: nothing is resolved);
+    - a rigid pair (`rigid_successor`), then the vtable rules;
+    - a side whose shift puts another static of the symbol's own function, or its guard, on
+      a held slot loses;
+    - in `.bss` and `.data`, for a static only its object defines: a side whose nearest
+      observed neighbour is a static several objects define, observed outside the span of
+      the group's own statics (a copy the linker kept from another object), loses;
+    - each side's run of agreeing observed neighbours: the strictly longer run;
+    - for equal runs, the vtable and slot-elimination rules, then the side whose nearest
+      observed neighbour has fewer layout items between it and the symbol, then fewer bytes.
+
+    (2026-11-27, "Engine class layouts"; 2026-11-29, "Seventh batch".) A prediction that then
+    fails to reproduce the reference bytes is reported as an unresolved field, not as a byte
+    difference.
 
   Nothing is masked. Every resolved field records its evidence in `analysis/functions.json`,
   and a wrong prediction simply fails the byte comparison. The repository owner approved
@@ -1366,6 +1378,176 @@ longer run decided and the reference holds one side, it was right 1,708 times an
 Where it and the nearer side differ, the nearer side was right 439 times and the longer run
 338. No simple criterion over distance and run length separates them cleanly (for example,
 an adjacent shorter side with a run of 2 is still wrong more often), so the rule is unchanged.
+
+### Sixth batch: `AActor`'s members (2026-11-28)
+
+**Finding it.** `nearmiss.py --survey`, run again after the fifth batch, ranks member accesses
+above virtual calls now. The largest family is 0x10 bytes earlier in the reference from our
+`0x2A0` on (`0x328 → 0x318` in 247 accesses, `0x360 → 0x350` in 194, `0x330 → 0x320` in 163, ...),
+in `ACharacter`, `APawn`, `AController`, `ANavLinkProxy` and other actors.
+
+**Reflection records.** A UHT property record holds its member's offset (`+0x30`), and a bool's
+holds the address of a `SetBit` function that stores the bit (`+0x40`). A scratch tool compares a
+class's records in our generated objects with the reference's: by name string, type and flags,
+in the cluster that holds most of the class's names. For `AActor`:
+- every member from `OnActorBeginOverlap` on is 0x10 bytes earlier, and `OnTakeRadialDamage`
+  has no record. The reference holds neither that name nor `TakeRadialDamageSignature`, while
+  `OnTakeAnyDamage`, `OnTakePointDamage` and their delegates' names are there;
+- `bReplayRewindable` has no record and no name string. Every `SetBit` after
+  `bRelevantForNetworkReplays` stores one bit lower, and those from `bActorEnableCollision`
+  on two bits lower;
+- the second bit is `bNetCheckedInitialPhysicsState`: the reference's `AActor::PostNetReceive`
+  (`0x01D9C300`) equals ours except that it tests and sets bit 0 of `0x86`, where ours uses bit 2
+  of `0x83`. `0x86` is the byte after `RemoteRole` (`0x85`), so the reference declares it after
+  that member.
+
+The direct subclasses checked (`APawn`, `AGameModeBase`, `AGameStateBase`, `APlayerState`,
+`AHUD`, `APlayerCameraManager`, `ABrush`) are 0x10 earlier throughout; `ACharacter`,
+`AController`, `APlayerController` and `AWorldSettings` have further differences of their own.
+
+**Generated code.** Removing a reflected member also removes its record and, for a delegate, its
+signature function and its entry in the package's singleton list. `layout.py` now patches UHT's
+generated files (`Engine/Intermediate/Build/Win64/UE4/Inc/<Module>/`, keys `Intermediate/...`), with
+a range form that blanks a run of lines under one hash. UBT's unity files include the `.gen.cpp`
+files by absolute path; a patched one compiles through an overlay like an engine `.cpp`. The
+delegate's helpers in `Actor.generated.h` expand only where `Actor.h` declares the delegate, so
+that header needs no patch.
+
+**Modelled** (ENGINE_DIFFERENCES #27):
+- `Actor.h`: no `FTakeRadialDamageSignature` and no `OnTakeRadialDamage`;
+  `bNetCheckedInitialPhysicsState` after `RemoteRole`. `bReplayRewindable` follows it as an
+  unreflected bit in that byte's padding, because `DemoNetDriver.cpp`'s 4.20 rewind code reads
+  it; nothing in the reference does;
+- `Actor.cpp`: `TakeDamage` broadcasts no radial-damage delegate. The reference's
+  (`0x01DA3630`, in three `.pdata` parts) addresses only the delegates at `0x1A0` and `0x1B0`;
+- `WorldSettings.cpp`: the constructor sets no `bReplayRewindable`;
+- `Actor.gen.cpp` and `Engine.init.gen.cpp`: the signature function, the two property records,
+  their `PropPointers` entries and the singleton entry.
+
+**Results.** 54,907 exact (54,566 before), all in the engine manifests: 298 newly placed and 52
+that were relocation-equivalent, less 9 regressed. Engine manifests: 27,521 entries, 17,665
+exact, 9,622 relocation-equivalent, 234 partial. The most new matches are in `APawn` (30), `AActor`
+(25), `AHUD` (21), `APlayerState` (18), `AMatineeActor` (17), `APlayerCameraManager` (13) and
+`AController` (12), plus 28 scalar deleting destructors.
+
+**Comparator: corroboration within a source file.** Our unit `Module.Engine.1_of_38` compiles
+`Actor.cpp` and `AnimationRuntime.cpp`. Its header constants (`GlobalVectorConstants`, one copy
+per unit in `.bss`) are now observed at two addresses: two of the new `AActor` matches
+(`CalculateComponentsBoundingBoxInLocalSpace`, `FinishSpawning`) see `FloatZero` at `0x0488C630`,
+four `FAnimationRuntime` functions at `0x0488CBE0`. So the reference compiles the two files in
+different units. With two addresses `compare.py` resolved no field of such a symbol, and eight
+`FAnimationRuntime` functions fell to relocation-equivalent. Now, where an internal static of an
+object is observed at several addresses, the observations of entries from the entry's own source
+file (the manifest's `source`) decide if they agree. A `.cpp` file is in exactly one unit. The
+subset is chosen by file, never by the bytes under test, so the address is still one another
+function was seen to use (`selftest.py`, leave-one-out). The eight are exact again.
+
+**9 regressed.**
+- `0x00B87EB0`, placed as `AMaterialInstanceActor`'s scalar deleting destructor, frees a member
+  at `0x328` and deletes `0x338` bytes. The reference's `TargetActors` record puts that member at
+  `0x318`, which is now ours too, and the class's constructor (`0x020400B0`) and `PostLoad`
+  (`0x02059A40`) are newly exact with it. The body at `0x00B87EB0` belongs to another class with
+  the same code and was equal to ours only while `AActor` was 0x10 bytes too large. It is no
+  longer placed.
+- `TCopyDataCS<1>`'s constructor (and `ConstructCompiledInstance`, which calls it): before, the
+  vtable was placed by its own slots (`Serialize`). The newly exact destructor (`0x01F51090`) is
+  in slot 1 of the reference's vtable (`0x03578580`) and in slot 0 of ours, so the slots fit
+  nowhere together. The reference's slot 0 (`0x022E6350`) is `if (this) delete this` through
+  slot 1: its `FDeferredCleanupInterface` declares a `FinishCleanup` that deletes before the
+  destructor, where 4.20's destructor comes first and its `FinishCleanup` is final and empty.
+  286 `.rdata` vtable slots hold that stub. This is measured, not modelled.
+- Five fields now predicted from a different neighbour, all logged with the reference holding
+  neither or the other side:
+  - the vtables of `FD3D11DynamicRHIModule` (its module registrant) and
+    `FSlateRHIFontAtlasFactory` (its constructor). Their nearer neighbours are now items pooled
+    across the image: the empty wide literal (109 functions) and `TAutoConsoleVariable<float>`'s
+    vtable (165). Their one address says nothing about these objects' layout;
+  - `TShadowDepthVS<2,0,0,0>::ShouldCompilePermutation`'s guard and CVar statics (and
+    `TShadowDepthDS<2,0>`'s, which calls it). The right side's slot was held by another symbol
+    before; now it is free, and the nearer side is wrong;
+  - `FStaticMeshStaticLightingMesh::IntersectLightRay`'s lambda statics. A new left run of 4
+    (`ASpotLight`'s constructor guard and three more) is 16 bytes off, and the longer run wins
+    (as for `UDeveloperSettings::GetCategoryName`, fifth batch).
+- `NewObject<UCameraAnimInst>` (partial). `APlayerCameraManager::PostInitializeComponents`
+  inlines it and uses the same literal symbol (`L"NewObject with empty name can't ..."`) in our
+  unit. The reference's copies differ (`0x0382A400` there, `0x03655B50` in `NewObject`): the
+  linker took the `NewObject` COMDAT from another unit. In a pass where `PostInitializeComponents`
+  was relocation-equivalent, its copy resolved `NewObject`'s field, and the two-pass cycle keeps
+  that result.
+
+Six of the nine are exact again after the seventh batch; see there for the three left.
+
+### Seventh batch: `FDeferredCleanupInterface`, and the sixth batch's regressions (2026-11-29)
+
+**`FDeferredCleanupInterface`** (ENGINE_DIFFERENCES #28). The reference's shader vtables start
+with `0x022E6350`, `if (this)` a jump through the next slot with 1, the deleting destructor:
+a `FinishCleanup` that deletes the object, declared before the destructor. 286 `.rdata` slots
+hold it, and no code calls or jumps to it. `FPendingCleanupObjects`' destructor
+(`0x01A35500`, from `FEngineLoop::ClearPendingCleanupObjects`) calls slot 0 of each object, with
+no null test and no argument. 4.20 declares the destructor first and a final, empty,
+deprecated `FinishCleanup` after it, and deletes the objects itself. Modelled in
+`RenderingThread.h` and `RenderingThread.cpp`. Compiled that way, `~FPendingCleanupObjects`
+equals the reference apart from its relocated tail jump to `FMemory::Free`, and every shader
+vtable has the reference's slot order.
+
+**Comparator.** The remaining regressions were section-relative misses. `FN_SR_LOG` now also
+writes `<path>.nbrs`: every field with an observed neighbour that several objects define, with
+each neighbour's prediction and the reference's verdict on it. The definer index (every
+external symbol the entries' objects define, 41,245 of them in two or more) is built from all
+objects before the first pass. Changes, each measured on full runs:
+- **Weak externals.** `coff.py` reads a weak external's default from its auxiliary record.
+  MSVC's vtables name the vector deleting destructor `??_E`, whose default is the scalar one,
+  `??_G`. `_known_pointers` uses `??_G`'s placement for such a slot. Where the default fits
+  nowhere with the other slots, those decide alone: the reference's `FAnimNode_Base` has one
+  virtual fewer before its destructor (`FAnimNode_CopyPoseFromMesh`'s vtable, `0x03644088`, holds
+  it in slot 13, ours in 14; measured, not modelled).
+- **A vtable's own slots before its neighbours.** Neighbours that agree may both be copies the
+  linker kept from other objects. `TCopyDataCS<1>`'s two were `FVertexBuffer`'s vtable (24
+  objects define it) and a literal. Over the vtable fields of every exact or
+  relocation-equivalent entry, a unique fit of the slots was the reference's value 2,512 times
+  and not 9 times. Of the 9 entries, the one exact entry resolves that field by corroboration,
+  which comes first.
+- **Another static of the same function** (`static_scope`: `?<name>@?<n>??<function>@4...`,
+  and its guard `?$TSS<k>@`). When the sides disagree, a side whose shift puts such a static
+  on a slot another symbol holds loses. One function's statics mostly keep their offsets to
+  each other: 1,132 of 1,464 adjacent pairs observed in `.bss`; the exceptions are mostly
+  Renderer's `ShouldCompilePermutation` statics. On the disagreements of a full run the rule
+  turned 120 fields to the reference's value and 2 away from it.
+- **A copy kept from another object, in `.bss` and `.data`.** When the sides disagree and the
+  symbol is a static only its object defines, a side loses if its nearest observed neighbour
+  is a static several objects define (an inline function's, such as `FMaterial::
+  WritesEveryPixel`'s `CVarStencilDitheredLOD`, which 6 objects define) and other entries
+  observe it outside the span of the group's own statics. It turned 53 fields to the
+  reference's value and none away from it. In `.rdata` it turned 7 to it and 1 away (`UPreviewMeshCollection`'s
+  interface vtable): identical-COMDAT folding gives read-only symbols that only one object
+  defines (interface vtables, literals) other objects' addresses too, so the span says little
+  there.
+
+Tried and dropped:
+- skipping every neighbour several objects define. Replayed on the logged fields, it lost more
+  right predictions than it gained: such neighbours are often right where both sides agree;
+- judging a shared copy by link order, taking the definer whose placed code starts lowest as
+  the one the linker kept. The guess was wrong for `FClearVolumeReplacementCS<uint>`'s and
+  `UPreviewMeshCollection`'s neighbours, which made both regress;
+- giving each COMDAT function that is placed outside its object's code (6,954 entries) its own
+  keys for internal symbols, as another object's copy. On a full run's log, all 982
+  corroborations that would have removed were right, and the run fell about 2,700 exact
+  behind (bulk pass totals 57,342 against 60,019).
+
+**Results.** 54,966 exact (54,907 after the sixth batch): engine manifests 27,528 entries,
+17,724 exact, 9,570 relocation-equivalent, 234 partial. Six of the sixth batch's regressions are
+exact again: `TCopyDataCS<1>`'s two, `FD3D11DynamicRHIModule`'s registrant, both `TShadowDepth`
+checks and `IntersectLightRay`. Nothing regressed. Three remain:
+- `0x00B87EB0`, another class's destructor (a correction, see the sixth batch);
+- `NewObject<UCameraAnimInst>`: it and `APlayerCameraManager::PostInitializeComponents` share a
+  literal symbol in our unit and each resolves it from the other. Their reference copies differ
+  (`0x03655B50`, `0x0382A400`), because the linker took `NewObject`'s COMDAT from another unit.
+  In the baseline run's last pass 57 corroborations of internal symbols were wrong, almost all
+  such pairs (vector constants among them);
+- `FSlateRHIFontAtlasFactory`'s constructor: no observed neighbour of its vtable predicts it on
+  either side, and none of its slots is an exact function. In the reference it directly follows
+  `TSlateElementPS<2,0,1>`'s vtable. That vtable's destructor and `Serialize` are exact only under
+  other classes' ICF-folded names, which the manifests do not link to ours.
 
 ## Reflection registration data (`tools/analysis/reflection.py`)
 

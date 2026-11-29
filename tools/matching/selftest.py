@@ -108,6 +108,23 @@ def test_leave_one_out() -> None:
     assert r._observed("?F@@YAXXZ", exclude=2)[0] == {0x1000}
     assert r._observed("?G@@YAXXZ", exclude=None)[0] == {0x2000, 0x3000}  # conflict is visible
     assert r._observed("?G@@YAXXZ", exclude=2)[0] == {0x2000}             # leave-one-out drops B
+    # A unity object's internal static seen at two addresses (the reference compiles its .cpp
+    # files in different units): only observations from the entry's own source file count.
+    from types import SimpleNamespace as NS
+    name = "?FloatZero@GlobalVectorConstants@@3T__m128@@B"
+    sym = NS(name=name, section=1, value=0, storage=3)
+    obj = NS(symbol=lambda n: sym if n == name else None)
+    key = ("U.obj", name)
+    r.functions, r.known, r.data_cache = {}, {}, {key: []}
+    r.observations = {key: {0x5000: {3, 4}, 0x6000: {5}}}
+    r.entry_names.update({3: "A1", 4: "A2", 5: "B1"})
+    r.entry_sources = {3: "A.cpp", 4: "A.cpp", 5: "B.cpp", 6: "A.cpp", 7: "C.cpp"}
+    got = r.resolve(obj, "U.obj", name, exclude=3)                         # A2 agrees, B1 does not
+    assert [a for a, _ in got] == [0x5000] and "same source file" in got[0][1], got
+    assert [a for a, _ in r.resolve(obj, "U.obj", name, exclude=6)] == [0x5000]
+    assert r.resolve(obj, "U.obj", name, exclude=7) == []                  # no observer in C.cpp
+    r.entry_sources[5] = "A.cpp"
+    assert r.resolve(obj, "U.obj", name, exclude=6) == []                  # the file itself disagrees
     print("leave-one-out: ok")
 
 
@@ -479,6 +496,61 @@ def test_section_relative_runs() -> None:
     r.by_addr = {0x1008: {("o", "s1"): {11}}}                                    # its own observation is no claim
     assert [g[0] for g in r.resolve(obj, "o", "s1", exclude=11)] == [0x1008]
     print("section-relative runs: ok")
+
+
+def test_section_relative_tiebreaks() -> None:
+    """Disagreeing sides with equal runs: a side that puts another static of the symbol's own
+    function on a held slot loses; so does a side whose nearest neighbour is a copy several
+    objects define, kept from another object."""
+    from types import SimpleNamespace as NS
+    import compare
+    from compare import Resolver, static_scope
+    T, M = "?X@?1??F@@YAXXZ@4HA", "?$TSS0@?1??F@@YAXXZ@4HA"
+    assert static_scope(T) == static_scope(M) == "?1??F@@YAXXZ"
+    assert static_scope("??_7FFoo@@6B@") is None and static_scope("$SG12") is None
+
+    def setup(secname, chars, names, storage):
+        syms = {n: NS(name=n, section=1, value=8 * i, storage=storage) for i, n in enumerate(names)}
+        obj = NS(symbols=list(syms.values()), sections=[NS(name=secname, data=bytes(8 * len(names)), chars=chars, relocs=[])],
+                 symbol=lambda n: syms.get(n),
+                 data_layout=lambda: {secname: [(n, 8 * i, storage) for i, n in enumerate(names)]})
+        r = Resolver.__new__(Resolver)
+        r.functions, r.known, r.data_cache, r.data_notes, r._literal_copies, r._groups = {}, {}, {}, {}, {}, {}
+        r._unobserved, r._literal_copy_sets, r.entry_addrs = {}, {}, {}
+        r.hay_rva, r.hay, r.by_addr, r._pointers = 0, b"", {}, None
+        r.entry_names = {i: f"F{i}" for i in range(20)}
+        return r, obj
+    # .bss [a0 a1 T M b0 b1]: a0, a1 predict 0x1010, b0, b1 0x2010; equal runs, the left is nearer.
+    names = ["a0", "a1", T, M, "b0", "b1"]
+    r, obj = setup(".bss", 0xC0000080, names, 3)
+    r.observations = {("o", "a0"): {0x1000: {10}}, ("o", "a1"): {0x1008: {11}},
+                      ("o", "b0"): {0x2020: {14}}, ("o", "b1"): {0x2028: {15}}}
+    got = r.resolve(obj, "o", T, exclude=12)
+    assert [g[0] for g in got] == [0x1010] and "nearer side" in got[0][1], got
+    r.by_addr = {0x1018: {("p", "q"): {99}}}               # the left's shift puts M on another's slot
+    got = r.resolve(obj, "o", T, exclude=12)
+    assert [g[0] for g in got] == [0x2010] and "same function" in got[0][1], got
+    r.by_addr = {0x1018: {("o", M): {99}}}                 # M itself there: no claim
+    assert [g[0] for g in r.resolve(obj, "o", T, exclude=12)] == [0x1010]
+    # .bss [z a0 a1 T g b0 b1]: a0 and a1 (the left's) are defined by other objects too; the
+    # left has the nearer neighbour, and runs are equal.
+    names = ["z", "a0", "a1", "T", "g", "b0", "b1"]
+    obs = {"a0": {0x1000: {10}}, "a1": {0x1008: {11}}, "b0": {0x2028: {14}}, "b1": {0x2030: {15}}}
+    r, obj = setup(".rdata", 0x40000040, names, 2)                            # read-only: not applied
+    r.observations, r._defs, r.shared_data = dict(obs), {}, {"a0": ["p.obj", "o"], "a1": ["p.obj", "o"]}
+    assert [g[0] for g in r.resolve(obj, "o", "T", exclude=12)] == [0x1010]
+    r, obj = setup(".bss", 0xC0000080, names, 2)
+    r.observations, r._defs = dict(obs), {}
+    assert [g[0] for g in r.resolve(obj, "o", "T", exclude=12)] == [0x1010]   # nearer side
+    r.shared_data = {"a0": ["p.obj", "o"], "a1": ["p.obj", "o"]}
+    got = r.resolve(obj, "o", "T", exclude=12)                                # a1 outside the own span
+    assert [g[0] for g in got] == [0x2018] and "kept from another" in got[0][1], got
+    r.observations["z"], r._spans = {0x0FF8: {9}}, None                       # z (own) puts a1 inside
+    assert [g[0] for g in r.resolve(obj, "o", "T", exclude=12)] == [0x1010]
+    del r.observations["z"]
+    r._spans, r.shared_data["T"] = None, ["p.obj", "o"]                       # T itself is shared
+    assert [g[0] for g in r.resolve(obj, "o", "T", exclude=12)] == [0x1010]
+    print("section-relative tie-breaks: ok")
 
 
 def test_match_queue() -> None:
@@ -982,6 +1054,28 @@ def test_known_pointers() -> None:
     # Without F1 the first slot is unknown, so the start is not pinned: nothing.
     del r.functions["F1"]
     assert r._known_pointers(obj, vt.name, None) == []
+    # A slot naming a weak external (??_E) holds its default (??_G) when that is exact.
+    sec.relocs[0] = NS(kind="ADDR64", offset=0, symbol="??_EX@@UEAAPEAXI@Z")
+    obj.weak_defaults = {"??_EX@@UEAAPEAXI@Z": "??_GX@@UEAAPEAXI@Z"}
+    r.functions["??_GX@@UEAAPEAXI@Z"] = (0x1100, "exact")
+    assert r._known_pointers(obj, vt.name, None)[0][0] == 0x20010
+    r.functions["??_GX@@UEAAPEAXI@Z"] = (0x1300, "exact")              # a default that fits nowhere:
+    assert r._known_pointers(obj, vt.name, None) == []                   # the rest is not pinned
+    assert r._known_pointers(obj, vt.name, None, need_first=False)[0][0] == 0x20010   # F2 alone
+    obj.weak_defaults = {}
+    assert r._known_pointers(obj, vt.name, None) == []                   # no default: not pinned
+    # In resolve(), a vtable's slots come before neighbours that agree on another place.
+    r.functions["F1"] = (0x1100, "exact")
+    r.known, r.data_cache, r.data_notes, r._literal_copies, r._groups = {}, {}, {}, {}, {}
+    r._unobserved, r._literal_copy_sets, r.entry_addrs, r.by_addr = {}, {}, {}, {}
+    sec.name, sec.data, sec.relocs[0] = ".rdata", bytes(32), NS(kind="ADDR64", offset=0, symbol="F1")
+    nb = NS(name="n", section=1, value=16, storage=2)
+    obj.symbols = [vt, nb]
+    obj.symbol = lambda n: {vt.name: vt, "n": nb}.get(n)
+    obj.data_layout = lambda: {".rdata": [(vt.name, 0, 2), ("n", 16, 2)]}
+    r.observations, r.entry_names = {"n": {0x30010: {3}}}, {3: "G"}     # n says 0x30000
+    got = r.resolve(obj, "o", vt.name, exclude=None)
+    assert [g[0] for g in got] == [0x20010] and "own slots" in got[0][1], got
     print("known pointers: ok")
 
 
@@ -1082,6 +1176,36 @@ def test_engine_layout() -> None:
             raise AssertionError("a header outside Public, Classes and Private was given a root")
         except SystemExit:
             pass
+        # A Blank entry empties a run of lines, checked by one hash over the run; generated
+        # files are keyed below Engine/Intermediate, and a patched .gen.cpp is overlaid.
+        gen = L.GENERATED + "Build/Win64/UE4/Inc/A/X.gen.cpp"
+        L.PATCHES = {gen: {2: (L.block_hash(["a", " b"]), L.Blank(3)), 5: (L.line_hash("e"), "")}}
+        assert L.patch_text(gen, "x\na\r\nb\nd\ne") == "x\n\r\n\nd\n"
+        for bad in ("x\na\nc\nd\ne", "x\na"):
+            try:
+                L.patch_text(gen, bad)
+                raise AssertionError("a changed run was blanked")
+            except SystemExit:
+                pass
+        L.PATCHES = {gen: {2: (L.block_hash(["a", "b"]), L.Blank(3)), 3: (L.line_hash("b"), "")}}
+        try:
+            L.patch_text(gen, "x\na\nb")
+            raise AssertionError("overlapping entries were applied")
+        except SystemExit:
+            pass
+        src = L.T.ENGINE / "Intermediate" / "Build" / "Win64" / "UE4" / "Inc" / "A" / "X.gen.cpp"
+        assert L.engine_rel(src) == gen and L.source_path(gen) == src
+        assert L.engine_rel(L.T.ENGINE_SOURCE / "Runtime" / "A.cpp") == "Runtime/A.cpp"
+        assert L.engine_rel(L.T.ROOT / "Other" / "A.cpp") is None
+        assert O.is_engine_source(src) and O.final_numbering({})(0, src) == (1, [], O.original_file(src))
+        assert not O.is_engine_source(src.with_name("Y.gen.cpp"))     # not patched: as it is
+        assert L.roots() == []
+        L.PATCHES = {L.GENERATED + "Build/Win64/UE4/Inc/A/X.generated.h": {1: (L.line_hash("x"), "y")}}
+        try:
+            L.roots()
+            raise AssertionError("a generated header was given a root")
+        except SystemExit:
+            pass
     finally:
         L.PATCHES = saved
     print("engine layout: ok")
@@ -1130,6 +1254,7 @@ def main() -> int:
     test_unwind()
     test_local_prediction()
     test_section_relative_runs()
+    test_section_relative_tiebreaks()
     test_literals()
     test_leave_one_out()
     test_literal_elimination()

@@ -18,7 +18,8 @@ An overlay also carries the line patches of tools/engine/layout.py (whole lines 
 for one, where Fortnite's engine declares a class differently); a patched file with no
 renumbering is overlaid with its own numbers and name, and so is every .cpp under a mirrored
 root (a module's patched Private directory), whose quote includes then name the mirror's
-copies of that root's headers.
+copies of that root's headers. A patched generated file (UHT's .gen.cpp, layout.GENERATED) is
+overlaid the same way.
 
 The directives change only numbering and the presumed file name, not the code. A directive is
 placed only where it cannot fall inside a macro's arguments, a comment, a string or a
@@ -56,11 +57,16 @@ def original_file(src: Path) -> str:
 
 
 def is_engine_source(path: Path) -> bool:
+    """An engine .cpp, or a generated .gen.cpp that tools/engine/layout.py patches."""
     try:
         rel = path.relative_to(T.ENGINE)
     except ValueError:
         return False
-    return rel.parts[0] in ("Source", "Plugins") and path.suffix.lower() == ".cpp"
+    if path.suffix.lower() != ".cpp":
+        return False
+    if rel.parts[0] in ("Source", "Plugins"):
+        return True
+    return rel.parts[0] == "Intermediate" and layout.engine_rel(path) in layout.PATCHES
 
 
 def raw_prefix(line: str, i: int) -> bool:

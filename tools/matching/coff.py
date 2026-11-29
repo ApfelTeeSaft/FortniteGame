@@ -62,14 +62,22 @@ class CoffObject:
             return raw.rstrip(b"\0").decode("latin-1")
 
         self.symbols: list[CoffSymbol | None] = []
+        weak = []
         i = 0
         while i < nsym:
             o = symptr + symsz * i
             raw = d[o:o + 8]
             value, sec, typ, storage, naux = struct.unpack_from(secfmt, d, o + 8)
             self.symbols.append(CoffSymbol(name_at(raw), value, sec, typ, storage))
+            if storage == 105 and naux:   # IMAGE_SYM_CLASS_WEAK_EXTERNAL: aux record's TagIndex
+                weak.append((self.symbols[-1].name, struct.unpack_from("<I", d, o + symsz)[0]))
             self.symbols.extend([None] * naux)
             i += 1 + naux
+        # A weak external's default: the symbol the linker uses when nothing defines the weak
+        # name itself (MSVC's vtables name ??_E, the vector deleting destructor, whose default
+        # is ??_G, the scalar one, unless the class is ever deleted as an array).
+        self.weak_defaults: dict[str, str] = {
+            n: self.symbols[t].name for n, t in weak if t < len(self.symbols) and self.symbols[t] is not None}
         self.sections: list[CoffSection] = []
         for s in range(nsec):
             o = hdr + 40 * s

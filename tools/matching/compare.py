@@ -54,6 +54,9 @@ HELD_SLOTS = True   # section-relative: never predict a .bss/.data slot another 
 # with both sides' predictions and which one the reference holds, for offline rule studies.
 SR_LOG_PATH = __import__("os").environ.get("FN_SR_LOG")
 SR_LOG: dict = {}
+# Also (<path>.nbrs): section-relative fields with an observed neighbour that several objects
+# define, every neighbour's prediction with the reference's verdict on it.
+SR_NBRS: dict = {}
 FOLD_LIMIT = 16   # longest relocation-free leaf body treated as ICF-folded (bytes)
 # Manifest categories placed in bulk by their masked bytes (tools/engine/map.py): they observe
 # only when exact, and never as ICF-folded bodies (their objects bring many tiny leaf bodies
@@ -124,10 +127,14 @@ class Resolver:
         self._literal_copy_sets: dict = {}
         self.entry_addrs: dict = {}
         self.entry_names: dict[int, str] = {}
+        self.entry_sources: dict[int, str] = {}   # the manifest's source file per entry
         self.entry_ranges: dict[int, tuple[int, int]] = {}   # reference RVA range per entry
         self.blocks: dict[str, dict] = {}
         self._name_index = None
         self.sr_info: dict = {}            # FN_SR_LOG: the last disagreement seen per field
+        self.sr_nbrs: dict = {}            # FN_SR_LOG: neighbours defined in several objects
+        self.entry_objects: dict[int, str] = {}   # the manifest's object per entry
+        self.shared_data: dict[str, list[str]] = {}   # symbols several objects define; set in main
         # ICF: (section name, body) of a relocation-free COMDAT function -> {address: entries}.
         self.folded_obs: dict = {}
         self._code_groups: dict = {}
@@ -143,10 +150,13 @@ class Resolver:
         s = obj.symbol(symbol)
         return (objpath, symbol) if s is not None and s.storage == 3 else symbol
 
-    def _observed(self, key, exclude: int | None) -> tuple[set[int], str]:
+    def _observed(self, key, exclude: int | None, source: str | None = None) -> tuple[set[int], str]:
+        """Addresses other entries observe `key` at; with `source`, only entries of that file."""
         vals, who, n = set(), [], 0
         for val, ents in self.observations.get(key, {}).items():
             others = ents - {exclude} if exclude in ents else ents
+            if source is not None:
+                others = {i for i in others if getattr(self, "entry_sources", {}).get(i) == source}
             if others:
                 vals.add(val)
                 n += len(others)
@@ -184,6 +194,16 @@ class Resolver:
         if len(vals) == 1:
             return [(next(iter(vals)), "corroborated: same symbol at this address in " + who)]
         if len(vals) > 1:
+            # An internal static of a unity object (a header's GlobalVectorConstants, a literal)
+            # has one copy per reference unit, and the reference may compile this object's .cpp
+            # files in different units. A .cpp is in exactly one unit, so the entries of the
+            # entry's own source file still agree. The subset is chosen by file, never by bytes.
+            src = getattr(self, "entry_sources", {}).get(exclude) if isinstance(mykey, tuple) else None
+            if src:
+                svals, swho = self._observed(mykey, exclude, source=src)
+                if len(svals) == 1:
+                    return [(next(iter(svals)), "corroborated (same source file): same symbol at "
+                                                "this address in " + swho)]
             return []
         pooled = self._pooled_constant(symbol, exclude)
         if pooled:
@@ -293,10 +313,21 @@ class Resolver:
                     nearest_at.append(j)
                     break
                 j += step
+        if SR_LOG_PATH:
+            self._log_neighbours(obj, objpath, symbol, exclude, sym, items, i, observed_pred)
         # Writable data is never folded, so a slot other entries observe holding another symbol
         # cannot be this one's: a prediction there walked past a static the layout does not hold.
         writable = HELD_SLOTS and obj.sections[sym.section - 1].name in (".bss", ".data")
         taken = lambda p: writable and self._held_by_others(p, symbol, exclude)
+        # A vtable's own slots come before its neighbours: neighbours that agree may both be
+        # copies the linker kept from other objects (a shared vtable, a pooled literal). On the
+        # vtable fields of every exact or relocation-equivalent entry (2026-11-29), a unique fit
+        # of the slots was the reference's value 2,512 times and not 9 times; none of the 9 is
+        # a field an exact entry resolves by its neighbours. A miss stays unresolved.
+        if symbol.startswith("??_7"):
+            direct = self._known_pointers(obj, symbol, exclude, need_first=False)
+            if direct:
+                return direct
         local = local_prediction(mine, nearest)
         if local is not None and not taken(local[0]):
             pred, basis = local
@@ -310,6 +341,14 @@ class Resolver:
         # The sides disagree. A side whose neighbour is the symbol's rigid partner, directly
         # next to it in the layout, decides (rigid_successor).
         (_, lpred, ldesc), (_, rpred, rdesc) = nearest
+
+        def mate_taken(p):
+            # Another static of the same function (or its guard) moved by the same shift lands on
+            # a slot another symbol holds.
+            if not writable:
+                return False
+            return any(self._held_by_others(p + off - mine, n, exclude)
+                       for off, n in self._scope_mates(objpath, obj.sections[sym.section - 1].name, items, symbol))
         if SR_LOG_PATH:
             def side_run(step, first):
                 count, j = 0, i + step
@@ -324,9 +363,11 @@ class Resolver:
             self.sr_info[(objpath, symbol, exclude)] = {
                 "section": obj.sections[sym.section - 1].name,
                 "left": {"pred": lpred, "run": side_run(-1, lpred), "items": i - nearest_at[0],
-                         "bytes": mine - items[nearest_at[0]][0], "taken": bool(taken(lpred))},
+                         "bytes": mine - items[nearest_at[0]][0], "taken": bool(taken(lpred)),
+                         "mate": mate_taken(lpred)},
                 "right": {"pred": rpred, "run": side_run(1, rpred), "items": nearest_at[1] - i,
-                          "bytes": items[nearest_at[1]][0] - mine, "taken": bool(taken(rpred))}}
+                          "bytes": items[nearest_at[1]][0] - mine, "taken": bool(taken(rpred)),
+                          "mate": mate_taken(rpred)}}
         if taken(lpred) != taken(rpred):
             pred, desc = (rpred, rdesc) if taken(lpred) else (lpred, ldesc)
             return [(pred, "section-relative (local) to " + desc + "; the other side's slot holds another symbol")]
@@ -352,6 +393,36 @@ class Resolver:
         if len(fit) == 1:
             return [(fit[0][0], "section-relative (local) to " + fit[0][1]
                      + f"; the vtable's own slots fit there, not where the other side predicts")]
+        # Two tie-breaks before the run rule, measured on the disagreements it decided (or left
+        # undecided) in a full run (2026-11-29):
+        # - another static of the symbol's own function, or its guard, moved by one side's shift
+        #   lands on a slot another symbol holds. One function's statics mostly keep their
+        #   offsets to each other (1,132 of 1,464 adjacent pairs observed in .bss), so that
+        #   side's shift is most likely wrong for the symbol too: the other side decides. It
+        #   turned 120 fields to the reference's value and 2 away from it;
+        # - in .bss and .data, only one side's nearest neighbour is a copy kept from another
+        #   object: a static several objects define (an inline function's, which the linker
+        #   keeps once), observed outside the span where other entries observe this group's own
+        #   statics (_kept_elsewhere). Where the linker put another object's copy says nothing of
+        #   this object's layout, so when the symbol is this object's own the other side
+        #   decides. In a full run it turned 53 fields there to the reference's value, none
+        #   away from it. In .rdata it turned 7 to it and 1 away: identical-COMDAT folding
+        #   gives read-only symbols that only one object defines (interface vtables, literals)
+        #   other objects' addresses too, so the own span says little there. Writable data is
+        #   never folded.
+        lm, rm = mate_taken(lpred), mate_taken(rpred)
+        if lm != rm:
+            pred, desc = (rpred, rdesc) if lm else (lpred, ldesc)
+            return [(pred, "section-relative (local) to " + desc + "; the other side puts another "
+                           "static of the same function on a slot another symbol holds")]
+        if writable and symbol not in getattr(self, "shared_data", {}):
+            secname = obj.sections[sym.section - 1].name
+            ls, rs = (self._kept_elsewhere(obj, objpath, secname, items, items[nearest_at[k]][1], exclude)
+                      for k in (0, 1))
+            if ls != rs:
+                pred, desc = (rpred, rdesc) if ls else (lpred, ldesc)
+                return [(pred, "section-relative (local) to " + desc + "; the other side's nearest "
+                               "neighbour is a copy several objects define, kept from another")]
         # The sides disagree: a gap next to the symbol. Each side's run is the observed
         # neighbours that agree with its nearest one, up to the first that does not. The
         # strictly longer run's prediction is used; that side holds more of the symbol's own
@@ -384,6 +455,101 @@ class Resolver:
         count, pred, desc = max(runs)
         extra = f" and {count - 1} more neighbours" if count > 1 else ""
         return [(pred, "section-relative (longer run) to " + desc + extra + f" ({min(lc, rc)} dissenting)")]
+
+    # Symbols several objects define. The linker keeps one copy of such a COMDAT, the first
+    # definer's, so its address lies among that object's contributions, not the others'.
+    def _definer_index(self) -> dict[str, list[str]]:
+        """External symbols defined in two or more of the entries' objects -> those objects.
+        Loads every entry's object."""
+        if getattr(self, "_defs", None) is None:
+            first: dict[str, str] = {}
+            multi: dict[str, list[str]] = {}
+            for objpath in sorted(set(self.entry_objects.values())):
+                try:
+                    o = load_obj(objpath)
+                except FileNotFoundError:
+                    continue
+                seen = set()
+                for s in o.symbols:
+                    if s is None or s.section <= 0 or s.storage != 2 or s.name in seen:
+                        continue
+                    seen.add(s.name)
+                    f = first.setdefault(s.name, objpath)
+                    if f != objpath:
+                        multi.setdefault(s.name, [f]).append(objpath)
+            self._defs = multi
+        return self._defs
+
+    def _own_span(self, obj, objpath: str, secname: str, items, exclude) -> tuple[int, int] | None:
+        """(lowest, highest) address at which entries other than `exclude` observe this layout
+        group's own symbols (those no other object defines), each at one address; or None."""
+        k = (objpath, secname)
+        if getattr(self, "_spans", None) is None:
+            self._spans = {}
+        lst = self._spans.get(k)
+        if lst is None:   # per pass: main resets _spans with the observations
+            lst = []
+            for _, name in items:
+                if name in self.shared_data:
+                    continue
+                d = self.observations.get(self.key(obj, objpath, name))
+                if d and len(d) == 1:
+                    lst.extend(d.items())
+            lst.sort(key=lambda t: t[0])
+            self._spans[k] = lst
+        lo = next((a for a, ents in lst if ents - {exclude}), None)
+        hi = next((a for a, ents in reversed(lst) if ents - {exclude}), None)
+        return None if lo is None else (lo, hi)
+
+    def _kept_elsewhere(self, obj, objpath: str, secname: str, items, name: str, exclude) -> bool:
+        """Whether neighbour `name` is a copy the linker kept from another object: a symbol
+        several objects define, observed (by entries other than `exclude`) at one address outside
+        this group's own span. (Skipping every shared neighbour measured worse: those that the
+        two sides agree on are often right.)"""
+        if name not in getattr(self, "shared_data", {}):
+            return False
+        vals, _ = self._observed(self.key(obj, objpath, name), exclude)
+        span = self._own_span(obj, objpath, secname, items, exclude)
+        return len(vals) == 1 and span is not None and not span[0] <= next(iter(vals)) <= span[1]
+
+    def _scope_mates(self, objpath: str, secname: str, items, symbol: str) -> list[tuple[int, str]]:
+        """The other statics of `symbol`'s function in this layout group (static_scope)."""
+        k = (objpath, secname)
+        idx = self._scopes.get(k) if hasattr(self, "_scopes") else None
+        if idx is None:
+            if not hasattr(self, "_scopes"):
+                self._scopes = {}
+            idx = defaultdict(list)
+            for off, name in items:
+                sc = static_scope(name)
+                if sc is not None:
+                    idx[sc].append((off, name))
+            self._scopes[k] = idx
+        sc = static_scope(symbol)
+        return [(off, n) for off, n in idx.get(sc, ()) if n != symbol] if sc is not None else []
+
+    def _log_neighbours(self, obj, objpath, symbol, exclude, sym, items, i, observed_pred) -> None:
+        """Record up to 8 observed neighbours per side (within 64 items) when one of them is
+        defined in several objects: how many define it, and whether it is kept elsewhere."""
+        defs, mine = self._definer_index(), items[i][0]
+        secname = obj.sections[sym.section - 1].name
+        sides = []
+        for step in (-1, 1):
+            lst, j = [], i + step
+            while 0 <= j < len(items) and len(lst) < 8 and abs(j - i) <= 64:
+                n = observed_pred(j)
+                if n is not None:
+                    name = items[j][1]
+                    d = defs.get(name)
+                    rec = {"name": name, "items": abs(j - i), "bytes": abs(items[j][0] - mine),
+                           "pred": n[1], "ndef": len(d) if d else 1}
+                    if d:
+                        rec["elsewhere"] = self._kept_elsewhere(obj, objpath, secname, items, name, exclude)
+                    lst.append(rec)
+                j += step
+            sides.append(lst)
+        if any(x["ndef"] > 1 for s in sides for x in s):
+            self.sr_nbrs[(objpath, symbol, exclude)] = {"section": secname, "left": sides[0], "right": sides[1]}
 
     @staticmethod
     def _folded_body(obj: CoffObject, symbol: str) -> tuple[str, bytes] | None:
@@ -601,7 +767,7 @@ class Resolver:
         if getattr(self, "_sg_ranges", None) is None:
             spans: dict = {}
             for k in self.observations:
-                if isinstance(k, tuple) and k[1].startswith("$SG"):
+                if isinstance(k, tuple) and len(k) == 2 and k[1].startswith("$SG"):
                     for v in self.observations[k]:
                         lo, hi = spans.get(k[0], (v, v))
                         spans[k[0]] = (min(lo, v), max(hi, v))
@@ -615,7 +781,7 @@ class Resolver:
         if getattr(self, "_sg_sorted", None) is None:
             allobs, own = [], {}
             for k, d in self.observations.items():
-                if isinstance(k, tuple) and k[1].startswith("$SG"):
+                if isinstance(k, tuple) and len(k) == 2 and k[1].startswith("$SG"):
                     for v, ents in d.items():
                         allobs.append((v, k[0]))
                         own.setdefault(k[0], []).append((v, ents))
@@ -675,35 +841,48 @@ class Resolver:
         hi = offs[offs.index(sym.value) + 1]
         own = getattr(self, "entry_ranges", {}).get(exclude) if exclude is not None else None
         functions = getattr(self, "functions", {})
+        # A slot naming a weak external (a destructor's ??_E) holds its default (??_G) unless some
+        # object defines the weak name itself.
+        weak = getattr(obj, "weak_defaults", {})
         slots = []
         for r in sec.relocs:
-            if r.kind != "ADDR64" or not sym.value <= r.offset < hi or r.symbol not in functions:
+            name = r.symbol if r.symbol in functions else weak.get(r.symbol)
+            if r.kind != "ADDR64" or not sym.value <= r.offset < hi or name not in functions:
                 continue
-            target = functions[r.symbol][0]
+            target = functions[name][0]
             if own is not None and own[0] <= target < own[1]:
                 continue
             addend = int.from_bytes(sec.data[r.offset:r.offset + 8], "little", signed=True)
-            slots.append((r.offset - sym.value, self.img.image_base + target + addend, r.symbol))
-        # The first slot must be among them: it pins the start. Without it, slots of a class whose
-        # virtuals differ (Fortnite's UObject has one virtual fewer, and its vtables lie back to
-        # back without RTTI) match one slot off.
-        if not slots or (need_first and min(s[0] for s in slots) != 0):
+            slots.append((r.offset - sym.value, self.img.image_base + target + addend, r.symbol,
+                          r.symbol not in functions))
+        if not slots:
             return []
         index = self._pointer_index()
-        first = min(slots, key=lambda s: len(index.get(s[1], ())))
-        cands = []
-        for at in index.get(first[1], ()):
-            base = at - first[0]
-            if all(self.dimg.read(base + off, 8) == val.to_bytes(8, "little") for off, val, _ in slots):
-                cands.append(base)
+
+        def fits(use):
+            # The first slot must be among them: it pins the start. Without it, slots of a class
+            # whose virtuals differ (Fortnite's UObject has one virtual fewer, and its vtables
+            # lie back to back without RTTI) match one slot off.
+            if not use or (need_first and min(s[0] for s in use) != 0):
+                return []
+            first = min(use, key=lambda s: len(index.get(s[1], ())))
+            return [at - first[0] for at in index.get(first[1], ())
+                    if all(self.dimg.read(at - first[0] + off, 8) == val.to_bytes(8, "little")
+                           for off, val, *_ in use)]
+        cands = fits(slots)
+        if not cands and any(s[3] for s in slots):
+            # A weak default that fits nowhere with the other slots (the reference's
+            # FAnimNode_Base has one virtual fewer before its destructor): the other slots alone.
+            slots = [s for s in slots if not s[3]]
+            cands = fits(slots)
         if places is not None:
             places.extend(cands)
         if len(cands) != 1:
             return []
         if not need_first:
-            # A pick between disagreeing neighbours, like the run rule: a miss is missing
-            # evidence (an unresolved field), not a contradiction.
-            return [(cands[0], f"section-relative (the vtable's own slots; the neighbours disagree): "
+            # Without the first slot the start is not pinned, so like a pick between neighbours
+            # a miss is missing evidence (an unresolved field), not a contradiction.
+            return [(cands[0], f"section-relative (the vtable's own slots): "
                                f"{len(slots)} slot(s) of exact functions ({slots[0][2][:60]}) are there "
                                f"and nowhere else together")]
         return [(cands[0], f"known pointers: {len(slots)} slot(s) of exact functions "
@@ -1112,6 +1291,15 @@ class Resolver:
             self.entry_addrs.setdefault(idx, set()).add(target)
 
 
+def static_scope(name: str) -> str | None:
+    """The enclosing function of a static local's decorated name, ?<name>@?<n>??<function>@4<type>
+    (its guard is ?$TSS<k>@ with the same scope), or None for any other name."""
+    k = name.find("@", 1) if name.startswith("?") else -1
+    if k < 0 or not name.startswith("?", k + 1) or "@4" not in name[k:]:
+        return None
+    return name[k + 1:name.rindex("@4")]
+
+
 _OUTER_CLASS = re.compile(r"\?OuterClass@\?1\?\?Z_Construct_UClass_(\w+)@@YAPEAVUClass@@XZ@")
 
 
@@ -1227,6 +1415,7 @@ def resolve_fields(cand: bytes, relocs, start: int, image_base: int, resolver: R
         else:
             if SR_LOG_PATH:
                 resolver.sr_info.clear()
+                resolver.sr_nbrs.clear()
             targets = resolver.resolve(obj, objpath, r.symbol, exclude) if size else []
         info = resolver.sr_info.pop((objpath, r.symbol, exclude), None) if SR_LOG_PATH and size and ref is not None else None
         if info is not None:
@@ -1239,6 +1428,20 @@ def resolve_fields(cand: bytes, relocs, start: int, image_base: int, resolver: R
                 info, symbol=r.symbol, object=objpath, entry=exclude, offset=r.offset,
                 truth="left" if holds(info["left"]["pred"]) else "right" if holds(info["right"]["pred"]) else "neither",
                 chosen=targets[0][1] if targets else "")
+        if SR_LOG_PATH and size and ref is not None and label is None:
+            nb = resolver.sr_nbrs.pop((objpath, r.symbol, exclude), None)
+            if nb is not None:
+                add0 = int.from_bytes(cand[r.offset:r.offset + size], "little", signed=size == 4)
+
+                def holds2(t):
+                    v = _field_value(r.kind, t, add0, start, r.offset, image_base)
+                    return v is not None and (v & ((1 << (8 * size)) - 1)).to_bytes(size, "little") == ref[r.offset:r.offset + size]
+                for x in nb["left"] + nb["right"]:
+                    x["ok"] = holds2(x["pred"])
+                SR_NBRS[(objpath, r.symbol, exclude, r.offset)] = dict(
+                    nb, symbol=r.symbol, object=objpath, entry=exclude, offset=r.offset,
+                    chosen=targets[0][1] if targets else "",
+                    chosen_ok=holds2(targets[0][0]) if targets else None)
         if not targets:
             unresolved.append((r.offset, size or 4, r.symbol, r.kind))
             continue
@@ -1557,8 +1760,16 @@ def main() -> int:
     resolver.bulk_entries = {i for i, e in enumerate(entries) if e.get("category") in BULK_CATEGORIES}
     for i, e in enumerate(entries):
         resolver.entry_names[i] = e["name"]
+        resolver.entry_sources[i] = e.get("source") or ""
+        if e.get("object") and e.get("symbol"):
+            resolver.entry_objects[i] = e["object"]
         if e.get("start_rva") and e.get("end_rva"):
             resolver.entry_ranges[i] = (int(e["start_rva"], 16), int(e["end_rva"], 16))
+
+    # Symbols several of the entries' objects define (the section-relative tie-break). This
+    # loads every entry's object up front.
+    resolver.shared_data = resolver._definer_index()
+    print(f"{len(resolver.shared_data)} symbols defined in several objects", file=sys.stderr)
 
     def snapshot() -> int:
         return hash(frozenset((repr(k), v, frozenset(ents))
@@ -1602,6 +1813,7 @@ def main() -> int:
             resolver._name_index = None
             resolver._sg_ranges = None
             resolver._sg_sorted = None
+            resolver._spans = None
             resolver.folded_obs = {}
             obs_lists = {i: results[i].pop("_observe", []) for i in evaluated}
             for source in (fixed_obs, obs_lists):
@@ -1643,6 +1855,9 @@ def main() -> int:
         for v in SR_LOG.values():
             v["entry"] = entries[v["entry"]].get("start_rva") if v["entry"] is not None else None
         Path(SR_LOG_PATH).write_text(json.dumps(list(SR_LOG.values()), indent=0), encoding="utf-8")
+        for v in SR_NBRS.values():
+            v["entry"] = entries[v["entry"]].get("start_rva") if v["entry"] is not None else None
+        Path(SR_LOG_PATH + ".nbrs").write_text(json.dumps(list(SR_NBRS.values())), encoding="utf-8")
 
     stale = []
     for i, res in results.items():
