@@ -1691,6 +1691,45 @@ deleting destructors. No regressions.
   neighbours, over 190 call sites), an older SDK's interface.
 - `BodyInstance.cpp`'s line numbers: they are 37 lower in the reference (`0xBE4 → 0xBBF`).
 
+### Tenth batch: seven post-process inputs (2026-11-30)
+
+**Choosing it.** The survey's next family, Slate widgets 0x20 earlier, is `SWidget`. Its
+constructor (`0x013EC2E0`, called by `SCompoundWidget`'s) equals ours up to
+`CullingBoundsExtension` (`0x1C`). It then stores one 8-byte vector at `0x2C` and `CachedGeometry`
+at `0x34`, where ours has `CachedGeometry` at `0x4C`. 4.20 put its prepass optimization in
+between: an optional `DesiredSize`, `VolatileDesiredSize`, `PrepassLayoutScaleMultiplier` and
+four flags. The reference has 4.19's plain `FVector2D DesiredSize`. Its widgets' virtual calls
+to slots from `0x170` on are also two slots lower. Modelling that means re-deriving 4.19's
+desired-size and prepass code (34 uses in `SWidget.h` and `SWidget.cpp`), so it is left for
+later.
+
+The post-process shaders came next, with members 0x50 earlier after `FPostProcessPassParameters`
+(`FPostProcessBloomSetupPS::BloomThreshold` at `0x16C`, ours `0x1BC`).
+
+**Measuring it.** `operator<<(FArchive&, FPostProcessPassParameters&)` (`0x01873E70`) equals ours
+except that it loops 7 times over the input arrays (`mov esi, 7`) where ours loops 11, and the
+fields after the arrays are 0x50 earlier. That is four inputs of 20 bytes each: two
+`FShaderResourceParameter`s and two `FShaderParameter`s. 4.20 extended `EPassInputId` from
+`ePId_Input6` to `ePId_Input10` for Diaphragm DOF. The reference holds no `/Engine/Private/
+DiaphragmDOF/` path and no `r.DOF.Gather.*` or `r.DOF.Recombine.*` variable, while
+`PostProcessBokehDOF` is there.
+
+**Modelled** (ENGINE_DIFFERENCES #31): `ePId_Input7` to `ePId_Input10` removed. Diaphragm DOF's
+passes stop using them, so they compile; they have no counterpart in the reference. The
+serializer then equals the reference apart from relocations.
+
+**Results.** 57,211 exact (57,126 before), 85 more, all post-process shaders (`FPostProcess*`,
+`TPostProcess*`). `map.py` places 30,465 engine functions (30,370 before).
+
+**5 regressed.** All are shader deleting destructors, `delete` with the class's size. The
+bodies placed at HEAD delete the 11-input sizes, 0x50 more than our classes now, so they are
+other classes' destructors. Four of the five are now exact where the reference deletes the new
+size; the fifth is a Diaphragm DOF shader's.
+
+A caveat these destructors show: masked-byte placement cannot tell identical bodies apart.
+`FPostProcessDiaphragmDOFGatherCS`'s destructor is exact at `0x017F3590`, a body of another
+class of the same size, since the reference has no Diaphragm DOF.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

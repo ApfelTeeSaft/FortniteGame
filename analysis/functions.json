@@ -2565,13 +2565,13 @@
             "offset": "0x0000000F",
             "symbol": "__real@3c8efa35",
             "rva": "0x02E623E0",
-            "evidence": "corroborated: same symbol at this address in DrawWireCone, FExponentialHeightFogSceneInfo::FExponentialHeightFogSceneInfo and 22 more"
+            "evidence": "corroborated: same symbol at this address in DrawWireCone, UWidgetComponent::ComputeComponentWidth and 22 more"
           },
           {
             "offset": "0x00000017",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000002F",
@@ -2679,7 +2679,7 @@
             "offset": "0x0000017E",
             "symbol": "__real@3c8efa35",
             "rva": "0x02E623E0",
-            "evidence": "corroborated: same symbol at this address in DrawWireCone, FExponentialHeightFogSceneInfo::FExponentialHeightFogSceneInfo and 22 more"
+            "evidence": "corroborated: same symbol at this address in DrawWireCone, UWidgetComponent::ComputeComponentWidth and 22 more"
           },
           {
             "offset": "0x0000018C",
@@ -3258,7 +3258,7 @@
             "offset": "0x0000006A",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000098",
@@ -3294,7 +3294,7 @@
             "offset": "0x000000E4",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000000F1",
@@ -3366,7 +3366,7 @@
             "offset": "0x000001AC",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000001C0",
@@ -3396,7 +3396,7 @@
             "offset": "0x0000022E",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x00000236",
@@ -3426,7 +3426,7 @@
             "offset": "0x00000269",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x00000271",
@@ -3438,7 +3438,7 @@
             "offset": "0x0000028F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000002AC",
@@ -3450,7 +3450,7 @@
             "offset": "0x000002B4",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x000002BC",
@@ -3480,7 +3480,7 @@
             "offset": "0x000002F5",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x000002FD",
@@ -3510,7 +3510,7 @@
             "offset": "0x0000037E",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000386",
@@ -4352,7 +4352,7 @@
             "offset": "0x0000004D",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000063",
@@ -4447,7 +4447,7 @@
             "offset": "0x0000003D",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -4815,7 +4815,7 @@
             "offset": "0x0000009E",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -5200,13 +5200,13 @@
             "offset": "0x00000010",
             "symbol": "__real@3c8efa35",
             "rva": "0x02E623E0",
-            "evidence": "corroborated: same symbol at this address in DrawWireCone, FExponentialHeightFogSceneInfo::FExponentialHeightFogSceneInfo and 22 more"
+            "evidence": "corroborated: same symbol at this address in DrawWireCone, UWidgetComponent::ComputeComponentWidth and 22 more"
           },
           {
             "offset": "0x0000001B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000034",
@@ -5266,7 +5266,7 @@
             "offset": "0x000000DC",
             "symbol": "__real@3c8efa35",
             "rva": "0x02E623E0",
-            "evidence": "corroborated: same symbol at this address in DrawWireCone, FExponentialHeightFogSceneInfo::FExponentialHeightFogSceneInfo and 22 more"
+            "evidence": "corroborated: same symbol at this address in DrawWireCone, UWidgetComponent::ComputeComponentWidth and 22 more"
           },
           {
             "offset": "0x000000EF",
@@ -5445,7 +5445,7 @@
             "offset": "0x000000AE",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000122",
@@ -5625,7 +5625,7 @@
             "offset": "0x000000B6",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -5871,7 +5871,7 @@
             "offset": "0x000000B0",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -6619,7 +6619,7 @@
             "offset": "0x000000D0",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x000000D8",
@@ -6691,7 +6691,7 @@
             "offset": "0x000001A7",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x000001B4",
@@ -7065,13 +7065,13 @@
             "offset": "0x00000008",
             "symbol": "__real@3c8efa35",
             "rva": "0x02E623E0",
-            "evidence": "corroborated: same symbol at this address in DrawWireCone, FExponentialHeightFogSceneInfo::FExponentialHeightFogSceneInfo and 22 more"
+            "evidence": "corroborated: same symbol at this address in DrawWireCone, UWidgetComponent::ComputeComponentWidth and 22 more"
           },
           {
             "offset": "0x00000013",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000002C",
@@ -7509,7 +7509,7 @@
             "offset": "0x00000048",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000068",
@@ -7545,7 +7545,7 @@
             "offset": "0x0000013A",
             "symbol": "__real@3c8efa35",
             "rva": "0x02E623E0",
-            "evidence": "corroborated: same symbol at this address in DrawWireCone, FExponentialHeightFogSceneInfo::FExponentialHeightFogSceneInfo and 22 more"
+            "evidence": "corroborated: same symbol at this address in DrawWireCone, UWidgetComponent::ComputeComponentWidth and 22 more"
           },
           {
             "offset": "0x00000150",
@@ -7694,7 +7694,7 @@
             "offset": "0x00000056",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000101",
@@ -7706,7 +7706,7 @@
             "offset": "0x0000010F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000001C4",
@@ -7718,7 +7718,7 @@
             "offset": "0x000001D2",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000002C0",
@@ -7813,7 +7813,7 @@
             "offset": "0x000000B3",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000147",
@@ -7860,7 +7860,7 @@
             "offset": "0x0000001B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000005E",
@@ -7896,7 +7896,7 @@
             "offset": "0x0000013C",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000157",
@@ -7955,7 +7955,7 @@
             "offset": "0x0000001B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000005E",
@@ -7991,7 +7991,7 @@
             "offset": "0x0000013C",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000157",
@@ -8050,7 +8050,7 @@
             "offset": "0x0000001B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000005E",
@@ -8086,7 +8086,7 @@
             "offset": "0x0000013C",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000157",
@@ -8139,7 +8139,7 @@
             "offset": "0x00000013",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000053",
@@ -8175,7 +8175,7 @@
             "offset": "0x00000139",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000015D",
@@ -8223,7 +8223,7 @@
             "offset": "0x0000035F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000003CD",
@@ -8270,7 +8270,7 @@
             "offset": "0x00000013",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000053",
@@ -8306,7 +8306,7 @@
             "offset": "0x00000139",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000015D",
@@ -8354,7 +8354,7 @@
             "offset": "0x0000035F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000003CD",
@@ -8401,7 +8401,7 @@
             "offset": "0x00000013",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000053",
@@ -8437,7 +8437,7 @@
             "offset": "0x00000139",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000015D",
@@ -8485,7 +8485,7 @@
             "offset": "0x0000035F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000003CD",
@@ -8532,7 +8532,7 @@
             "offset": "0x00000013",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000053",
@@ -8568,7 +8568,7 @@
             "offset": "0x00000139",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000015D",
@@ -8616,7 +8616,7 @@
             "offset": "0x0000035F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000003CD",
@@ -8663,7 +8663,7 @@
             "offset": "0x00000013",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000053",
@@ -8699,7 +8699,7 @@
             "offset": "0x00000139",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000015D",
@@ -8747,7 +8747,7 @@
             "offset": "0x0000035F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000003CD",
@@ -8794,7 +8794,7 @@
             "offset": "0x00000013",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000053",
@@ -8830,7 +8830,7 @@
             "offset": "0x00000139",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000015D",
@@ -8878,7 +8878,7 @@
             "offset": "0x0000035F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000003CD",
@@ -9013,7 +9013,7 @@
             "offset": "0x00000003",
             "symbol": "__xmm@3f800000000000000000000000000000",
             "rva": "0x02E624E0",
-            "evidence": "corroborated: same symbol at this address in TOctree<class TVolumeLightingSample<3>,struct FLightVolumeOctreeSemantics>::TConstIterator<class TInlineAllocator<99,class FDefaultAllocator> >::Advance, UKismetMathLibrary::TLerp and 16 more"
+            "evidence": "corroborated: same symbol at this address in UKismetMathLibrary::TLerp, dynamic initializer for GlobalVectorConstants::Float0001 (UMG.1) and 16 more"
           },
           {
             "offset": "0x0000000A",
@@ -9136,7 +9136,7 @@
             "offset": "0x00000003",
             "symbol": "__xmm@bf800000bf800000bf800000bf800000",
             "rva": "0x02E62640",
-            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::FloatMinusOne (GameplayTags.1), dynamic initializer for GlobalVectorConstants::FloatMinusOne (UMG.1) and 4 more"
+            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::FloatMinusOne (UMG.1), dynamic initializer for GlobalVectorConstants::FloatMinusOne (UnrealMath) and 4 more"
           }
         ],
         "unresolved_relocations": [
@@ -9178,7 +9178,7 @@
             "offset": "0x00000003",
             "symbol": "__xmm@3f8000003f8000003f8000003f800000",
             "rva": "0x02E624F0",
-            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::FloatOne (Engine.37), dynamic initializer for GlobalVectorConstants::FloatOne (Engine.39) and 128 more"
+            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::FloatOne (Engine.5), dynamic initializer for GlobalVectorConstants::FloatOne (Engine.8) and 128 more"
           },
           {
             "offset": "0x0000000A",
@@ -9885,7 +9885,7 @@
             "offset": "0x00000004",
             "symbol": "__xmm@00000000ffffffffffffffffffffffff",
             "rva": "0x02E62420",
-            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::XYZMask (Engine.37), dynamic initializer for GlobalVectorConstants::XYZMask (FortniteGame.6) and 124 more"
+            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::XYZMask (Engine.4), dynamic initializer for GlobalVectorConstants::XYZMask (ImmediatePhysics.1) and 124 more"
           },
           {
             "offset": "0x0000000C",
@@ -10299,7 +10299,7 @@
             "offset": "0x00000003",
             "symbol": "__xmm@3f800000000000000000000000000000",
             "rva": "0x02E624E0",
-            "evidence": "corroborated: same symbol at this address in TOctree<class TVolumeLightingSample<3>,struct FLightVolumeOctreeSemantics>::TConstIterator<class TInlineAllocator<99,class FDefaultAllocator> >::Advance, UKismetMathLibrary::TLerp and 16 more"
+            "evidence": "corroborated: same symbol at this address in UKismetMathLibrary::TLerp, dynamic initializer for GlobalVectorConstants::Float0001 (UMG.1) and 16 more"
           },
           {
             "offset": "0x0000000A",
@@ -10464,7 +10464,7 @@
             "offset": "0x00000003",
             "symbol": "__xmm@bf800000bf800000bf800000bf800000",
             "rva": "0x02E62640",
-            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::FloatMinusOne (GameplayTags.1), dynamic initializer for GlobalVectorConstants::FloatMinusOne (UMG.1) and 4 more"
+            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::FloatMinusOne (Engine.18), dynamic initializer for GlobalVectorConstants::FloatMinusOne (UMG.1) and 4 more"
           },
           {
             "offset": "0x0000000A",
@@ -10505,7 +10505,7 @@
             "offset": "0x00000003",
             "symbol": "__xmm@3f8000003f8000003f8000003f800000",
             "rva": "0x02E624F0",
-            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::FloatOne (Engine.37), dynamic initializer for GlobalVectorConstants::FloatOne (Engine.39) and 128 more"
+            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::FloatOne (Engine.5), dynamic initializer for GlobalVectorConstants::FloatOne (Engine.8) and 128 more"
           },
           {
             "offset": "0x0000000A",
@@ -11156,7 +11156,7 @@
             "offset": "0x00000004",
             "symbol": "__xmm@00000000ffffffffffffffffffffffff",
             "rva": "0x02E62420",
-            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::XYZMask (Engine.37), dynamic initializer for GlobalVectorConstants::XYZMask (FortniteGame.6) and 124 more"
+            "evidence": "corroborated: same symbol at this address in dynamic initializer for GlobalVectorConstants::XYZMask (Engine.4), dynamic initializer for GlobalVectorConstants::XYZMask (ImmediatePhysics.1) and 124 more"
           },
           {
             "offset": "0x0000000C",
@@ -11805,13 +11805,13 @@
             "offset": "0x000004C5",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000054E",
             "symbol": "__xmm@3f800000000000000000000000000000",
             "rva": "0x02E624E0",
-            "evidence": "corroborated: same symbol at this address in TOctree<class TVolumeLightingSample<3>,struct FLightVolumeOctreeSemantics>::TConstIterator<class TInlineAllocator<99,class FDefaultAllocator> >::Advance, dynamic initializer for GlobalVectorConstants::Float0001 (KismetMathLibrary) and 16 more"
+            "evidence": "corroborated: same symbol at this address in TOctree<class TVolumeLightingSample<3>,struct FLightVolumeOctreeSemantics>::TConstIterator<class TInlineAllocator<99,class FDefaultAllocator> >::Advance, dynamic initializer for GlobalVectorConstants::Float0001 (UMG.1) and 16 more"
           },
           {
             "offset": "0x000005AA",
@@ -11823,7 +11823,7 @@
             "offset": "0x0000066E",
             "symbol": "__xmm@3f800000000000000000000000000000",
             "rva": "0x02E624E0",
-            "evidence": "corroborated: same symbol at this address in TOctree<class TVolumeLightingSample<3>,struct FLightVolumeOctreeSemantics>::TConstIterator<class TInlineAllocator<99,class FDefaultAllocator> >::Advance, dynamic initializer for GlobalVectorConstants::Float0001 (KismetMathLibrary) and 16 more"
+            "evidence": "corroborated: same symbol at this address in TOctree<class TVolumeLightingSample<3>,struct FLightVolumeOctreeSemantics>::TConstIterator<class TInlineAllocator<99,class FDefaultAllocator> >::Advance, dynamic initializer for GlobalVectorConstants::Float0001 (UMG.1) and 16 more"
           },
           {
             "offset": "0x000006AA",
@@ -11853,7 +11853,7 @@
             "offset": "0x00000877",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x00000888",
@@ -12007,7 +12007,7 @@
             "offset": "0x000001BF",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000257",
@@ -12090,7 +12090,7 @@
             "offset": "0x000000C6",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000001B7",
@@ -12108,7 +12108,7 @@
             "offset": "0x000001D3",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000249",
@@ -12208,7 +12208,7 @@
             "offset": "0x00000053",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -12255,7 +12255,7 @@
             "offset": "0x0000003B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -12330,7 +12330,7 @@
             "offset": "0x00000040",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000135",
@@ -12411,7 +12411,7 @@
             "offset": "0x0000003B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -12458,7 +12458,7 @@
             "offset": "0x0000003B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -12912,7 +12912,7 @@
             "offset": "0x00000014",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000053",
@@ -12924,7 +12924,7 @@
             "offset": "0x0000009F",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [],
@@ -12959,7 +12959,7 @@
             "offset": "0x00000014",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000053",
@@ -12971,7 +12971,7 @@
             "offset": "0x0000009F",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [],
@@ -13012,7 +13012,7 @@
             "offset": "0x00000038",
             "symbol": "__real@3b808081",
             "rva": "0x02E760D8",
-            "evidence": "corroborated: same symbol at this address in FilteredVolumeLookup<struct FColor>, UHapticFeedbackEffect_SoundWave::GetValues and 6 more"
+            "evidence": "corroborated: same symbol at this address in FilteredVolumeLookup<unsigned char>, UHapticFeedbackEffect_SoundWave::GetValues and 6 more"
           }
         ],
         "unresolved_relocations": [],
@@ -13195,7 +13195,7 @@
             "offset": "0x0000013F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -13372,7 +13372,7 @@
             "offset": "0x00000183",
             "symbol": "__real@3b808081",
             "rva": "0x02E760D8",
-            "evidence": "corroborated: same symbol at this address in FilteredVolumeLookup<struct FColor>, UHapticFeedbackEffect_SoundWave::GetValues and 6 more"
+            "evidence": "corroborated: same symbol at this address in FilteredVolumeLookup<unsigned char>, UHapticFeedbackEffect_SoundWave::GetValues and 6 more"
           }
         ],
         "unresolved_relocations": [],
@@ -13496,7 +13496,7 @@
             "offset": "0x0000000C",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000022",
@@ -13514,7 +13514,7 @@
             "offset": "0x00000163",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [],
@@ -13810,7 +13810,7 @@
             "offset": "0x000000C3",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x000000CB",
@@ -13983,7 +13983,7 @@
             "offset": "0x0000006E",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000086",
@@ -14234,7 +14234,7 @@
             "offset": "0x0000013B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -14634,7 +14634,7 @@
             "offset": "0x000000DC",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000000FC",
@@ -14670,7 +14670,7 @@
             "offset": "0x0000017B",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000001D2",
@@ -14865,7 +14865,7 @@
             "offset": "0x000000F3",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000189",
@@ -15042,7 +15042,7 @@
             "offset": "0x00000086",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000092",
@@ -15066,7 +15066,7 @@
             "offset": "0x00000161",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000198",
@@ -15298,7 +15298,7 @@
             "offset": "0x000000DF",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000000F6",
@@ -15540,7 +15540,7 @@
             "offset": "0x00000007",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x0000002A",
@@ -15564,7 +15564,7 @@
             "offset": "0x00000064",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -15611,7 +15611,7 @@
             "offset": "0x00000060",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           }
         ],
         "unresolved_relocations": [],
@@ -15908,7 +15908,7 @@
             "offset": "0x00000083",
             "symbol": "__real@40000000",
             "rva": "0x02E76108",
-            "evidence": "corroborated: same symbol at this address in AlgoImpl::IntroSortInternal<struct TextBiDi::FTextDirectionInfo,struct FIdentityFunctor,struct TDereferenceWrapper<struct TextBiDi::FTextDirectionInfo,class <lambda_4b583d2980a0c8d8071920f5d5673465> > >, FindBoxOpposingNormal and 142 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 142 more"
           },
           {
             "offset": "0x00000106",
@@ -15961,7 +15961,7 @@
             "offset": "0x0000014F",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -16574,7 +16574,7 @@
             "offset": "0x00000464",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 164 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 164 more"
           },
           {
             "offset": "0x00000617",
@@ -16759,7 +16759,7 @@
             "offset": "0x0000000C",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000023",
@@ -16789,13 +16789,13 @@
             "offset": "0x000000DD",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000194",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x000001F1",
@@ -16807,7 +16807,7 @@
             "offset": "0x000002BE",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [
@@ -16890,7 +16890,7 @@
             "offset": "0x0000003B",
             "symbol": "?QuantizeSize@FMemory@@SA_K_KI@Z",
             "rva": "0x011455C0",
-            "evidence": "corroborated: same symbol at this address in TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeShrink, TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeTo and 297 more"
+            "evidence": "corroborated: same symbol at this address in TArray<class FInterpCurvePoint<struct FVector>,class FDefaultAllocator>::ResizeTo, TArray<struct FComponentOverrideRecord,class FDefaultAllocator>::ResizeShrink and 297 more"
           },
           {
             "offset": "0x0000007B",
@@ -16931,7 +16931,7 @@
             "offset": "0x0000003B",
             "symbol": "?QuantizeSize@FMemory@@SA_K_KI@Z",
             "rva": "0x011455C0",
-            "evidence": "corroborated: same symbol at this address in TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeShrink, TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeTo and 297 more"
+            "evidence": "corroborated: same symbol at this address in TArray<class FInterpCurvePoint<struct FVector>,class FDefaultAllocator>::ResizeTo, TArray<struct FComponentOverrideRecord,class FDefaultAllocator>::ResizeShrink and 297 more"
           },
           {
             "offset": "0x00000067",
@@ -16972,7 +16972,7 @@
             "offset": "0x0000001E",
             "symbol": "?QuantizeSize@FMemory@@SA_K_KI@Z",
             "rva": "0x011455C0",
-            "evidence": "corroborated: same symbol at this address in TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeShrink, TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeTo and 297 more"
+            "evidence": "corroborated: same symbol at this address in TArray<class FInterpCurvePoint<struct FVector>,class FDefaultAllocator>::ResizeTo, TArray<struct FComponentOverrideRecord,class FDefaultAllocator>::ResizeShrink and 297 more"
           },
           {
             "offset": "0x00000051",
@@ -17072,7 +17072,7 @@
             "offset": "0x00000003",
             "symbol": "__xmm@3f800000000000000000000000000000",
             "rva": "0x02E624E0",
-            "evidence": "corroborated: same symbol at this address in TOctree<class TVolumeLightingSample<3>,struct FLightVolumeOctreeSemantics>::TConstIterator<class TInlineAllocator<99,class FDefaultAllocator> >::Advance, UKismetMathLibrary::TLerp and 16 more"
+            "evidence": "corroborated: same symbol at this address in UKismetMathLibrary::TLerp, dynamic initializer for GlobalVectorConstants::Float0001 (UMG.1) and 16 more"
           },
           {
             "offset": "0x0000000A",
@@ -17493,7 +17493,7 @@
             "offset": "0x000000F0",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           },
           {
             "offset": "0x00000105",
@@ -17683,7 +17683,7 @@
             "offset": "0x000000AA",
             "symbol": "__real@3f000000",
             "rva": "0x02E623F0",
-            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, FindConvexMeshOpposingNormal and 163 more"
+            "evidence": "corroborated: same symbol at this address in FindBoxOpposingNormal, TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics>::TOctree<class FPrimitiveSceneInfoCompact,struct FPrimitiveOctreeSemantics> and 163 more"
           }
         ],
         "unresolved_relocations": [],
@@ -17830,7 +17830,7 @@
             "offset": "0x00000026",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000038",
@@ -17944,7 +17944,7 @@
             "offset": "0x000002E0",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [
@@ -17992,7 +17992,7 @@
             "offset": "0x00000026",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000038",
@@ -18106,7 +18106,7 @@
             "offset": "0x000002E0",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [
@@ -18154,7 +18154,7 @@
             "offset": "0x00000026",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000038",
@@ -18268,7 +18268,7 @@
             "offset": "0x000002D9",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [
@@ -18316,7 +18316,7 @@
             "offset": "0x00000026",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000038",
@@ -18430,7 +18430,7 @@
             "offset": "0x000002D9",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [
@@ -18478,7 +18478,7 @@
             "offset": "0x00000026",
             "symbol": "__security_cookie",
             "rva": "0x0462E0F0",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           },
           {
             "offset": "0x00000038",
@@ -18592,7 +18592,7 @@
             "offset": "0x000002D9",
             "symbol": "__security_check_cookie",
             "rva": "0x02D98D00",
-            "evidence": "corroborated: same symbol at this address in FSlateBatchData::SetRenderDataHandle, FindConvexMeshOpposingNormal and 300 more"
+            "evidence": "corroborated: same symbol at this address in FindConvexMeshOpposingNormal, UGameplayAbility::execSendGameplayEvent and 300 more"
           }
         ],
         "unresolved_relocations": [
@@ -18675,7 +18675,7 @@
             "offset": "0x00000036",
             "symbol": "?QuantizeSize@FMemory@@SA_K_KI@Z",
             "rva": "0x011455C0",
-            "evidence": "corroborated: same symbol at this address in TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeShrink, TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeTo and 297 more"
+            "evidence": "corroborated: same symbol at this address in TArray<class FInterpCurvePoint<struct FVector>,class FDefaultAllocator>::ResizeTo, TArray<struct FComponentOverrideRecord,class FDefaultAllocator>::ResizeShrink and 297 more"
           },
           {
             "offset": "0x00000060",
@@ -19947,7 +19947,7 @@
             "offset": "0x00000037",
             "symbol": "?QuantizeSize@FMemory@@SA_K_KI@Z",
             "rva": "0x011455C0",
-            "evidence": "corroborated: same symbol at this address in TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeShrink, TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeTo and 297 more"
+            "evidence": "corroborated: same symbol at this address in TArray<class FInterpCurvePoint<struct FVector>,class FDefaultAllocator>::ResizeTo, TArray<struct FComponentOverrideRecord,class FDefaultAllocator>::ResizeShrink and 297 more"
           },
           {
             "offset": "0x00000063",
@@ -19988,7 +19988,7 @@
             "offset": "0x0000001E",
             "symbol": "?QuantizeSize@FMemory@@SA_K_KI@Z",
             "rva": "0x011455C0",
-            "evidence": "corroborated: same symbol at this address in TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeShrink, TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeTo and 297 more"
+            "evidence": "corroborated: same symbol at this address in TArray<class FInterpCurvePoint<struct FVector>,class FDefaultAllocator>::ResizeTo, TArray<struct FComponentOverrideRecord,class FDefaultAllocator>::ResizeShrink and 297 more"
           },
           {
             "offset": "0x00000051",
@@ -20029,7 +20029,7 @@
             "offset": "0x0000001D",
             "symbol": "?QuantizeSize@FMemory@@SA_K_KI@Z",
             "rva": "0x011455C0",
-            "evidence": "corroborated: same symbol at this address in TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeShrink, TArray<class FSceneView *,class TInlineAllocator<3,class FDefaultAllocator> >::ResizeTo and 297 more"
+            "evidence": "corroborated: same symbol at this address in TArray<class FInterpCurvePoint<struct FVector>,class FDefaultAllocator>::ResizeTo, TArray<struct FComponentOverrideRecord,class FDefaultAllocator>::ResizeShrink and 297 more"
           },
           {
             "offset": "0x0000004E",

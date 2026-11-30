@@ -566,6 +566,23 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         4724: ("44db15465d65", "\tbool bUseContactModification = false;"),
         5001: ("6265d7122f46", Blank(5026)),                           # UpdateInterpolateWhenSubStepping
     },
+    # Seven post-process pass inputs, as before 4.20 (ENGINE_DIFFERENCES #31): the reference's
+    # operator<<(FArchive&, FPostProcessPassParameters&) (0x01873E70) loops 7 times over the input
+    # arrays where ours loops 11, and every post-process shader's members after
+    # FPostProcessPassParameters are 0x50 earlier (four inputs of 20 bytes). Inputs 7 to 10 are
+    # 4.20's for Diaphragm DOF, of which the reference holds nothing (no DiaphragmDOF shader path,
+    # no r.DOF.Gather or r.DOF.Recombine variable); its passes stop using them, to compile.
+    "Runtime/Renderer/Public/PostProcessParameters.h": {
+        29: ("5cad374c026f", ""), 30: ("cac1d92f4f30", ""), 31: ("9e6c322b1fc1", ""), 32: ("29460e57c84c", ""),
+    },
+    "Runtime/Renderer/Private/PostProcess/DiaphragmDOFGraph.cpp": {
+        715: ("8abc329da225", ""), 716: ("5fd80fd857b3", ""), 717: ("f5a0c7b3bbe2", ""), 724: ("795d54ac17a9", ""),
+    },
+    "Runtime/Renderer/Private/PostProcess/DiaphragmDOFPasses.cpp": {
+        1794: ("ff44d489666e", "\telse if (true)"),
+        1800: ("5b1e03473b50", ""),
+        1822: ("cc072705f712", "\t\tFIntPoint DOFGatherBufferSize = GetInputDesc(ePId_Input3)->Extent;"),
+    },
     GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
         549: ("61019771839b", Blank(559)),
