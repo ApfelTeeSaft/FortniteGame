@@ -1730,6 +1730,79 @@ A caveat these destructors show: masked-byte placement cannot tell identical bod
 `FPostProcessDiaphragmDOFGatherCS`'s destructor is exact at `0x017F3590`, a body of another
 class of the same size, since the reference has no Diaphragm DOF.
 
+### Eleventh batch: `SWidget` without layout caching (2026-11-30)
+
+**Choosing it.** The tenth batch had set this family aside. It is the largest one left: about
+800 displacement-only near misses in Slate, SlateCore, UMG, AppFramework and MoviePlayer.
+Their members are 0x20 earlier and their widget virtual calls two slots lower.
+
+**Measuring it.** `SWidget` in the reference:
+- Its constructor (`0x013EC2E0`) initializes a plain `FVector2D DesiredSize` at `0x2C` from
+  `FVector2D::ZeroVector`, then `CachedGeometry` at `0x34`. Ours has 0x18 more bytes at that
+  point, and `EnabledState`'s 16-byte alignment adds the other 8.
+- `CacheDesiredSize` (`0x013C2940`) calls `ComputeDesiredSize` at slot `0x148` and stores at
+  `0x2C`.
+- Its vtable (`0x034FF3C0`) goes from `GetWindowZoneOverride` straight to `CacheDesiredSize`.
+  4.20's `ChildLayoutChanged` and `ValidatePathToChild` are not there.
+- `SlatePrepass(float)` (`0x01451950`) recurses into the children that are not collapsed and
+  tail-calls `CacheDesiredSize`. `SlatePrepass()` (`0x01451A60`) calls it with the application
+  scale. Neither tests a variable, and the image holds no `Slate.EnableLayoutCaching`.
+
+4.20's layout caching (the optional sizes, `InvalidatePrepass`, `LayoutChanged`) is therefore
+not in the fork. Inlining shows the same:
+- Slate's `SMenuAnchor::ComputeDesiredSize` reads `0x2C` itself. The by-value getter at
+  `0x0142BFD0` is `GetDesiredSize`'s out-of-line copy, with 4 callers.
+- `Invalidate` is inlined at 72 sites without a `LayoutChanged` call (`SetVisibility` at
+  `0x01450E90`).
+
+**Parent pointers.** The fork has them (`ParentWidgetPtr` is at `0x270`), but in an earlier form:
+- `AssignParentWidget` (`0x013F95C0`) only stores the pointer.
+- 6 of its 11 callers detach a widget by passing an empty pointer, among them `FSlotBase`'s
+  destructor, `DetachWidget` and `TSlotlessChildren<SWidget>::Empty`. 4.20 calls
+  `ConditionallyDetatchParentWidget` there.
+- The image holds no `Slate.EnableFastWidgetPath`.
+- `TSlotlessChildren::Add` (`0x014C9470`) does not invalidate a prepass, though
+  `FSlateTextLayout`'s constructor still sets the children's flag (`0x0150C8E4`).
+
+**Modelled** (ENGINE_DIFFERENCES #32 and #33):
+- `SWidget`'s members and the two virtuals.
+- 4.19's `SlatePrepass`, inline `GetDesiredSize` and `Invalidate`.
+- No caching or fast-path variables, and no code that tests them.
+- Detaching with an empty pointer, and `AssignParentWidget` without the parent's invalidation.
+
+These are 19 files, all through `layout.py`. The constructor, both `SlatePrepass`s and
+`CacheDesiredSize` then equal the reference apart from relocations. `EInvalidateWidget` keeps
+4.20's values: inlined calls with constant reasons do not show them.
+
+**Results.**
+- 57,898 exact (57,211 before), 687 more: Slate 499, SlateCore 67, UMG 65, AppFramework 44,
+  Engine 19, MoviePlayer 8, others 10.
+- `map.py` places 31,300 engine functions (30,465 before).
+
+**24 regressed.**
+- **18 are corrections.**
+  - 17 `TIntrusiveReferenceController<SWidget-derived>` deleting destructors: the bodies placed
+    at HEAD delete exactly 0x20 more than the classes now hold, so they are other classes'.
+    13 are now exact where the reference deletes the new size.
+  - `SErrorHint::AsWidget`: the HEAD body reads its shared pointer at `this-0x520`; ours now
+    reads `this-0x500` and is exact at `0x015972F0`.
+- **4 are UMG constructors** (`UWidget`, `UContentWidget`, `UNativeWidgetHost`, `USpacer`), now
+  relocation-equivalent: the vtable each stores no longer resolves. `UWidget::IsHovered` is
+  now exact at `0x01BB0420` (it calls `SWidget::IsHovered` at slot `0x198`), and the
+  reference's `UWidget` vtable (`0x03683A18`) does not hold it.
+  - The fork's `IsHovered` is not virtual: `execIsHovered` (`0x01BFDBC0`) calls it directly.
+  - The fork's `UWidget` registers 38 natives, without 4.20's `GetOwningLocalPlayer` and
+    `HasMouseCaptureByUser`.
+  - So its later slots are 8 and then 16 lower (`RemoveFromParent` at `0x250`,
+    `SynchronizeProperties` at `0x260`).
+  - At HEAD the vtable's fit rested on one slot (`DeferredRegister`); the newly exact slot
+    refutes it. Modelling `UWidget`'s interface needs patches to UHT's generated code, so it
+    is left for its own batch.
+- **2 are neighbour churn.** The lambda in `PrimitiveDrawingUtils.cpp` (`0x0222E0B0`) and its
+  delegate's `ExecuteIfSafe` are relocation-equivalent: a delegate vtable observed elsewhere
+  is now the nearer neighbour of the lambda's string literal and outvotes the literal
+  neighbour, which predicted correctly at HEAD.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

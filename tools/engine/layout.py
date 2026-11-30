@@ -583,6 +583,104 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         1800: ("5b1e03473b50", ""),
         1822: ("cc072705f712", "\t\tFIntPoint DOFGatherBufferSize = GetInputDesc(ePId_Input3)->Extent;"),
     },
+    # SWidget without 4.20's layout caching (ENGINE_DIFFERENCES #32). The reference's constructor
+    # (0x013EC2E0) stores a plain FVector2D DesiredSize at 0x2C (from FVector2D::ZeroVector) and
+    # CachedGeometry at 0x34, where ours has the two optional sizes, the prepass scale and four
+    # flags, then CachedGeometry at 0x4C; every member after them is 0x20 earlier (0x18, and 8 of
+    # EnabledState's alignment). Its CacheDesiredSize (0x013C2940) calls ComputeDesiredSize at
+    # slot 0x148 and stores at 0x2C; its vtable (0x034FF3C0) has no ChildLayoutChanged and no
+    # ValidatePathToChild between GetWindowZoneOverride and CacheDesiredSize, so every later slot is
+    # two lower. Its SlatePrepass (0x01451950) and SlatePrepass() (0x01451A60) test no caching
+    # variable, and the image holds no Slate.EnableLayoutCaching. GetDesiredSize is inline (Slate's
+    # SMenuAnchor::ComputeDesiredSize reads 0x2C; 0x0142BFD0 is the out-of-line copy, 4 callers),
+    # and so is Invalidate, without LayoutChanged (72 sites, SWidget::SetVisibility at 0x01450E90
+    # among them). TSlotlessChildren's Add (0x014C9470) assigns the parent without invalidating a
+    # prepass, though the reference keeps its flag (FSlateTextLayout's constructor sets it at
+    # 0x0150C8E4).
+    "Runtime/SlateCore/Public/Widgets/SWidget.h": {
+        664: ("7513c3cfd236", ""),                                     # LayoutChanged
+        665: ("11f8e5729799", ""),                                     # ChildLayoutChanged
+        668: ("89605da8b99d", ""),                                     # InvalidatePrepass
+        671: ("c2a4a67f7c40", "\tFVector2D GetDesiredSize() const { return DesiredSize; }"),
+        676: ("caf4bb6e8b0d", ""),                                     # ConditionallyDetatchParentWidget
+        678: ("9caa69370fbd", ""),                                     # ValidatePathToChild
+        697: ("eeed46e57e62", "\t\tDesiredSize = InDesiredSize;"),    # Advanced_SetDesiredSize
+        698: ("e3a9ad15d3b2", Blank(714)),
+        968: ("a454fa288700", "\tFORCEINLINE void Invalidate(EInvalidateWidget InvalidateReason) { "
+              "const bool bWasVolatile = IsVolatileIndirectly() || IsVolatile(); "
+              "const bool bVolatilityChanged = EnumHasAnyFlags(InvalidateReason, EInvalidateWidget::Volatility) "
+              "? Advanced_InvalidateVolatility() : false; "
+              "if (bWasVolatile == false || bVolatilityChanged) { Advanced_ForceInvalidateLayout(); } }"),
+        1452: ("a5518c0c0bfd", "\tFVector2D DesiredSize;"),
+        1453: ("3ec59fe67b3e", ""), 1455: ("8968b8fce82b", ""), 1458: ("709ea1be321a", ""),
+        1460: ("45d9f9f5dafc", ""), 1462: ("fc302eac0f66", ""), 1465: ("84d32c17fbdc", ""),
+    },
+    "Runtime/SlateCore/Private/Widgets/SWidget.cpp": {
+        122: ("eac7c97aaad9", "\t, DesiredSize(FVector2D::ZeroVector)"),
+        123: ("5b77d7bf3078", Blank(127)),
+        499: ("b1837d42badb", ""), 500: ("60ba4b2daa4e", ""), 502: ("c2b7df6201fd", ""),   # SlatePrepass()
+        511: ("e0c32472844b", Blank(520)),
+        532: ("495c06253527", "\t\t\tif ( Child->Visibility.Get() != EVisibility::Collapsed )"),
+        541: ("fcead4212894", ""), 542: ("60ba4b2daa4e", ""), 545: ("c2b7df6201fd", ""),
+        548: ("bcea65add3f0", Blank(554)),                             # InvalidatePrepass
+        556: ("c4474f1dfbd4", Blank(604)),                             # GetDesiredSize
+        617: ("508f64257651", Blank(620)),                             # AssignParentWidget's invalidation
+        623: ("7c83876c7751", Blank(643)),                             # ConditionallyDetatchParentWidget
+        647: ("ed73307e7470", Blank(670)),                             # LayoutChanged, ChildLayoutChanged
+        912: ("3f36a3c23cd1", Blank(926)),                             # Invalidate
+        1010: ("93e5383c1204", Blank(1013)),                           # Paint's prepass
+    },
+    "Runtime/SlateCore/Private/SlateCoreClasses.cpp": {
+        16: ("acd9463adf95", Blank(33)),                               # the two variables
+    },
+    "Runtime/SlateCore/Public/SlateGlobals.h": {
+        55: ("639558cd086d", ""), 56: ("62d5301235d0", ""), 58: ("5f4a717b7020", ""), 59: ("ff6b9cf7d6ba", ""),
+    },
+    # Parent pointers as the fork has them (ENGINE_DIFFERENCES #33). The reference's
+    # AssignParentWidget (0x013F95C0) only stores the pointer (ParentWidgetPtr at 0x270), and its
+    # 11 callers detach a widget with an empty pointer: FSlotBase's destructor (0x013EFCE0) and
+    # DetachWidget (0x01420AC0), TSlotlessChildren::Empty (0x015269E0) and others, where 4.20 calls
+    # ConditionallyDetatchParentWidget. FSlotBase::AfterContentOrOwnerAssigned (0x013F8DB0) has no
+    # prepass invalidation. The image holds no Slate.EnableFastWidgetPath, so widget paths are
+    # always found by arranging children.
+    "Runtime/SlateCore/Private/SlotBase.cpp": {
+        26: ("a0020f902aab", "\t\tWidget->AssignParentWidget(nullptr);"),
+        47: ("a0020f902aab", "\t\tWidget->AssignParentWidget(nullptr);"),
+        54: ("65d91431ab40", Blank(57)),
+    },
+    "Runtime/SlateCore/Public/Layout/Children.h": {
+        137: ("5164af16e0ae", ""), 401: ("5164af16e0ae", ""), 436: ("5164af16e0ae", ""),   # InvalidatePrepass
+        424: ("fa387c1825c9", "\t\t\t\tChild->AssignParentWidget(nullptr);"),
+        455: ("fa387c1825c9", "\t\t\tChild->AssignParentWidget(nullptr);"),
+        468: ("fa387c1825c9", "\t\t\tChild->AssignParentWidget(nullptr);"),
+    },
+    "Runtime/SlateCore/Private/Application/SlateWindowHelper.cpp": {
+        100: ("924329b84c04", Blank(149)),                             # the fast path
+    },
+    "Runtime/SlateCore/Private/Layout/WidgetPath.cpp": {
+        258: ("1afa4cec0798", Blank(322)),                             # the fast path
+    },
+    "Runtime/Slate/Private/Framework/Application/SlateApplication.cpp": {
+        930: ("519989921b76", ""),
+    },
+    "Runtime/Slate/Public/Widgets/Layout/SWidgetSwitcher.h": {
+        136: ("b0357be88ea4", ""),                                     # ValidatePathToChild
+    },
+    "Runtime/Slate/Private/Widgets/Layout/SWidgetSwitcher.cpp": {
+        126: ("fb567c9879b0", Blank(131)),
+    },
+    "Runtime/Slate/Public/Widgets/Layout/SBox.h": {
+        128: ("1a8e83a5147d", ""),                                     # ChildLayoutChanged
+    },
+    "Runtime/Slate/Private/Widgets/Layout/SBox.cpp": {
+        136: ("269c00d6b7b2", Blank(146)),
+    },
+    "Runtime/Slate/Private/Widgets/Layout/SGridPanel.cpp": {
+        58: ("435fbc1ebcfa", Blank(62)),
+    },
+    "Runtime/Slate/Private/Widgets/Layout/SScaleBox.cpp": {
+        171: ("7d24e16a364e", Blank(175)),
+    },
     GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
         549: ("61019771839b", Blank(559)),
