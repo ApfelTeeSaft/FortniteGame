@@ -1803,6 +1803,70 @@ These are 19 files, all through `layout.py`. The constructor, both `SlatePrepass
   is now the nearer neighbour of the lambda's string literal and outvotes the literal
   neighbour, which predicted correctly at HEAD.
 
+### Twelfth batch: `UWidget`'s 4.19 interface (2026-11-30)
+
+**Choosing it.** It is what the eleventh batch's four UMG constructor regressions were waiting
+on.
+
+**Measuring it.** The image has no RTTI, so vtables lie back to back:
+- **`UWidget`'s vtable** (`0x03683A18`) ends where `UListView`'s begins (`0x03683C98`), after
+  80 slots. 4.20 has 82.
+  - Slots 72 to 76 are `SetIsEnabled`, `SetVisibility`, `RemoveFromParent` (`0x01BCE120`),
+    `GetOwningPlayer` (`0x01BA9870`) and `SynchronizeProperties` (`0x01BDF570`).
+  - Then come `OnBindingChanged` and `OnWidgetRebuilt` (both the shared empty function), with
+    `RebuildWidget` between them.
+  - 4.20 puts `IsHovered` after `SetVisibility` and `GetOwningLocalPlayer` after
+    `GetOwningPlayer`. `analysis/vtables.json` had already named slots 72 to 75 from the
+    virtual natives.
+- **`UWidget`'s reflection.** Its natives (`0x036A4710`) have 38 entries and its function links
+  53 (with 15 delegate signatures). Neither names `GetOwningLocalPlayer` or
+  `HasMouseCaptureByUser`.
+  - `IsHovered`'s function record is `FUNC_Final` (`0x54020401`; 4.20's is `0x54020400`).
+  - `execIsHovered` (`0x01BFDBC0`) calls `UWidget::IsHovered` directly.
+- **`UUserWidget`'s reflection.** Its natives (`0x036A3480`, 44 entries) and function links
+  (79) are 4.20's plus two:
+  - `GetOwningLocalPlayer` (`0x54020409`, final), whose return value has property flags
+    `0x0010000000000580`;
+  - `SetOwningLocalPlayer` (`0x04020409`), whose `LocalPlayer` parameter has
+    `0x0010000000000080`.
+
+  `execGetOwningLocalPlayer` (`0x01BFD6A0`) calls `0x01BA9810` directly. This is 4.19's
+  `UUserWidget`; 4.20 moved the getter to `UWidget` as a virtual.
+
+**Modelled** (ENGINE_DIFFERENCES #34), all through `layout.py`:
+- `IsHovered` and both `GetOwningLocalPlayer`s are plain member functions.
+- `UUserWidget`'s two exec thunks are written onto its declarations' lines, as UHT would have
+  written them into the generated header (generated headers are not patched).
+- `Widget.gen.cpp` loses the two records, their natives and their function links.
+  `IsHovered`'s record becomes final.
+- `UserWidget.gen.cpp` gains the two records, each on an existing line, in UHT's alphabetical
+  order. `uht_object_function` writes UHT 4.20's statics and creator for a function with one
+  object parameter, without metadata, using the reference's flags.
+- `UWidget` keeps a plain `GetOwningLocalPlayer` only because 4.20's `UListView` calls it. Its
+  157-byte body matches no reference function, so the fork's `UWidget` most likely has none,
+  as in 4.19.
+
+**Results.**
+- 57,948 exact (57,898 before), 50 more: UMG 35, Slate 8, AppFramework 2, Engine 2,
+  MoviePlayer 2, TimeManagement 1.
+- `map.py` places 31,340 engine functions (31,300 before).
+- **UMG's gains:**
+  - 15 constructors whose stored vtable now resolves: the eleventh batch's four,
+    `UPanelWidget`, `USizeBox`, `UMenuAnchor`, `USafeZone`, `UNamedSlot` and six slot
+    classes'. `UCanvasPanelSlot`'s vtable is now placed because its own slots fit where its
+    neighbour predicts.
+  - `execIsHovered` and `execSetOwningLocalPlayer`.
+  - `UWidget::GetOwningPlayer` and `TakeWidget_Private`.
+  - From `UPanelWidget`: `ClearChildren`, `RemoveChildAt`, `PostLoad`, and the `AddChild` and
+    `RemoveChildAt` thunks. `AddChild` itself is now placed, relocation-equivalent.
+- No regressions.
+- **Still unplaced, though equal to the reference apart from relocations:**
+  - `UUserWidget::GetOwningLocalPlayer`: its masked bytes also match `GetOwningPlayer` at
+    `0x01BA9840`.
+  - Its thunk: 221 masked candidates.
+
+  Each would be placed by the other's address.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

@@ -94,6 +94,32 @@ class Blank(NamedTuple):
 
 GENERATED = "Intermediate/"   # key prefix of UHT's generated files (relative to Engine/)
 
+
+def uht_object_function(cls: str, func: str, member: str, member_class: str,
+                        property_flags: int, function_flags: int) -> str:
+    """UHT 4.20's .gen.cpp records of a UFunction of cls whose one parameter or return value
+    (member) is an object pointer of member_class, as one line and as the shipping
+    configuration compiles them (no metadata): for a UFunction the reference reflects and
+    public 4.20 does not. The flags are the reference's."""
+    s, parms, p = f"Z_Construct_UFunction_{cls}_{func}", f"{cls[1:]}_event{func}_Parms", "UE4CodeGen_Private::"
+    return (f"struct {s}_Statics {{ struct {parms} {{ {member_class}* {member}; }}; "
+            f"static const {p}FObjectPropertyParams NewProp_{member}; "
+            f"static const {p}FPropertyParamsBase* const PropPointers[]; "
+            f"static const {p}FFunctionParams FuncParams; }}; "
+            f"const {p}FObjectPropertyParams {s}_Statics::NewProp_{member} = {{ {p}EPropertyClass::Object, "
+            f"\"{member}\", RF_Public|RF_Transient|RF_MarkAsNative, (EPropertyFlags)0x{property_flags:016x}, 1, "
+            f"nullptr, STRUCT_OFFSET({parms}, {member}), Z_Construct_UClass_{member_class}_NoRegister, "
+            f"METADATA_PARAMS(nullptr, 0) }}; "
+            f"const {p}FPropertyParamsBase* const {s}_Statics::PropPointers[] = {{ "
+            f"(const {p}FPropertyParamsBase*)&{s}_Statics::NewProp_{member}, }}; "
+            f"const {p}FFunctionParams {s}_Statics::FuncParams = {{ (UObject*(*)())Z_Construct_UClass_{cls}, "
+            f"\"{func}\", RF_Public|RF_Transient|RF_MarkAsNative, nullptr, (EFunctionFlags)0x{function_flags:08x}, "
+            f"sizeof({parms}), {s}_Statics::PropPointers, ARRAY_COUNT({s}_Statics::PropPointers), 0, 0, "
+            f"METADATA_PARAMS(nullptr, 0) }}; "
+            f"UFunction* {s}() {{ static UFunction* ReturnFunction = nullptr; if (!ReturnFunction) {{ "
+            f"{p}ConstructUFunction(ReturnFunction, {s}_Statics::FuncParams); }} return ReturnFunction; }}")
+
+
 # path relative to Engine/Source (or "Intermediate/..." relative to Engine/, generated code)
 # -> {line: (hash of the original stripped line, replacement)}
 PATCHES: dict[str, dict[int, tuple[str, object]]] = {
@@ -680,6 +706,60 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     },
     "Runtime/Slate/Private/Widgets/Layout/SScaleBox.cpp": {
         171: ("7d24e16a364e", Blank(175)),
+    },
+    # UWidget's interface is 4.19's. The reference's UWidget vtable (0x03683A18) holds
+    # SetIsEnabled and SetVisibility at slots 72 and 73, then RemoveFromParent (0x01BCE120),
+    # GetOwningPlayer (0x01BA9870) and SynchronizeProperties (0x01BDF570): neither IsHovered nor
+    # GetOwningLocalPlayer is virtual. UWidget's natives (0x036A4710, 38 entries) and function
+    # links lack GetOwningLocalPlayer and HasMouseCaptureByUser; IsHovered's record has FUNC_Final
+    # (0x54020401), and execIsHovered (0x01BFDBC0) calls UWidget::IsHovered (0x01BB0420)
+    # directly. UUserWidget reflects GetOwningLocalPlayer (0x54020409) and SetOwningLocalPlayer
+    # (0x04020409) itself, as in 4.19: its natives (0x036A3480, 44 entries) hold both,
+    # execGetOwningLocalPlayer (0x01BFD6A0) calls 0x01BA9810 directly, execSetOwningLocalPlayer
+    # is at 0x01BFEFA0, and both records' properties have the flags below. UWidget keeps a plain
+    # GetOwningLocalPlayer only for 4.20's ListView: its body matches no reference function, so
+    # the fork's UWidget most likely has none (4.19's had none).
+    "Runtime/UMG/Public/Components/Widget.h": {
+        478: ("39f34e6b3485", DEVIRTUALIZE),                           # IsHovered
+        651: ("d6223d82b98a", DEVIRTUALIZE),                           # GetOwningLocalPlayer
+    },
+    "Runtime/UMG/Public/Blueprint/UserWidget.h": {
+        296: ("3076177ba3f7", "\tULocalPlayer* GetOwningLocalPlayer() const; "
+              "DECLARE_FUNCTION(execGetOwningLocalPlayer) { P_FINISH; P_NATIVE_BEGIN; "
+              "*(ULocalPlayer**)Z_Param__Result=P_THIS->GetOwningLocalPlayer(); P_NATIVE_END; }"),
+        302: ("e70fa0d8c81c", (302, "DECLARE_FUNCTION(execSetOwningLocalPlayer) { "
+              "P_GET_OBJECT(ULocalPlayer,Z_Param_LocalPlayer); P_FINISH; P_NATIVE_BEGIN; "
+              "P_THIS->SetOwningLocalPlayer(Z_Param_LocalPlayer); P_NATIVE_END; }")),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/UMG/Widget.gen.cpp": {
+        54: ("dcbac8f05893", ""),
+        66: ("a91e065351e2", ""),
+        699: ("c97267f72ecc", ""),                                     # natives
+        708: ("4dc0e7e465ac", ""),
+        951: ("909d0fff6717", Blank(984)),                             # GetOwningLocalPlayer's record
+        1289: ("d3252441b855", Blank(1336)),                           # HasMouseCaptureByUser's record
+        1476: ("295def993da2", "\tconst UE4CodeGen_Private::FFunctionParams "
+               "Z_Construct_UFunction_UWidget_IsHovered_Statics::FuncParams = { "
+               "(UObject*(*)())Z_Construct_UClass_UWidget, \"IsHovered\", RF_Public|RF_Transient|RF_MarkAsNative, "
+               "nullptr, (EFunctionFlags)0x54020401, sizeof(Widget_eventIsHovered_Parms), "
+               "Z_Construct_UFunction_UWidget_IsHovered_Statics::PropPointers, "
+               "ARRAY_COUNT(Z_Construct_UFunction_UWidget_IsHovered_Statics::PropPointers), 0, 0, "
+               "METADATA_PARAMS(nullptr, 0) };"),
+        2336: ("4ae6ede935cd", ""),                                    # function links
+        2350: ("c509a6aa9d88", ""),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/UMG/UserWidget.gen.cpp": {
+        41: ("db5c9d2791b4", ("\tUMG_API UFunction* Z_Construct_UFunction_UUserWidget_GetOwningLocalPlayer(); "
+             "ENGINE_API UClass* Z_Construct_UClass_ULocalPlayer_NoRegister();", 41)),
+        112: ("f7d1489876f2", ("\tUMG_API UFunction* Z_Construct_UFunction_UUserWidget_SetOwningLocalPlayer();", 112)),
+        798: ("09bf2d7c2f0d", ("\t\t\t{ \"GetOwningLocalPlayer\", &UUserWidget::execGetOwningLocalPlayer },", 798)),
+        823: ("d62d64634175", ("\t\t\t{ \"SetOwningLocalPlayer\", &UUserWidget::execSetOwningLocalPlayer },", 823)),
+        1144: ("9d2ded511459", ("\t" + uht_object_function("UUserWidget", "GetOwningLocalPlayer", "ReturnValue",
+                                                             "ULocalPlayer", 0x0010000000000580, 0x54020409), 1144)),
+        3392: ("e198335e78d2", ("\t" + uht_object_function("UUserWidget", "SetOwningLocalPlayer", "LocalPlayer",
+                                                             "ULocalPlayer", 0x0010000000000080, 0x04020409), 3392)),
+        3897: ("8b85b8e07f21", ("\t\t{ &Z_Construct_UFunction_UUserWidget_GetOwningLocalPlayer, \"GetOwningLocalPlayer\" },", 3897)),
+        3954: ("408ca6360807", ("\t\t{ &Z_Construct_UFunction_UUserWidget_SetOwningLocalPlayer, \"SetOwningLocalPlayer\" },", 3954)),
     },
     GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
