@@ -1013,6 +1013,24 @@ The choices are revised until they agree (a lambda's outer and inner function st
 then the first by name decides. Name order alone had given `UParticleModuleColorOverLife::
 InitializeDefaults` the address of `ColorScaleOverLife`'s, whose string only the latter matches.
 
+**ICF copies** (`map.py`, `icf_folds`; `compare.py`, `icf_conflicts`). The other symbols
+proposed at a named address are recorded as the entry's `icf_copies` when `/OPT:ICF` would
+fold them into it and the reference shows that it did:
+- **Equal:** their bytes and relocation offsets equal the winner's, and every relocation
+  names the same symbol or symbols folded with each other (partition refinement, as the linker
+  compares COMDATs).
+- **Called there:** a function placed without ambiguity (one masked hit, no other symbol
+  proposed at its address), or a copy already kept, calls the copy at that address in the
+  reference. Equal bytes alone are not enough: the reference keeps equal bodies apart where
+  their own callees differ, and a copy's name may then belong to the other twin.
+- **Not contradicted:** compare.py drops a copy that any placed entry calls at another address,
+  one recorded at several addresses, and one that is also an entry's own symbol.
+
+compare.py checks each remaining copy at the address on its own. A copy that is exact there
+resolves its callers ("exact ICF copy in manifest entry ..."); one that is not changes nothing,
+and the entry's own match never depends on its copies. This differs from `folded_sources`
+(UHT's folded functions), where every source must be exact for the entry to be.
+
 **Vtables by known slots** (`compare.py`, `_known_pointers`). Where a data symbol's layout
 neighbours resolve nothing, a vtable whose first slot (and any others) are exact functions is
 placed at the one 8-aligned place in `.rdata` holding all those pointers at their offsets. The
@@ -1866,6 +1884,92 @@ on.
   - Its thunk: 221 masked candidates.
 
   Each would be placed by the other's address.
+
+### Thirteenth batch: the January 2018 PhysX SDK (2026-11-30)
+
+**Choosing it.** A fresh `nearmiss.py --survey` ranks the PhysX scene's lock calls first among
+the virtual calls: 192 near misses whose first difference is `lockRead`, `unlockRead`,
+`lockWrite` or `unlockWrite` five slots lower (`0x348`–`0x360` → `0x320`–`0x338`), most of them
+through `FBodyInstance::ExecuteOnPhysicsReadOnly` and `ExecuteOnPhysicsReadWrite`. `raycast`,
+`sweep` and `overlap` are five slots lower too.
+
+**Measuring it.** The reference ships the PhysX SDK as DLLs beside the executable, so its
+interface can be read from them and compared with 4.20's DLLs. Both say 3.4.0.0, but the
+reference's `PhysX3_x64.dll` was linked in January 2018 (`0x5A6268E7`) and 4.20's in June
+(`0x5B2BB60A`).
+- The DLLs keep type descriptors but no RTTI locators. Their vtables are found as runs of code
+  pointers in `.rdata`, split where code loads an address with `lea` (a constructor storing its
+  vtable).
+- `PxScene`'s abstract vtable (a destructor, then `_purecall`) has 113 slots in the reference
+  and 118 in 4.20. `NpScene`'s has 116 and 121.
+- Aligning `NpScene`'s two vtables by their bodies' instructions (addresses and long
+  displacements ignored) leaves exactly one difference: 4.20's slots 89 to 93. They are a store
+  and a load of one field (`setSceneQueryUpdateMode` and `getSceneQueryUpdateMode`), a
+  `(task, bool)` function (`sceneQueriesUpdate`) and two `bool block` waits (`checkQueries` and
+  `fetchQueries`): 4.20's asynchronous scene-query update. With the protected destructor
+  first, they are `PxScene.h`'s declarations in order, and `lockRead` is slot 105 (`0x348`).
+- Every other vtable in `PhysX3_x64.dll`, `PhysX3Common`, `PhysX3Cooking`, `PxFoundation`,
+  `PxPvdSDK` and the APEX DLLs has the same length in both SDKs. The exceptions are two internal
+  scene-query pruner classes (one slot each, not visible to the engine) and NvCloth's `Cloth`
+  (110 slots against 112). Its slots 0 to 17 agree, then 4.20 inserts two: one copying a
+  translation and a rotation (`teleportToLocation`) and one setting a flag byte
+  (`ignoreVelocityDiscontinuity`). The engine's calls after them are two slots lower in the
+  reference (`FClothingActorNv`, `FClothingSimulationNv`). Not modelled yet: 4.20's
+  `ClothingSimulationNv.cpp` calls both when teleporting, so 4.19's teleport handling has to be
+  recovered first.
+- **`PxSceneDesc`.** The reference calls its constructor out of line (`0x021D78E0`). It stores
+  `dynamicTreeRebuildRateHint` (100) as a dword at `0xA8` and then `userData` at `0xB0`. Ours
+  stores a qword at `0xA8`, writing 4.20's `sceneQueryUpdateMode` with it. The member sits in
+  what would otherwise be padding, so the struct's size and the other offsets agree.
+- **The engine's one user of the removed API**, `FPhysSubstepTask::SubstepSimulationEnd`
+  (`0x022253B0`, found from its `PHYSX FETCHRESULTS ERROR` log), is 4.19's: it calls the APEX
+  scene's `fetchResults(true, &OutErrorCode)` directly, without a scene write lock and without
+  switching the update mode off and on.
+- That function also shows `FPhysSubstepTask`'s layout: `CurrentSubStep` at `0xC4`,
+  `CompletionEvent` at `0xC8` and `PAScene` at `0xE0`. Ours has 4.20's `SubstepCallbackGuard`
+  (an `int32`, used only outside shipping) after `CurrentSubStep`, so the rest is 8 bytes
+  later.
+
+**Modelled** (ENGINE_DIFFERENCES #35), through `layout.py`:
+- `PxScene.h` loses the five declarations and `PxSceneDesc.h` the member and its initializer.
+  A header under a third-party SDK's `Include` directory is now mirrored like a module's
+  `Public` directory, so `ThirdParty/PhysX3/PhysX_3.4/Include` is a mirrored root.
+- `SubstepSimulationEnd` fetches the results as 4.19 did.
+- `FPhysSubstepTask` loses `SubstepCallbackGuard` and its initializer. `Runtime/Engine/Private`
+  becomes a mirrored root for this.
+
+Before the full cycle, the Engine module alone compiled (95 units) and three functions were
+checked against the reference: `PxSceneDesc`'s constructor (421 bytes) and
+`SubstepSimulationEnd` (190 bytes) are equal apart from relocations, and
+`ExecuteOnPhysicsReadWrite` calls `0x330` and `0x338`.
+
+**A regression, and ICF copies.** The first full cycle gave 75 more exact functions but lost
+two: `AAudioVolume::SetPriority` (`0x01EAEF90`) and its thunk. Mirroring `Engine/Private`
+renamed every lambda there (MSVC derives the names from the file). `AudioVolume.cpp` sorts its
+volumes with several equal lambdas, whose `IntroSortInternal` and `HeapSortInternal`
+instantiations are equal bodies that the reference folds into one (`0x01E880D0`). map.py
+names that address after one of them, and name order now picked the copy that
+`PostRegisterAllComponents` calls instead of the one `SetPriority` calls. map.py and compare.py
+now record such copies (see "ICF copies" below). Two looser versions of that rule were
+measured first and rejected: recording copies as `folded_sources` lost 37 exact matches, and
+copies without a supporting caller lost 3, all through twins the reference keeps apart.
+
+**Results.**
+- 58,144 exact (57,948 before), 196 more: Engine 102, AIModule 43, Core 18, MovieSceneTracks 8,
+  AppFramework 6, Navmesh, Renderer 3 each, 13 elsewhere. 104 of them resolve a call through an
+  ICF copy. About 68 are physics code calling through the scene: `FPhysXSupport`'s
+  `ExecuteOnPxRigidBody*` and `ExecuteOnPxRigidDynamic*` instantiations, `FBodyInstance`'s
+  impulse, mass and bounds functions, `GeomOverlapMultiImp_PhysX`, `GeomSweepSingle`,
+  `RaycastMulti` and `UWorld`'s overlap and sweep queries.
+- `map.py` places 31,401 engine functions (31,340 before) and keeps 403 ICF copies.
+- No regressions. 113 exact addresses now carry another lambda's name, the renaming above,
+  and `regressions.py` does not count them as losses.
+- A fresh survey no longer lists any scene call among the first differences (Engine's
+  displacement-only near misses: 2,539, 2,603 before). Not all of those functions became exact:
+  `FBodyInstance::ExecuteOnPhysicsReadOnly` and `ExecuteOnPhysicsReadWrite` still differ
+  elsewhere and are unplaced. `SubstepSimulationEnd` is placed, relocation-equivalent (its call
+  of `SubstepSimulationStart` is unresolved). `PxSceneDesc`'s constructor equals the reference
+  apart from relocations, but it has no `.pdata` entry, so it is neither placed nor counted.
 
 ## Reflection registration data (`tools/analysis/reflection.py`)
 

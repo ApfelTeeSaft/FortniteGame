@@ -761,6 +761,40 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         3897: ("8b85b8e07f21", ("\t\t{ &Z_Construct_UFunction_UUserWidget_GetOwningLocalPlayer, \"GetOwningLocalPlayer\" },", 3897)),
         3954: ("408ca6360807", ("\t\t{ &Z_Construct_UFunction_UUserWidget_SetOwningLocalPlayer, \"SetOwningLocalPlayer\" },", 3954)),
     },
+    # The reference links the PhysX SDK of January 2018 (its PhysX3_x64.dll, 3.4.0.0, built
+    # 0x5A6268E7; 4.20's is of June 2018). That SDK's PxScene has no asynchronous scene-query
+    # update: its abstract PxScene vtable has 113 slots (4.20's DLL: 118) and NpScene's 116
+    # (121). Aligned slot by slot the two agree except for 4.20's five consecutive slots
+    # setSceneQueryUpdateMode, getSceneQueryUpdateMode (a store and load of one field),
+    # sceneQueriesUpdate(task, bool), checkQueries and fetchQueries(bool block). The engine's
+    # calls after them are five slots lower in the reference: lockRead to unlockWrite at
+    # 0x320-0x338 (ours 0x348-0x360), raycast, sweep and overlap at 0x2C8-0x2D8. PxSceneDesc
+    # has no sceneQueryUpdateMode either: the reference's out-of-line constructor (0x021D78E0)
+    # stores dynamicTreeRebuildRateHint as a dword at 0xA8 and nothing at 0xAC (ours stores a
+    # qword: the member sits in what is padding otherwise). FPhysSubstepTask::
+    # SubstepSimulationEnd (0x022253B0) is 4.19's: it fetches the results without a scene lock
+    # or update-mode switches. Its class has no SubstepCallbackGuard (an empty guard in
+    # shipping): it reads CurrentSubStep at 0xC4, CompletionEvent at 0xC8 and PAScene at 0xE0,
+    # ours at 0xC4, 0xD0 and 0xE8.
+    "ThirdParty/PhysX3/PhysX_3.4/Include/PxScene.h": {
+        1420: ("135b63778f96", ""),                                    # setSceneQueryUpdateMode
+        1429: ("ff95c4f81b10", ""),                                    # getSceneQueryUpdateMode
+        1448: ("4edd9d56f8b9", ""),                                    # sceneQueriesUpdate
+        1461: ("8521bbc3f568", ""),                                    # checkQueries
+        1472: ("2251997a4895", ""),                                    # fetchQueries
+    },
+    "ThirdParty/PhysX3/PhysX_3.4/Include/PxSceneDesc.h": {
+        740: ("40b9e7dd4b26", ""),                                     # sceneQueryUpdateMode
+        960: ("026517eca25d", ""),                                     # its initializer
+    },
+    "Runtime/Engine/Private/PhysicsEngine/PhysSubstepTasks.h": {
+        216: ("bf3a4151b918", ""),                                     # SubstepCallbackGuard
+    },
+    "Runtime/Engine/Private/PhysicsEngine/PhysSubstepTasks.cpp": {
+        41: ("bda19ad57274", ""),                                      # its initializer
+        455: ("60ba4b2daa4e", "\t\t\tPAScene->fetchResults(true, &OutErrorCode);"),
+        456: ("971df421f51c", Blank(471)),
+    },
     GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
         549: ("61019771839b", Blank(559)),
@@ -843,9 +877,10 @@ def source_path(rel: str) -> Path:
 
 def roots() -> list[str]:
     """The include roots that hold a patched header (their module's Public, Classes or Private
-    directory). A Private root is no include root of other modules, but its own .cpp files
-    find its headers beside them; tools/engine/overlay.py compiles every .cpp under a mirrored
-    root through an overlay whose quote includes name the mirror."""
+    directory, or a third-party SDK's Include directory). A Private root is no include root of
+    other modules, but its own .cpp files find its headers beside them; tools/engine/overlay.py
+    compiles every .cpp under a mirrored root through an overlay whose quote includes name the
+    mirror."""
     out = []
     for rel in PATCHES:
         if Path(rel).suffix in HEADER_SUFFIXES:
@@ -853,8 +888,11 @@ def roots() -> list[str]:
                 raise SystemExit(f"layout patch {rel}: generated headers are not patched")
             parts = rel.split("/")
             at = next((i for i, p in enumerate(parts) if p in ("Public", "Classes", "Private")), None)
+            if at is None and parts[0] == "ThirdParty":
+                at = next((i for i, p in enumerate(parts) if p.lower() == "include"), None)
             if at is None:
-                raise SystemExit(f"layout patch {rel}: no Public, Classes or Private directory to mirror")
+                raise SystemExit(f"layout patch {rel}: no Public, Classes, Private or ThirdParty "
+                                 f"Include directory to mirror")
             root = "/".join(parts[:at + 1])
             if root not in out:
                 out.append(root)

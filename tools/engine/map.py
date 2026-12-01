@@ -13,9 +13,12 @@ function's relocation fields. Each function is classified:
 - none: no function of that length matches. Not proposed.
 
 Addresses an existing manifest already holds are skipped, so the repository's reconstructions
-and UHT code keep their entries; so are addresses claimed twice within a module (one name per
-address, the first by name: /OPT:ICF folds identical bodies). A proposal is not a match:
-compare.py resolves every relocation and decides exact, relocation-equivalent or not.
+and UHT code keep their entries. An address claimed twice within a module gets one name
+(choose_names); the other symbols are its icf_copies where /OPT:ICF would fold them into it
+(icf_folds: equal bytes and equal or folded relocation targets). compare.py checks each copy at
+the address on its own, and lets an exact one resolve its callers unless a placed function calls
+it elsewhere in the reference. A proposal is not a match: compare.py resolves every relocation and
+decides exact, relocation-equivalent or not.
 
 Writes analysis/functions-engine-<Module>.json (compact) and prints the classification.
 Usage:
@@ -333,6 +336,64 @@ def choose_names(cands, proposed, resolver, functions, dimg, image_base, previou
     return out
 
 
+def icf_folds(cands, proposed, winner, dimg, image_base) -> dict[int, list[tuple[str, str]]]:
+    """Address -> the (object, symbol)s /OPT:ICF folds into its winner: symbols proposed at one
+    address whose bytes and relocation fields are equal, each relocation naming the same symbol
+    or symbols folded with each other (partition refinement, as the linker compares COMDATs).
+    Equal lambdas' template instantiations are such copies, told apart only by the lambdas'
+    names; the reference keeps one body for all, and their callers call it.
+
+    Equal bytes alone do not put a copy there: the reference also keeps equal bodies apart
+    (twins whose own callees differ), and then a copy's name may belong to the other twin. A
+    copy is kept only when an unambiguously placed function calls it there in the reference:
+    one whose masked bytes match a single .pdata function and that no other symbol is proposed
+    at, or a copy already kept (its body is at its address)."""
+    at: dict[int, list] = {}
+    for c in cands:
+        rva = proposed.get(c[0])
+        if rva is not None:
+            at.setdefault(rva, []).append(c)
+    body, cls = {}, {}
+    for rva, cs in at.items():
+        if len(cs) < 2:
+            continue
+        for name, obj, objpath, *_ in cs:
+            raw, relocs = obj.function_bytes(name)
+            body[name] = (objpath, [r.symbol for r in relocs])
+            cls[name] = (rva, raw, tuple((r.offset, r.kind) for r in relocs))
+    while True:
+        key = {n: (cls[n], tuple(cls.get(t, ("symbol", t)) for t in body[n][1])) for n in cls}
+        ids: dict = {}
+        refined = {n: ids.setdefault(k, len(ids)) for n, k in key.items()}
+        if len(ids) == len(set(cls.values())):
+            break
+        cls = refined
+    copies = {n: rva for rva, cs in at.items() if len(cs) > 1 and winner.get(rva) in cls
+              for n, *_ in cs if n != winner[rva] and cls.get(n) == cls[winner[rva]]}
+    if not copies:
+        return {}
+    objs = {c[0]: c[1] for c in cands}
+    callers = [(c[0], proposed[c[0]]) for c in cands
+               if proposed.get(c[0]) is not None and len(c[4]) == 1 and len(at[proposed[c[0]]]) == 1]
+    kept: set[str] = set()
+    while callers:
+        new = set()
+        for name, rva in callers:
+            raw, relocs = objs[name].function_bytes(name)
+            ref = None
+            for r in relocs:
+                if r.symbol in copies and r.symbol not in kept and r.symbol not in new:
+                    ref = ref if ref is not None else dimg.read(rva, len(raw))
+                    if ref_target(r.kind, raw, ref, r.offset, rva, image_base) == copies[r.symbol]:
+                        new.add(r.symbol)
+        kept |= new
+        callers = [(n, copies[n]) for n in new]
+    out: dict[int, list[tuple[str, str]]] = {}
+    for n in kept:
+        out.setdefault(copies[n], []).append((body[n][0], n))
+    return {rva: sorted(v) for rva, v in out.items()}
+
+
 def map_module(module: str, ix: PdataIndex, img, dimg, resolver, functions) -> Counter:
     rec = json.loads((T.BUILD_DIR / f"{module}.build.json").read_text(encoding="utf-8"))
     taken = claimed(module)
@@ -373,6 +434,8 @@ def map_module(module: str, ix: PdataIndex, img, dimg, resolver, functions) -> C
     previous = ({int(e["start_rva"], 16): e["symbol"] for e in expand(json.loads(own.read_text(encoding="utf-8")))
                  if e.get("match") == "exact"} if own.exists() else {})
     winner = choose_names(cands, proposed, resolver, functions, dimg, img.image_base, previous)
+    folds = icf_folds(cands, proposed, winner, dimg, img.image_base)
+    folded = {s for fs in folds.values() for _, s in fs}
     names = demangle(sorted(proposed))
     texts: dict = {}
     for name, obj, objpath, srcs, hits, n in sorted(cands, key=lambda c: c[0]):
@@ -383,11 +446,14 @@ def map_module(module: str, ix: PdataIndex, img, dimg, resolver, functions) -> C
             stats[f"already in {taken[rva]}"] += 1
             continue
         if winner[rva] != name:
-            stats["same address as another symbol (folded)"] += 1
+            stats["folded into its address's entry (ICF copy)" if name in folded
+                  else "same address as another symbol (folded)"] += 1
             continue
         e = {"start_rva": f"0x{rva:08X}", "end_rva": f"0x{ix.extent[rva]:08X}",
              "name": names.get(name, name), "source": source_of(name, names.get(name, name), srcs, texts),
              "object": objpath, "symbol": name}
+        if folds.get(rva):
+            e["icf_copies"] = [{"object": o, "symbol": s} for o, s in folds[rva]]
         if len(hits) > 1:
             e["evidence"] = (f"masked bytes identical to {len(hits)} .pdata functions of {n} bytes; the "
                              "independently known relocation targets agree with this one only")

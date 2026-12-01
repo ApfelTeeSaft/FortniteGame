@@ -1380,6 +1380,58 @@ def _field_value(kind: str, target: int, addend: int, start: int, offset: int, i
     return None
 
 
+def _field_target(kind: str, cand: bytes, ref: bytes, offset: int, start: int, image_base: int) -> int | None:
+    """Where a relocation field of a function placed at `start` points in the reference (the
+    inverse of _field_value)."""
+    size = REL_FIELD_SIZE.get(kind)
+    if not size or offset + size > len(ref) or kind not in ("ADDR64", "ADDR32NB") and not kind.startswith("REL32"):
+        return None
+    addend = int.from_bytes(cand[offset:offset + size], "little", signed=size == 4)
+    val = int.from_bytes(ref[offset:offset + size], "little", signed=size == 4)
+    if kind == "ADDR64":
+        return val - image_base - addend
+    if kind == "ADDR32NB":
+        return val - addend
+    return val + start + offset + 4 + (0 if kind == "REL32" else int(kind[-1])) - addend
+
+
+def icf_conflicts(entries: list[dict], img: PEImage, dimg) -> set[str]:
+    """ICF copies (an entry's icf_copies, tools/engine/map.py) that some placed entry calls at
+    another address in the reference. Equal bytes do not prove the linker folded a copy into its
+    entry's address: the fork may have compiled the reference's own copy differently, and then
+    callers reach it elsewhere. Such a copy never resolves anything, nor does one recorded at
+    several addresses or named as an entry's own function (that entry decides its address)."""
+    at: dict[str, set[int]] = {}
+    for e in entries:
+        if e.get("start_rva"):
+            for s in e.get("icf_copies", []):
+                at.setdefault(s["symbol"], set()).add(int(e["start_rva"], 16))
+    named = {e["symbol"] for e in entries if e.get("symbol")} | {
+        s["symbol"] for e in entries for s in e.get("folded_sources", [])}
+    out: set[str] = {s for s, a in at.items() if len(a) > 1 or s in named}
+    copies = {s: next(iter(a)) for s, a in at.items() if s not in out}
+    if not copies or dimg is None:
+        return out
+    for e in entries:
+        if not (e.get("start_rva") and e.get("object") and e.get("symbol")):
+            continue
+        start = int(e["start_rva"], 16)
+        for objpath, symbol in [(e["object"], e["symbol"])] + [
+                (s["object"], s["symbol"]) for s in e.get("folded_sources", [])]:
+            try:
+                raw, relocs = load_obj(objpath).function_bytes(symbol)
+            except (FileNotFoundError, KeyError):
+                continue
+            ref = None
+            for r in relocs:
+                if r.symbol in copies and r.symbol != symbol and r.symbol not in out:
+                    ref = ref if ref is not None else dimg.read(start, len(raw))
+                    t = _field_target(r.kind, raw, ref, r.offset, start, img.image_base)
+                    if t is not None and t != copies[r.symbol]:
+                        out.add(r.symbol)
+    return out
+
+
 def own_label(obj: CoffObject, func_symbol: str | None, symbol: str) -> int | None:
     """Offset, from the function's start, of `symbol` when it is a label or static symbol defined
     inside the function `func_symbol` itself (a jump table's $LN case labels): its address follows
@@ -1667,6 +1719,23 @@ def evaluate(idx: int, entry: dict, img: PEImage, dimg, rfmap: dict, resolver: R
                     res["structure"] = st
         if worst is None or order.index(status) > order.index(worst):
             worst = status
+    # ICF copies (tools/engine/map.py): checked one by one at this address, without bearing on
+    # the entry's own match. An exact one resolves its callers (the fixpoint registers it).
+    for s in entry.get("icf_copies", []):
+        if s["symbol"] in getattr(resolver, "icf_conflicts", ()):
+            continue
+        try:
+            obj = load_obj(s["object"])
+            cand_raw, relocs = obj.function_bytes(s["symbol"])
+        except (FileNotFoundError, KeyError):
+            continue
+        ref = ref_dec if ref_dec is not None else ref_file
+        cand, unresolved, resolved = resolve_fields(cand_raw, relocs, start, img.image_base,
+                                                    resolver, obj, s["object"], ref, idx, s["symbol"])
+        state = (decrypted_state(dimg, rf, ref_file, ref_dec, cand) if ref_dec is not None
+                 else "plaintext" if ref_file == cand else file_state)
+        if classify(state, byte_diff(ref, cand, unresolved, resolved)) == "exact":
+            res.setdefault("_icf_exact", []).append(s["symbol"])
     res["match"] = worst
     return res
 
@@ -1770,6 +1839,9 @@ def main() -> int:
     # loads every entry's object up front.
     resolver.shared_data = resolver._definer_index()
     print(f"{len(resolver.shared_data)} symbols defined in several objects", file=sys.stderr)
+    resolver.icf_conflicts = icf_conflicts(entries, img, dimg)
+    print(f"{sum(len(e.get('icf_copies', [])) for e in entries)} ICF copies, "
+          f"{len(resolver.icf_conflicts)} called elsewhere by placed entries", file=sys.stderr)
 
     def snapshot() -> int:
         return hash(frozenset((repr(k), v, frozenset(ents))
@@ -1829,6 +1901,11 @@ def main() -> int:
                             resolver.functions[sym] = (int(e["start_rva"], 16),
                                                        f"exact match of manifest entry {e['start_rva']}")
                             added = True
+                for sym in res.get("_icf_exact", []) if e.get("start_rva") else []:
+                    if sym not in resolver.functions:
+                        resolver.functions[sym] = (int(e["start_rva"], 16),
+                                                   f"exact ICF copy in manifest entry {e['start_rva']}")
+                        added = True
             if not added:
                 break
         return obs_lists
