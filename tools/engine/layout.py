@@ -795,6 +795,31 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         455: ("60ba4b2daa4e", "\t\t\tPAScene->fetchResults(true, &OutErrorCode);"),
         456: ("971df421f51c", Blank(471)),
     },
+    # The same SDK's NvCloth (its NvCloth_x64.dll, linked 0x5A626929) has no teleportToLocation
+    # or ignoreVelocityDiscontinuity: its Cloth vtables have 110 slots where 4.20's have 112, the
+    # first 18 agree, and 4.20's slots 18 and 19 (a store of a translation and rotation, a store
+    # of one flag byte) follow teleport. The engine's later calls are two slots lower. The
+    # clothing simulation is 4.19's: FClothingSimulationNv::Simulate (0x0251E830, slot 7 of the
+    # vtable at 0x039D6E98) sets the translation and rotation (0x60, 0x68), then gravity (0x98),
+    # then calls clearInertia (0x80) when the teleport mode is not None, and does not cache a
+    # velocity or root transform after UpdateAnimDrive. FClothingActorNv has no LastVelocity or
+    # LastRootTransform: its members from CurrentLodIndex on are 0x40 earlier in the reference
+    # (UpdateMotionConstraints reads 0x20, ours 0x60) and it is 0x178 bytes, ours 0x1C0.
+    "ThirdParty/PhysX3/NvCloth/include/NvCloth/Cloth.h": {
+        182: ("ce2a9dbec181", ""),                                     # teleportToLocation
+        194: ("fc27401a2b4d", ""),                                     # ignoreVelocityDiscontinuity
+    },
+    "Runtime/ClothingSystemRuntime/Public/ClothingSimulationNv.h": {
+        100: ("35d0d65790b7", ""),                                     # LastVelocity
+        101: ("143464457c3b", ""),                                     # LastRootTransform
+    },
+    "Runtime/ClothingSystemRuntime/Private/ClothingSimulationNv.cpp": {
+        559: ("c5008b705c0c", Blank(565)),                             # 4.20's teleport
+        578: ("da39a3ee5e6b", "\t\tif(bTeleport) { CurrentCloth->clearInertia(); }"),
+        656: ("c8021b46bc40", Blank(659)),                             # the velocity cache
+        1499: ("3322a0d937f0", ""),
+        1500: ("2fb9c37950cf", ""),
+    },
     GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
         549: ("61019771839b", Blank(559)),

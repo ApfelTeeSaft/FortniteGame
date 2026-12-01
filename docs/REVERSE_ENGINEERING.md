@@ -1914,9 +1914,8 @@ reference's `PhysX3_x64.dll` was linked in January 2018 (`0x5A6268E7`) and 4.20'
   (110 slots against 112). Its slots 0 to 17 agree, then 4.20 inserts two: one copying a
   translation and a rotation (`teleportToLocation`) and one setting a flag byte
   (`ignoreVelocityDiscontinuity`). The engine's calls after them are two slots lower in the
-  reference (`FClothingActorNv`, `FClothingSimulationNv`). Not modelled yet: 4.20's
-  `ClothingSimulationNv.cpp` calls both when teleporting, so 4.19's teleport handling has to be
-  recovered first.
+  reference (`FClothingActorNv`, `FClothingSimulationNv`). Modelled in the fourteenth batch,
+  with 4.19's teleport handling.
 - **`PxSceneDesc`.** The reference calls its constructor out of line (`0x021D78E0`). It stores
   `dynamicTreeRebuildRateHint` (100) as a dword at `0xA8` and then `userData` at `0xB0`. Ours
   stores a qword at `0xA8`, writing 4.20's `sceneQueryUpdateMode` with it. The member sits in
@@ -1970,6 +1969,63 @@ copies without a supporting caller lost 3, all through twins the reference keeps
   elsewhere and are unplaced. `SubstepSimulationEnd` is placed, relocation-equivalent (its call
   of `SubstepSimulationStart` is unresolved). `PxSceneDesc`'s constructor equals the reference
   apart from relocations, but it has no `.pdata` entry, so it is neither placed nor counted.
+
+### Fourteenth batch: the January 2018 NvCloth (2026-12-01)
+
+**Choosing it.** The thirteenth batch measured NvCloth's `Cloth` with two slots fewer in the
+reference. ClothingSystemRuntime's near misses showed more: 26 of its 100 unplaced functions
+were within 60 % of a reference function, most of them `FClothingActorNv`'s members `0x40`
+earlier and arrays of it stepping `0x178` bytes, ours `0x1C0`.
+
+**Measuring it.**
+- **`Cloth`.** The reference's `NvCloth_x64.dll` (linked `0x5A626929`, 4.20's `0x5B2BB651`)
+  has three `Cloth` vtables of 110, 109 and 110 slots, 4.20's 112, 111 and 112. Their slots 0 to
+  17 agree. 4.20 then has two the reference lacks: one storing a translation and a rotation
+  (`teleportToLocation`) and one setting a flag byte (`ignoreVelocityDiscontinuity`).
+  `Cloth.h` declares them right after `teleport`, and the slots after them agree again.
+- **`Simulate`.** `FClothingSimulationNv`'s vtable is at `0x039D6E98`, found from its deleting
+  destructor's near miss (`0x025186F0`). Its slot 7, between `ShouldSimulate` and
+  `DestroyActors` (another near miss, `0x0251B550`), is `Simulate` (`0x0251E830`, 4,414 bytes
+  over nine unwind chunks). Per actor it resets the particles when the teleport mode is
+  `TeleportAndReset`, as 4.20 does. Then it calls `setTranslation` (`0x60`), `setRotation`
+  (`0x68`) and `setGravity` (`0x98`), and `clearInertia` (`0x80`) when the mode is not
+  `None`: 4.19's teleport. 4.20 instead calls `teleportToLocation` and
+  `ignoreVelocityDiscontinuity` before the translation. The reference's loop ends after
+  `UpdateWind` and `UpdateAnimDrive`, where 4.20 caches the frame's velocity and root transform.
+- **`FClothingActorNv`.** Without 4.20's `LastVelocity` (12 bytes) and `LastRootTransform` (an
+  `FTransform`, 16-byte aligned), `CurrentLodIndex` follows `GravityOverride` at `0x20`, every
+  later member is `0x40` earlier, and the class is 8-aligned at `0x178` bytes. That is what
+  `UpdateMotionConstraints`, `UpdateWind`, `UpdateAnimDrive`, `CalculateParticleVelocities`,
+  `ComputePhysicalMeshNormals`, `ApplyClothConfig` and the array code read.
+
+**Modelled** (ENGINE_DIFFERENCES #36), through `layout.py`: `Cloth.h` loses the two
+declarations; `FClothingActorNv` loses the two members and their initializers; `Simulate`
+clears the inertia on a teleport after setting the gravity, and no longer caches the velocity.
+NvCloth's `include` directory and ClothingSystemRuntime's `Public` are mirrored roots now.
+
+Before the full cycle, ClothingSystemRuntime alone compiled. Its unplaced functions fell from
+100 to 80, no `FClothingActorNv` near miss was left, and `Simulate` equals the reference apart
+from relocations. The near misses left are other classes' layouts: `FClothingSimulationNv`'s
+constructor reads a `UPhysicsSettings` member `0x14` earlier, and `FillContext` one of
+`USkeletalMeshComponent`'s `0x50` earlier.
+
+**Results.**
+- 58,175 exact (58,144 before), 31 more: ClothingSystemRuntime 18, Engine 11, AIModule 2.
+- `map.py` places 31,432 engine functions (31,401 before).
+- **ClothingSystemRuntime's gains:** `FClothingActorNv`'s destructor and `FClothingSimulationNv`'s
+  deleting destructor (`0x025186F0`); `FClothingActorNv`'s `UpdateMotionConstraints`,
+  `UpdateWind`, `UpdateAnimDrive`, `CalculateParticleVelocities` and
+  `ConditionalRebuildCollisions`; `FClothingSimulationNv`'s `ComputePhysicalMeshNormals`,
+  `UpdateLod`, `GetCollisions` and `CreateContext`; `FClothingSimulationBase::SkinPhysicsMesh`;
+  and the six delegate instances that refresh the configuration and physics asset.
+- **Engine and AIModule:** `FBodyInstance`'s and `UPrimitiveComponent`'s velocity and
+  angular-impulse setters with three of their exec thunks, and the two EQS overlap tests.
+- `Simulate` is placed, relocation-equivalent: its call to `FClothingActorScratchData::Reset`
+  has no independent evidence.
+- No regressions. Two exact addresses now carry another name. One is a delegate instance's
+  `CreateCopy` (`0x0251ADC0`) whose lambda was renamed. The other is a `TArray::ResizeGrow` for
+  `0x1C0`-byte elements (`0x01CE40A0`): it carried `FClothingActorNv`'s name while ours had that
+  size, and now carries `FHierarchicalSimplification`'s.
 
 ## Reflection registration data (`tools/analysis/reflection.py`)
 

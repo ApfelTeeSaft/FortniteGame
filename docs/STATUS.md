@@ -9,11 +9,11 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
 | Decrypted reference | Owner-supplied PE dump, SHA-256 `c81fe58a…2f97370`, local only. After un-rebasing all 788,029 DIR64 sites it is byte-identical to the original over 23.5 MB of linker-produced plaintext. Prologues verify for 157,439 of 157,632 primary functions with unwind codes (99.88 %). See `analysis/decrypted-reference.json` |
 | Compiler evidence | Rich header: Utc1900 C/C++ build 24215, Linker 14.00.24215, no LTCG product ids. The local v140 `cl.exe` is 19.00.24215.1 and its objects carry `@comp.id` prodid 261, build 24215 |
 | VS2019 solution | `FortniteGameCode.sln` `ClientShipping\|x64` (toolset v140) builds with 0 errors and 0 warnings |
-| Exact functions | **58,144 / 157,719** primary `.pdata` functions (36.87 %, 7,713,054 bytes):
+| Exact functions | **58,175 / 157,719** primary `.pdata` functions (36.89 %, 7,732,660 bytes):
 - 2 matching on-disk plaintext (SEH filter funclets);
 - 188 hand-reconstructed functions matching the decrypted image;
 - 53 generated GameplayAbilities attribute getters (`tools/codegen/attribute_getters.py`);
-- 20,900 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
+- 20,931 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
   `docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction", "Engine line numbers" and
   "Engine class layouts");
 - 36,992 generated UHT functions:
@@ -26,7 +26,7 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
   - UENUMs: 1,088 `Z_Construct_UEnum_*`, 1,016 `<Enum>_StaticEnum` and 1,087 `FCompiledInDeferEnum` initializers.
 
 Generated code is compiled in 224 unity units in the reference's recovered source order (`docs/REVERSE_ENGINEERING.md`, "Module layout model"). Every relocation is resolved from independent or leave-one-out evidence. Also exact, outside the denominator: 1,216 `StaticClass` thunks, 3,174 `AutoInitialize` initializers, 212 leaf exec thunks, 208 native accessors, 182 vector-constant initializers, `FCommandLine::IsInitialized`, 50 hand-written leaves without `.pdata` (Kismet math, Core date, colour and string helpers, `FmodReportError`) and 41 dynamic initializers of the Kismet and UnrealMath units |
-| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 69,340 reconstructed and compiled; 58,144 exact; 11,196 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
+| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 69,371 reconstructed and compiled; 58,175 exact; 11,196 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
 | Relocation-equivalent | 10,913 in the denominator, mostly:
 - 10,224 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
 - 487 `GetPrivateStaticClass` bodies, 453 of them waiting only on `InternalConstructor<C>`;
@@ -78,14 +78,13 @@ Largest queue groups (2026-11-24):
   `FReferenceCollector`, `UAnimInstance`, `FUniqueNetId`, `FDynamicRHI` (its D3D11/D3D12
   overrides through mirrored `Private` roots) and `FDeferredCleanupInterface`; `AActor`'s
   and `FBodyInstance`'s members; `SWidget` without layout caching, with the fork's parent pointers; `UWidget`'s 4.19 interface;
-  the January 2018 PhysX SDK's `PxScene` and `PxSceneDesc`, with 4.19's `SubstepSimulationEnd`; seven post-process pass inputs; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
+  the January 2018 PhysX SDK's `PxScene` and `PxSceneDesc`, with 4.19's `SubstepSimulationEnd`;
+  its NvCloth `Cloth`, with 4.19's cloth teleport and `FClothingActorNv`; seven post-process pass inputs; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
   28 shader platforms (no Lumin), and native delegates' inline storage (a target setting).
   Measured but not modelled: `UMaterialInterface`'s vtable,
   `UPrimitiveComponent`'s streaming flags (one bit fewer), `UPhysicsSettings` (4.19's
   `FRigidBodyErrorCorrection`, no kinematic pair flags or broadphase settings), the fork's
-  HTTP request classes, NvCloth's `Cloth` (no `teleportToLocation` or
-  `ignoreVelocityDiscontinuity`: calls 2 slots lower; 4.20's `ClothingSimulationNv.cpp` calls
-  both when teleporting), `FNavAgentProperties`
+  HTTP request classes, `FNavAgentProperties`
   (4.19's class-pointer `PreferredNavData`) and `UNavMovementComponent` (no
   `PathFollowingComp`),
   `FAnimNode_Base`'s vtable (`ResetDynamics` without the teleport type, no
@@ -132,7 +131,7 @@ Largest queue groups (2026-11-24):
   - a lambda in `PrimitiveDrawingUtils.cpp` and its delegate's `ExecuteIfSafe`: a newly observed
     delegate vtable outvotes its string literal's neighbour.
 
-  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" to "Thirteenth batch". Identical-COMDAT
+  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" to "Fourteenth batch". Identical-COMDAT
   folding and discarded COMDAT copies are not in the layout model (a first-definer rule was tried; it cost
   more than it gave). Then the build root
   `D:\Build\++FN25\Sync\` for `__FILE__` literals (with a fix for what it does to data layout
@@ -170,6 +169,12 @@ Largest queue groups (2026-11-24):
   are single objects whose data comes in batches; that is not modelled.
 
 Done (2026-12-01):
+- The January 2018 NvCloth (`tools/engine/layout.py`; ENGINE_DIFFERENCES #36): `Cloth`
+  without `teleportToLocation` and `ignoreVelocityDiscontinuity` (110 vtable slots for 112),
+  4.19's `FClothingSimulationNv::Simulate` (clears the inertia on a teleport, caches no
+  velocity) and `FClothingActorNv` without `LastVelocity` and `LastRootTransform` (0x178
+  bytes). 31,432 engine functions placed (31,401 before), 31 more exact: ClothingSystemRuntime
+  18, Engine 11, AIModule 2. No regressions.
 - The January 2018 PhysX SDK (`tools/engine/layout.py`; ENGINE_DIFFERENCES #35): `PxScene`
   without 4.20's asynchronous scene-query update (five virtuals; the reference's DLL has 113
   abstract slots for 118), `PxSceneDesc` without `sceneQueryUpdateMode`, 4.19's
