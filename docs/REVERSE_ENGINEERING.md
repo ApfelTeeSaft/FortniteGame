@@ -2083,6 +2083,77 @@ and others.
   `TArray<FAsyncPathFindingQuery>::CopyToEmpty` (`0x01DA6E10`) and the static delegate copying a
   query (`0x01DB6200`). Our `ResizeShrink` matches no reference function now.
 
+### Sixteenth batch: 4.19's controllers (2026-12-01)
+
+**Choosing it.** Grouped by class, `APlayerController` had the most near misses left (159), and
+`AAIController` 28, both with members `0x78` earlier in the reference.
+
+**Measuring it.** A comparison of UHT's property records, ours read from the compiled objects
+and the reference's found by name, type and flags, gives every reflected offset of a class:
+- **`AController`** agrees up to `TransformComponent` (`0x360`); the reference's
+  `ControlRotation` follows at `0x368`, ours at `0x3E0`. 4.20 declares a native
+  `FPawnChangedSignature OnNewPawn` between them, `0x78` bytes with the inline delegate storage
+  (ENGINE_DIFFERENCES #29). The reference's `Possess` (`0x01F6DC50`, slot 207 of the vtable at
+  `0x0377AC28`) ends after `Pawn->Restart()` and broadcasts nothing. `AAIController`'s members
+  are all exactly `0x78` lower.
+- **`APlayerController`**'s members are `0x78` lower up to `ActiveForceFeedbackEffects`
+  (`0x438`), then `0x48` lower (`NetPlayerIndex` `0x4EC`, ours `0x534`): the fork has `0x30`
+  more in the force feedback block. 4.20 holds two `TSortedMap`s there (`0x10` bytes each):
+  `DynamicForceFeedbacks`, for its new handle-based `PlayDynamicForceFeedback`, and
+  `LatentDynamicForceFeedbacks`. The latent action's vtable (`0x03832058`, from its constructor
+  `0x021FDF90`) leads to its `UpdateOperation` (`0x02227200`). That calls `TMap::Remove` or
+  `Emplace` with `LatentUUID` and `&ForceFeedbackDetails` on `PC + 0x448`.
+  `ProcessForceFeedbackAndHaptics` (`0x0221D550`, found by its load of `ForceFeedbackScale` at
+  `+0x554`) runs the `ActiveForceFeedbackEffects` loop and then iterates that hash map, with no
+  sorted-map loop. So the fork has one `TMap<int32, FDynamicForceFeedbackDetails*>` (`0x50`
+  bytes) and no handle-based actions.
+
+**Modelled** (ENGINE_DIFFERENCES #38), through `layout.py`:
+- `AController` loses `OnNewPawn` and `Possess` its broadcast. 4.20's
+  `GetOnNewPawnNotifier` returns a copy of the delegate, so `UPathFollowingComponent`'s
+  registration on it never reached the controller; it returns an empty delegate here.
+- `APlayerController` keeps one latent map (a `TMap`), and loses the handle-based
+  `PlayDynamicForceFeedback` and its update loop.
+
+Before the full cycle, Engine and AIModule compiled, and 283 of their earlier near misses equal
+the reference at their addresses apart from relocations (`APlayerController` 66,
+`AAIController` 27, `ADebugCameraController` 7, `APawn` 6, besides the fifteenth batch's
+movement components). The 93 near misses left that involve `APlayerController` differ
+elsewhere. One is another class's member (`0x70` → `0x58`, 13 of them, such as
+`UGameplayStatics::DeprojectScreenToWorld`). The other is virtual calls through the controller
+at vtable offsets from about `0xB18` on, one slot lower.
+
+**A dropped patch.** The first full cycle lost `AController::ChangeState`,
+`ResetIgnoreInputFlags` and `APawn::IsMoveInputIgnored`: our controller's virtual calls had moved
+two slots lower. The new `Controller.h` entry in `layout.py`'s `PATCHES` repeated a key that
+already held ENGINE_DIFFERENCES #16's patch, and a Python dict literal keeps only the last of
+two equal keys. The two lines now sit in the existing entry. `python tools/engine/layout.py`
+now fails on a file named twice, or a line patched twice, in `PATCHES`.
+
+**Results.**
+- 58,501 exact (58,323 before), 178 more: 185 new (Engine 111, AIModule 70, UMG 3, Voice 1)
+  less 7 lost.
+- **The 185:** `APlayerController` 75, `AAIController` 32, `UAITask_MoveTo` 6,
+  `ADebugCameraController` and `APawn` 5 each, and the gameplay statics, AI tasks and
+  behaviour-tree nodes that read controller members.
+- `map.py` places 31,826 engine functions (31,625 before).
+- **Lost:** 7 functions became relocation-equivalent with unchanged bytes, because a data
+  symbol's address is now inferred wrongly from its layout neighbours. The resolver's log gives
+  each one's truth as "neither": no neighbour now observed predicts the reference's address,
+  where the last cycle's did.
+  - `UPathFollowingComponent::RequestMoveWithImmediateFinish`: its `NextRequestId` static;
+    both newly observed neighbours predict 8 bytes too low.
+  - A lambda and its delegate's `ExecuteIfSafe` (`0x0222E0B0`, `0x02229590`): the lambda's
+    string literal.
+  - `FStaticallyLinkedModuleRegistrant<FMediaAssetsModule>::InitializeModule`,
+    `FMovieSceneModule::StartupModule` and `FSlateRHIFontAtlasFactory`'s constructor: a vtable
+    each.
+  - `TShadowDepthVS<2,0,1,0>::ShouldCompilePermutation`: its statics.
+
+  `TShadowDepthVS<2,0,1,0>::ShouldCompilePermutation` and `FSlateRHIFontAtlasFactory`'s
+  constructor are among the earlier batches' neighbour-decision losses listed in STATUS; later
+  changes had made them exact again.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

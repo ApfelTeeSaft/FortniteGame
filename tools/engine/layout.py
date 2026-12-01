@@ -269,7 +269,10 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     # AController declares InitNavigationControl and UpdateNavigationComponents after
     # FailedToSpawnPawn, with bodies (FindComponentByClass, then a virtual call on the
     # component); public 4.20 moved them, deprecated and empty, to the end of the class.
+    # Lines 83 and 192: no OnNewPawn (see the controllers' entry further down).
     "Runtime/Engine/Classes/GameFramework/Controller.h": {
+        83: ("c3fb62f93955", ""),                                      # OnNewPawn
+        192: ("b9d9262cfc18", "\tFPawnChangedSignature GetOnNewPawnNotifier() { return FPawnChangedSignature(); }"),
         290: ("06c7fc1d55e2", (290, 361, 369)),
         360: ("a3b5841e4c54", ""),
         361: ("19b16de64c29", ""),
@@ -867,6 +870,30 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
                              "Z_Construct_UClass_ANavigationData_NoRegister, Z_Construct_UClass_UClass, "
                              "METADATA_PARAMS(nullptr, 0) };"),
     },
+    # The controllers are 4.19's. AController has no OnNewPawn: its records put TransformComponent
+    # at 0x360 and ControlRotation at 0x368 (ours 0x360, 0x3E0: the delegate is 0x78 bytes), and
+    # Possess (0x01F6DC50, slot 207 of the vtable at 0x0377AC28) ends after Pawn->Restart()
+    # without broadcasting it. 4.20's GetOnNewPawnNotifier returns a copy, so registering on it
+    # never reached the controller; it returns an empty delegate here. APlayerController has one
+    # latent force feedback map, a TMap (0x50 bytes) where 4.20 has the handle-based
+    # DynamicForceFeedbacks and LatentDynamicForceFeedbacks (TSortedMaps, 0x10 each): the latent
+    # action's UpdateOperation (0x02227200) adds and removes LatentUUID in the hash map at
+    # PC+0x448, ProcessForceFeedbackAndHaptics (0x0221D550) iterates it right after the
+    # ActiveForceFeedbackEffects loop, and the records of every later member are 0x30 higher than
+    # 4.20's less the controller's 0x78 (NetPlayerIndex 0x4EC, ours 0x534). Controller.h's two
+    # lines are in its entry above, with ENGINE_DIFFERENCES #16.
+    "Runtime/Engine/Private/Controller.cpp": {
+        311: ("18b80a948646", Blank(314)),                             # OnNewPawn.Broadcast
+    },
+    "Runtime/Engine/Classes/GameFramework/PlayerController.h": {
+        369: ("d7fce565491d", ""),                                     # DynamicForceFeedbacks
+        372: ("4974b1ae3a2e", "\tTMap<int32, FDynamicForceFeedbackDetails*> LatentDynamicForceFeedbacks;"),
+        1085: ("2cbb9c54d680", ""),                                    # the handle-based PlayDynamicForceFeedback
+    },
+    "Runtime/Engine/Private/PlayerController.cpp": {
+        3862: ("ee1daaececa8", Blank(3918)),
+        4061: ("e99d1c2c2aa7", Blank(4067)),                           # the handle-based actions' update
+    },
     GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
         549: ("61019771839b", Blank(559)),
@@ -1073,8 +1100,25 @@ def prepare() -> list[Path]:
 
 
 def check() -> int:
-    """Check every patch against the engine tree; print what each changes."""
+    """Check every patch against the engine tree; print what each changes. A file named twice in
+    PATCHES (or a line twice in one file's patches) is an error: the dict literal would keep only
+    the last, silently dropping the others."""
     bad = 0
+    import ast
+    for node in ast.walk(ast.parse(Path(__file__).read_text(encoding="utf-8"))):
+        target = node.targets[0] if isinstance(node, ast.Assign) else getattr(node, "target", None)
+        if (isinstance(node, (ast.Assign, ast.AnnAssign)) and getattr(target, "id", None) == "PATCHES"
+                and isinstance(node.value, ast.Dict)):
+            files = [ast.unparse(k) for k in node.value.keys]
+            for f in sorted({f for f in files if files.count(f) > 1}):
+                print(f"DUPLICATE  file {f} is named {files.count(f)} times in PATCHES")
+                bad += 1
+            for k, v in zip(node.value.keys, node.value.values):
+                if isinstance(v, ast.Dict):
+                    nums = [ast.unparse(x) for x in v.keys]
+                    for n in sorted({n for n in nums if nums.count(n) > 1}):
+                        print(f"DUPLICATE  line {n} of {ast.unparse(k)}")
+                        bad += 1
     for rel, patches in sorted(PATCHES.items()):
         src = source_path(rel)
         _, text = _encode(src.read_bytes())
