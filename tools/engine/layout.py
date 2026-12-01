@@ -820,6 +820,53 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         1499: ("3322a0d937f0", ""),
         1500: ("2fb9c37950cf", ""),
     },
+    # Navigation agents before the NavigationSystem split. FNavAgentProperties::PreferredNavData
+    # is 4.19's TSubclassOf<ANavigationData> (the line 4.20 left commented out), not an
+    # FSoftClassPath: the reference's record (0x044CBF28) is a class property (type 0x11,
+    # flags 0x0014000000000005) at 0x18 whose metaclass function is ANavigationData's
+    # (0x0248B450), and NavAgentProps is followed by FixedPathBrakingDistance 0x20 bytes later
+    # (0x138, 0x158). FNavDataConfig's members are all 0x10 lower (Color 0x28, NavigationDataClass
+    # 0x38). UNavMovementComponent's MovementState (0x160) follows the bitfield directly, and the
+    # path follower is a weak pointer after it: StopActiveMovement (0x01F23AC0) tests
+    # FWeakObjectPtr::IsValid on +0x164 and calls the object's AbortMove, and UPawnMovementComponent's
+    # PawnOwner is at 0x170 (ours 0x180). The reference reflects no PathFollowingComp. Engine
+    # cannot see ANavigationData's StaticClass since the split, so IsNavDataMatching compares the
+    # stored classes directly (a compile shim; the reference checks each against ANavigationData).
+    "Runtime/Engine/Classes/AI/Navigation/NavigationTypes.h": {
+        473: ("9debfe825a58", "\tTSubclassOf<ANavigationData> PreferredNavData;"),
+        511: ("56982914d6c4", "\t\tPreferredNavData = NavDataClass.Get();"),
+    },
+    "Runtime/Engine/Private/AI/Navigation/NavigationTypes.cpp": {
+        248: ("d8b9c09801a6", "\tUClass* const A = *(UClass* const*)&PreferredNavData; UClass* const B = "
+                              "*(UClass* const*)&Other.PreferredNavData; return (A == B || A == nullptr || B == nullptr);"),
+    },
+    "Runtime/Engine/Classes/GameFramework/NavMovementComponent.h": {
+        56: ("642d942dcd30", ""),                                      # UPROPERTY()
+        57: ("f39ff4caa832", ""),                                      # UObject* PathFollowingComp;
+        63: ("da39a3ee5e6b", "private: TWeakObjectPtr<UObject> PathFollowingComp; public:"),
+        104: ("787e1ef094e4", "\tIPathFollowingAgentInterface* GetPathFollowingAgent() { "
+                              "return Cast<IPathFollowingAgentInterface>(PathFollowingComp.Get()); }"),
+        105: ("769285648731", "\tconst IPathFollowingAgentInterface* GetPathFollowingAgent() const { "
+                              "return Cast<const IPathFollowingAgentInterface>(PathFollowingComp.Get()); }"),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/NavMovementComponent.gen.cpp": {
+        304: ("f43c0180fac5", ""),                                     # PathFollowingComp's record
+        306: ("16a83e027bdc", ""),
+        362: ("720f3adf7756", Blank(365)),
+        367: ("c438e26f0cea", ""),
+        426: ("b4bc0bef1722", ""),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/NavigationTypes.gen.cpp": {
+        26: ("844ca10c4e86", (26, "UClass* Z_Construct_UClass_ANavigationData_NoRegister();")),
+        434: ("18d760b2f90e", "\t\tstatic const UE4CodeGen_Private::FClassPropertyParams NewProp_PreferredNavData;"),
+        473: ("c7dbad638b5a", "\tconst UE4CodeGen_Private::FClassPropertyParams "
+                             "Z_Construct_UScriptStruct_FNavAgentProperties_Statics::NewProp_PreferredNavData = { "
+                             "UE4CodeGen_Private::EPropertyClass::Class, \"PreferredNavData\", "
+                             "RF_Public|RF_Transient|RF_MarkAsNative, (EPropertyFlags)0x0014000000000005, 1, nullptr, "
+                             "STRUCT_OFFSET(FNavAgentProperties, PreferredNavData), "
+                             "Z_Construct_UClass_ANavigationData_NoRegister, Z_Construct_UClass_UClass, "
+                             "METADATA_PARAMS(nullptr, 0) };"),
+    },
     GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
         549: ("61019771839b", Blank(559)),

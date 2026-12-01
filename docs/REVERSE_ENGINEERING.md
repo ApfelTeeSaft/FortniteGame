@@ -2027,6 +2027,62 @@ constructor reads a `UPhysicsSettings` member `0x14` earlier, and `FillContext` 
   `0x1C0`-byte elements (`0x01CE40A0`): it carried `FClothingActorNv`'s name while ours had that
   size, and now carries `FHierarchicalSimplification`'s.
 
+### Fifteenth batch: navigation agents before the NavigationSystem split (2026-12-01)
+
+**Choosing it.** The near misses grouped by class put `UCharacterMovementComponent` third (127),
+almost all with members `0x10` earlier in the reference (`0x198` → `0x188`, `0x3EC` → `0x3DC`),
+and `ARecastNavMesh` (38) with the same shift. STATUS had already noted `FNavAgentProperties`
+and `UNavMovementComponent` as measured but not modelled.
+
+**Measuring it.** UHT's property records give the fork's offsets directly: each record holds
+the property type, its flags and `STRUCT_OFFSET`, and is found from its name string.
+- **`FNavAgentProperties`.** `PreferredNavData`'s record (`0x044CBF28`) is a class property
+  (type `0x11`) at `0x18`, flags `0x0014000000000005`, whose metaclass function is
+  `ANavigationData`'s (`0x0248B450`) and class function `UClass`'s. 4.20 made it an
+  `FSoftClassPath` (`0x18` bytes) when `ANavigationData` moved to the NavigationSystem module,
+  and left 4.19's `TSubclassOf<ANavigationData>` line commented out above it. So the struct is
+  `0x20` bytes in the fork, `0x30` in 4.20: `UNavMovementComponent`'s `NavAgentProps` is at
+  `0x138` and `FixedPathBrakingDistance` at `0x158`. `FNavDataConfig` (which derives from it)
+  has every member `0x10` lower: `Color` `0x28`, `DefaultQueryExtent` `0x2C`,
+  `NavigationDataClass` `0x38`, `NavigationDataClassName` `0x40`.
+- **`UNavMovementComponent`.** `MovementState`'s record is at `0x160`, right after the
+  bitfield, where 4.20 has its reflected `UObject* PathFollowingComp`. The reference reflects
+  no `PathFollowingComp`. Its `StopActiveMovement` (slot 154 of the vtable at `0x0376AF88`,
+  `0x01F23AC0`) tests `FWeakObjectPtr::IsValid` on `+0x164` and `bStopMovementAbortPaths`
+  (bit 3 of `+0x15C`). It then calls the object's own `AbortMove` (`+0x3E0`) with
+  `MovementStop`. That is 4.19's weak path-following component after `MovementState`.
+  `UPawnMovementComponent::PawnOwner` is at `0x170` (ours `0x180`), so the class ends at
+  `0x170` and every derived member is `0x10` earlier, as the near misses show.
+
+**Modelled** (ENGINE_DIFFERENCES #37), through `layout.py`:
+- `PreferredNavData` is a `TSubclassOf<ANavigationData>` (Engine already forward-declares the
+  class), and its UHT record a class record with the reference's flags and metaclass.
+- `UNavMovementComponent` keeps `PathFollowingComp` as a `TWeakObjectPtr<UObject>` after
+  `MovementState`, without a record; its accessors cast through `Get()`.
+- `IsNavDataMatching` compares the stored class pointers directly. Engine cannot call
+  `ANavigationData::StaticClass` since the split, which the reference's checks do, so this is
+  a compile shim and the function is not expected to match.
+
+Before the full cycle, Engine, NavigationSystem and AIModule compiled, and 158 of their earlier
+near misses equal the reference at their addresses apart from relocations:
+`UCharacterMovementComponent` 95, `ARecastNavMesh` 25, `UPawnMovementComponent` 7, `ACharacter` 6,
+and others.
+
+**Results.**
+- 58,323 exact (58,175 before), 148 more: 149 new (Engine 106, NavigationSystem 32, AIModule 11)
+  and one correction.
+- **The 149:** `UCharacterMovementComponent` 80, `ARecastNavMesh` 14, `UPawnMovementComponent` 7,
+  `ACharacter` 6, `UEnvQueryTest_Pathfinding` 6, `UNavMovementComponent` and
+  `UFloatingPawnMovement` 3 each, six deleting destructors (four movement components', two
+  delegate instances'), `FPathFindingQuery`'s destructor and `operator=`, and
+  `FAsyncPathFindingQuery`'s constructor with its array and delegate helpers.
+- `map.py` places 31,625 engine functions (31,432 before).
+- **The correction:** `TArray<FAsyncPathFindingQuery>::ResizeShrink` was exact at `0x00527050`
+  only while our query was 4.20's `0xF0` bytes; that function steps `0xF0`-byte elements of
+  another type. The fork's query is `0xE0` bytes, as two functions now exact show:
+  `TArray<FAsyncPathFindingQuery>::CopyToEmpty` (`0x01DA6E10`) and the static delegate copying a
+  query (`0x01DB6200`). Our `ResizeShrink` matches no reference function now.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is
