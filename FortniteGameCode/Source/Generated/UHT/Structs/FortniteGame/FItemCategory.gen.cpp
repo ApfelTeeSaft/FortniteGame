@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FItemCategory();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FItemCategory
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x308];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FItemCategory is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010CA4F0 (end 0x010CA542, chained .pdata fragments)
 // Original VA: 0x00000001410CA4F0 | File offset: 0x010C9AF0
 // Recovery: confirmed (TEXT("ItemCategory") and Z_Construct_UScriptStruct_FItemCategory) | Matching: see analysis/functions-uht-staticstruct.json

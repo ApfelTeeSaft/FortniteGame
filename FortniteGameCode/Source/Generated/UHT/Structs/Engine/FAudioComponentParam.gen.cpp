@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAudioComponentParam();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FAudioComponentParam
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAudioComponentParam is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023DA7D0 (end 0x023DA822, chained .pdata fragments)
 // Original VA: 0x00000001423DA7D0 | File offset: 0x023D9DD0
 // Recovery: confirmed (TEXT("AudioComponentParam") and Z_Construct_UScriptStruct_FAudioComponentParam) | Matching: see analysis/functions-uht-staticstruct.json

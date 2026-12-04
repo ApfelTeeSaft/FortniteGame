@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSplineMeshParams();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FSplineMeshParams
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSplineMeshParams is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024DD640 (end 0x024DD692, chained .pdata fragments)
 // Original VA: 0x00000001424DD640 | File offset: 0x024DCC40
 // Recovery: confirmed (TEXT("SplineMeshParams") and Z_Construct_UScriptStruct_FSplineMeshParams) | Matching: see analysis/functions-uht-staticstruct.json

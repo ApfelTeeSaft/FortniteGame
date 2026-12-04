@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FParticleBurst();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FParticleBurst
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FParticleBurst is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024955F0 (end 0x02495642, chained .pdata fragments)
 // Original VA: 0x00000001424955F0 | File offset: 0x02494BF0
 // Recovery: confirmed (TEXT("ParticleBurst") and Z_Construct_UScriptStruct_FParticleBurst) | Matching: see analysis/functions-uht-staticstruct.json

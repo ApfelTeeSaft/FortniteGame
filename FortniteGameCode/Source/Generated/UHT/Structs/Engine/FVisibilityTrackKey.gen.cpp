@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FVisibilityTrackKey();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FVisibilityTrackKey
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FVisibilityTrackKey is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0242F3E0 (end 0x0242F432, chained .pdata fragments)
 // Original VA: 0x000000014242F3E0 | File offset: 0x0242E9E0
 // Recovery: confirmed (TEXT("VisibilityTrackKey") and Z_Construct_UScriptStruct_FVisibilityTrackKey) | Matching: see analysis/functions-uht-staticstruct.json

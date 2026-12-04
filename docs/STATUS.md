@@ -9,32 +9,32 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
 | Decrypted reference | Owner-supplied PE dump, SHA-256 `c81fe58a…2f97370`, local only. After un-rebasing all 788,029 DIR64 sites it is byte-identical to the original over 23.5 MB of linker-produced plaintext. Prologues verify for 157,439 of 157,632 primary functions with unwind codes (99.88 %). See `analysis/decrypted-reference.json` |
 | Compiler evidence | Rich header: Utc1900 C/C++ build 24215, Linker 14.00.24215, no LTCG product ids. The local v140 `cl.exe` is 19.00.24215.1 and its objects carry `@comp.id` prodid 261, build 24215 |
 | VS2019 solution | `FortniteGameCode.sln` `ClientShipping\|x64` (toolset v140) builds with 0 errors and 0 warnings |
-| Exact functions | **58,501 / 157,719** primary `.pdata` functions (37.09 %, 7,824,221 bytes):
+| Exact functions | **58,577 / 157,719** primary `.pdata` functions (37.14 %, 7,835,176 bytes):
 - 2 matching on-disk plaintext (SEH filter funclets);
 - 188 hand-reconstructed functions matching the decrypted image;
 - 53 generated GameplayAbilities attribute getters (`tools/codegen/attribute_getters.py`);
 - 21,257 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
   `docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction", "Engine line numbers" and
   "Engine class layouts");
-- 36,992 generated UHT functions:
-  - classes: 11,095 UFunction creators, 3,283 `Z_Construct_UClass_*`, 2,796 `GetPrivateStaticClass`,
-    1,180 `StaticRegisterNatives*`, 3,277 `FCompiledInDefer` initializers and 1,322 exec thunks
-    (1,114 of virtual natives, 208 of native accessors);
+- 37,075 generated UHT functions:
+  - classes: 11,095 UFunction creators, 3,283 `Z_Construct_UClass_*`, 2,799 `GetPrivateStaticClass`,
+    1,180 `StaticRegisterNatives*`, 3,280 `FCompiledInDefer` initializers and 1,399 exec thunks
+    (of virtual natives and of native accessors);
   - packages: 626 package-scope delegate creators and 71 `Z_Construct_UPackage_*`;
   - USTRUCTs: 2,104 `Z_Construct_UScriptStruct_*`, 2,058 `StaticStruct`, 1,782 `NewStructOps`,
     2,101 `StaticRegisterNatives` and 2,106 `FCompiledInDeferStruct` initializers;
   - UENUMs: 1,088 `Z_Construct_UEnum_*`, 1,016 `<Enum>_StaticEnum` and 1,087 `FCompiledInDeferEnum` initializers.
 
-Generated code is compiled in 224 unity units in the reference's recovered source order (`docs/REVERSE_ENGINEERING.md`, "Module layout model"). Every relocation is resolved from independent or leave-one-out evidence. Also exact, outside the denominator: 1,216 `StaticClass` thunks, 3,174 `AutoInitialize` initializers, 212 leaf exec thunks, 208 native accessors, 182 vector-constant initializers, `FCommandLine::IsInitialized`, 50 hand-written leaves without `.pdata` (Kismet math, Core date, colour and string helpers, `FmodReportError`) and 41 dynamic initializers of the Kismet and UnrealMath units |
-| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 69,765 reconstructed and compiled; 58,501 exact; 11,264 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
-| Relocation-equivalent | 10,977 in the denominator, mostly:
+Generated code is compiled in 224 unity units in the reference's recovered source order (`docs/REVERSE_ENGINEERING.md`, "Module layout model"). Every relocation is resolved from independent or leave-one-out evidence. Also exact, outside the denominator: 1,216 `StaticClass` thunks, 3,174 `AutoInitialize` initializers, 212 leaf exec thunks, 254 native accessors, 200 vector-constant initializers, `FCommandLine::IsInitialized`, 50 hand-written leaves without `.pdata` (Kismet math, Core date, colour and string helpers, `FmodReportError`) and 41 dynamic initializers of the Kismet and UnrealMath units |
+| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 69,858 reconstructed and compiled; 58,577 exact; 11,281 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
+| Relocation-equivalent | 10,986 in the denominator, mostly:
 - 10,288 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
 - 487 `GetPrivateStaticClass` bodies, 453 of them waiting only on `InternalConstructor<C>`;
 - 25 registrars and `StaticStruct`s waiting on string-literal copies;
 - statics next to items not modelled yet.
 
-278 are `partial`: 272 engine functions whose masked bytes match but one field resolves, by
-evidence, to an address the reference does not hold; one enum registration initializer (shared literal copy), three exec thunks
+294 are `partial`: 281 engine functions whose masked bytes match but one field resolves, by
+evidence, to an address the reference does not hold; one enum registration initializer (shared literal copy), 7 exec thunks not yet investigated (most take USTRUCT parameters; one more is `unmatched`), three exec thunks
 whose virtual natives were misidentified (inlined natives; see `docs/REVERSE_ENGINEERING.md`, "Exec
 thunk parameters"), `MinimumAreaRectangle` (8 bytes of protector-written alignment padding) and
 the `ConvexHull2D` copy it calls (register allocation; "Eleventh family"). The per-manifest counts are in `analysis/functions-uht-*.json` |
@@ -167,6 +167,121 @@ Largest queue groups (2026-11-24):
   registration objects and header statics, in MSVC's own order.
 - 22 units hold several `TClassCompiledInDefer` runs while their literals interleave. These
   are single objects whose data comes in batches; that is not modelled.
+
+Done (2026-12-04):
+- Full rebuild and compare: the 28 thunks of 2026-12-03 are now 20 exact and 8
+  relocation-equivalent (a relocation no independent evidence resolves), plus
+  `execClientOnZoneEndScoreReports` and two FortniteGame.13 vector-constant initializers from
+  relocation-equivalent to exact. 58,577 exact (+21), no regressions against `HEAD`. Only
+  generated-unit entries were rewritten. The manifest's `FARFilter::~FARFilter` is the engine
+  module's copy, built from the engine tree rather than the shim, so it stays `partial`.
+
+Done (2026-12-03):
+- Maps and sets: reflected `TMap` and `TSet` members and parameters are declared with their key,
+  value and element types (`P_GET_TMAP[_REF]`, `P_GET_TSET[_REF]` in `ScriptRecovered.h`), from
+  4.20's set and map layouts (`SetRecovered.h`, now in every unit). Inner property records are
+  decoded recursively: a map's key and value can carry their own inner records (an enum class
+  its underlying property). A struct a map or set holds is defined before the structs that hold
+  it (the set's element storage takes its size). Class members: 12,877 typed, none left as byte
+  arrays; struct members: 8,426 typed, none left as byte arrays; 703 delegate types.
+- `FMoveToLocationDelegate`: GameplayAbilities and FortniteGame each declare a package delegate
+  of that name with the same (empty) signature; one declaration types both
+  `OnTargetLocationReached` members.
+- `FARFilter` as `ARFilter.h` declares it: the unreflected `TagsAndValues`
+  (`TMultiMap<FName, TOptional<FString>>`, +0x40) and the constructor that clears the three
+  flags (`tools/codegen/uht_layouts.py`, `ENGINE_MEMBERS`/`ENGINE_CONSTRUCTORS`; checked by
+  `check_layouts.py`). With them `execGetAssets` and `execRunAssetsThroughFilter` construct the
+  filter inline and call `FARFilter::~FARFilter` out of line, as the reference does. Compiled on
+  their own, both are byte-identical to the reference outside their relocation fields, and every
+  relocation names the reference's callee (recorded by the full compare of 2026-12-04).
+  `TOptional` moved to `OptionalRecovered.h` (every unit); `TMultiMap` is in `SetRecovered.h`.
+- No exact function gained or lost (58,556); no regressions against `HEAD`. Only the
+  AssetRegistry unit's code changes (the two thunks and the destructor's COMDAT): its other
+  functions, the two task-class units and control units compile to the same bytes as before.
+- Struct construction as the reference does it (`tools/codegen/uht_struct_defaults.py`, read from
+  each struct's `TCppStructOps<S>::Construct`): member initializers where the constructor only
+  stores constants or calls a member's constructor (FChoiceData: `MenuIdentifier = 0`,
+  `bShowCloseButton = false`), an undefined `S();` where it only jumps to an out-of-line
+  constructor (406 structs; FGameplayTagQuery), and FMinimalViewInfo's CameraTypes.h constructor.
+  Alignment padding inside a struct is left to the compiler (a byte array there gave every
+  function with the struct as a local a `/GS` cookie); an `alignas` struct keeps its tail bytes,
+  since MSVC lays a derived struct's members into that padding. A parameterless native returning
+  a class type is declared `const T&` where the thunk passes no return buffer.
+- `analysis/runtime-dump-names.json`: 580 vtable-slot names and 117 unreflected member names from
+  a runtime class dump of the same build, as low-confidence leads (no generator reads them).
+- Unreflected struct members from engine headers and from the reference's own code
+  (`ENGINE_MEMBERS`): `FGameplayEffectSpecHandle::Data` (`TSharedPtr`) plus a byte at +0x10 that
+  4.20 does not have, `FGameplayAbilitySpec::SetByCallerTagMagnitudes` (`TMap`), a weak pointer in
+  `FInteractionType` (+0xC) and an int in `FFortAbilityTargetSelectionList` (+0x18); the ones no
+  header names are `Unreflected_<offset>`. Engine constructors for `FServerAbilityRPCBatch` and
+  `FGameplayAbilitySpec`. A math-type member the struct's constructor zeroes is initialized with
+  `(ForceInit)`: its own default constructor writes nothing.
+- Every generated unit (677) was compiled with the new header and diffed against the build objects:
+  no exact function changes. 27 exec thunks (20 partial, 7 unmatched in the manifest) are now
+  byte-identical to the reference outside their relocation fields, among them `execGetAssets`,
+  `execClientOpenChoiceUI`, `execGetCameraView`, `execServerAbilityRPCBatch` and
+  `execMakeGameplayEffectContainerSpec`.
+- `SetRecovered.h` now defines 4.20's `TSparseArray::Empty`, its `TIterator`,
+  `TConstSetBitIterator` and `FRelativeBitReference`, so MSVC inlines set and map destruction as the
+  original did. This matched `execGetTextForTokenFromAbilitySpecInternal` (a 28th thunk, partial in
+  the manifest) and `~FARFilter`, compiled in the generated units. All 677 units again: no exact
+  function changes. The hand-written units that include the shim (`KismetMathLibrary.cpp`,
+  `GameplayStatics.cpp`) are unchanged, and their newly emitted `Empty` equals the reference's
+  at `0x00295B40`.
+
+Done (2026-12-02):
+- Reflected members declared with their types (`tools/codegen/uht_exec.py`, `place_properties`;
+  `tools/codegen/uht_layouts.py`): in `Classes.gen.h` every reflected property of a class sits at
+  its offset under its name, with the C++ type UHT's source gives it where the header can declare
+  that type: scalars, enums, object and class pointers, `TSubclassOf`, `TArray`, `FString`,
+  `FText`, `FName`, weak, soft, soft class, lazy and interface pointers, static arrays
+  (`Type Name[N]`), USTRUCTs and dynamic delegates. 12,747 class members are typed, 139 remain a
+  byte array of their size (maps, sets, arrays of those, 12 delegates, 7 enums a shim defines),
+  1,836 are bitfields. Opaque arrays keep the bytes no reflected property covers; a class body
+  gives an access specifier only where the access changes.
+- USTRUCT definitions: 2,111 structs (the classes' and structs' struct members, array elements
+  and bases, and every struct with a registration fragment) are defined once, before the
+  classes, with their base struct and reflected members (8,364 typed, 63 byte arrays, 631
+  bitfields). `alignas` is written only where the typed members do not give the struct its
+  AlignOf; an empty base struct takes no bytes (MSVC's empty base optimization). The struct
+  fragments use these definitions instead of their own opaque ones. Structs the shims or
+  hand-written sources define are not redefined (`FFloatSpringState` and `FVectorSpringState`:
+  `KismetMathLibrary.cpp`); `FDateTime` and `FVector4` are generated under
+  `#if !FNGC_CORE_MATH_EXTRAS`, as `EngineStructsRecovered.h` does `FColor`.
+- Dynamic delegates: 693 types named after their signature functions (`F<Name>` of
+  `<Name>__DelegateSignature`), derived from 4.20's `TBaseDynamic[Multicast]Delegate` with the
+  signature's parameter types (`DelegateRecovered.h`); class-scoped ones nested in their class.
+  726 enums are declared for members (form and underlying type), except the 32 a shim or
+  hand-written source defines.
+- Shims: `ObjectHandlesRecovered.h` (`TSoftClassPtr`, `TScriptInterface`, `TLazyObjectPtr`) and
+  `TransformTypeRecovered.h`, `FTransform`'s definition without the default constructor, which
+  reads the unit's vector constants and stays in `TransformRecovered.h` after them. Every unit
+  can declare `FTransform` members; only units with the constants construct one, as in the
+  reference. Each type's size and alignment were compiled against the reference's
+  (`FStructParams`, property sizes).
+- `StructInfo` (`tools/codegen/uht_exec.py`) located the call after `lea rdx, FStructParams` by
+  the first E8 byte, which can be a displacement byte: 32 structs were not resolved. It now
+  decodes the `lea rcx` and call by position; all 2,110 struct constructors resolve.
+- `tools/matching/check_layouts.py` checks the header against the reference: all 3,326 decoded
+  class sizes equal `GetPrivateStaticClass`'s and the 3,283 AutoInitialize records; all 2,111
+  struct sizes, alignments and bases equal their `FStructParams`; every member is at its
+  reflected offset (a bool at its SetBit byte or bit), a struct member is of its property's
+  struct, a delegate member of its signature's type; the fields tile each class and struct.
+- Accessors of unreflected members (`tools/codegen/uht_accessors.py`): a scalar getter or setter
+  whose bytes no reflected property of the class chain covers, with every property's extent and
+  every bool's location known. The member is named from the UFunction (`GetX`/`SetX` -> `X`, `b`
+  for a bool, a setter without `Set` after its parameter) and says so; 37 natives (leaves) and
+  their 37 exec thunks, all exact.
+- The larger header changes MSVC's literal numbering and section order in the generated units
+  (the known ripple: same code, statics in another order), so 3 attribute getters lose their
+  static prediction; with the typed members below they are exact again.
+- New thunks and accessors from the generated types: virtual natives whose signature takes a
+  USTRUCT the header now defines get their exec thunk (93 new: 55 exact, 2
+  relocation-equivalent, 29 partial, 7 unmatched), and 9 more native accessors copy a struct
+  member. An exec thunk whose address another manifest already records (an engine class's
+  thunk built with the engine sources) is not generated again.
+- Against `HEAD`: 55 exec thunks and 46 native accessors (outside the denominator) newly exact,
+  no exact match lost (`tools/matching/regressions.py`). 58,556 exact.
 
 Done (2026-12-01):
 - 4.19's controllers (`tools/engine/layout.py`; ENGINE_DIFFERENCES #38): `AController` without

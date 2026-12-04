@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayStatTag();
 	UPackage* Z_Construct_UPackage__Script_EpicGameplayStatsRuntime();  // RVA 0x00792910
 UScriptStruct* Z_Construct_UScriptStruct_FGameplayTag();  // RVA 0x01C940C0
-struct alignas(8) FGameplayStatTag
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayStatTag is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00792630 (end 0x007926A1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140792630 | File offset: 0x00791C30
 // Recovery: confirmed (TEXT("GameplayStatTag") and Z_Construct_UScriptStruct_FGameplayStatTag) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSlopeWarpingFootDefinition();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FSlopeWarpingFootDefinition
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSlopeWarpingFootDefinition is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F9EBA0 (end 0x00F9EBF2, chained .pdata fragments)
 // Original VA: 0x0000000140F9EBA0 | File offset: 0x00F9E1A0
 // Recovery: confirmed (TEXT("SlopeWarpingFootDefinition") and Z_Construct_UScriptStruct_FSlopeWarpingFootDefinition) | Matching: see analysis/functions-uht-staticstruct.json

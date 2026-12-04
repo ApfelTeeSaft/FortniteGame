@@ -5,6 +5,14 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x004DBCE0 (end 0x004DBCE8), leaf (no .pdata)
+// Original VA: 0x00000001404DBCE0 | File offset: 0x004DB2E0
+// Recovery: high-confidence inferred (called by execGetUserAbilityActivationInhibited at RVA 0x00540310; UAbilitySystemComponent +0x7C0 not reflected; bUserAbilityActivationInhibited is a name inferred from GetUserAbilityActivationInhibited, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UAbilitySystemComponent::GetUserAbilityActivationInhibited() const
+{
+	return bUserAbilityActivationInhibited;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x004D3690 (end 0x004D3698), leaf (no .pdata)
 // Original VA: 0x00000001404D3690 | File offset: 0x004D2C90
 // Recovery: high-confidence inferred (called by execGetCurrentMontage at RVA 0x0054FE60; UGameplayAbility::CurrentMontage reflected at +0x5D0) | Matching: see analysis/functions-native-accessors.json

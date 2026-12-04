@@ -4,6 +4,17 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x023EB6C0 (end 0x023EB849)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetCameraView) | Matching: see analysis/functions-uht-exec.json
+void UCameraComponent::execGetCameraView(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UFloatProperty,Z_Param_DeltaTime);
+	P_GET_STRUCT_REF(FMinimalViewInfo,Z_Param_Out_DesiredView);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->GetCameraView(Z_Param_DeltaTime,Z_Param_Out_DesiredView);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UCameraComponent, 3390268772u)
 // Original dynamic initializer: RVA 0x001F4D10 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UCameraComponent> AutoInitializeUCameraComponent(TEXT("UCameraComponent"), sizeof(UCameraComponent), 3390268772u);

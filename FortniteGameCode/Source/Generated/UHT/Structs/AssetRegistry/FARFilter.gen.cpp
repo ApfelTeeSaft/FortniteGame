@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FARFilter();
 	UPackage* Z_Construct_UPackage__Script_AssetRegistry();  // RVA 0x01C804E0
-struct alignas(8) FARFilter
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xE8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FARFilter is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C7FD50 (end 0x01C7FDC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C7FD50 | File offset: 0x01C7F350
 // Recovery: confirmed (TEXT("ARFilter") and Z_Construct_UScriptStruct_FARFilter) | Matching: see analysis/functions-uht-staticstruct.json

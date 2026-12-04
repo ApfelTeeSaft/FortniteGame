@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEventPayload();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
-struct alignas(8) FEventPayload
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEventPayload is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B50550 (end 0x01B505C1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B50550 | File offset: 0x01B4FB50
 // Recovery: confirmed (TEXT("EventPayload") and Z_Construct_UScriptStruct_FEventPayload) | Matching: see analysis/functions-uht-staticstruct.json

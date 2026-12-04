@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMRMeshConfiguration();
 	UPackage* Z_Construct_UPackage__Script_MRMesh();  // RVA 0x01D5EFC0
-struct alignas(1) FMRMeshConfiguration
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMRMeshConfiguration is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D5ED20 (end 0x01D5ED91, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D5ED20 | File offset: 0x01D5E320
 // Recovery: confirmed (TEXT("MRMeshConfiguration") and Z_Construct_UScriptStruct_FMRMeshConfiguration) | Matching: see analysis/functions-uht-staticstruct.json

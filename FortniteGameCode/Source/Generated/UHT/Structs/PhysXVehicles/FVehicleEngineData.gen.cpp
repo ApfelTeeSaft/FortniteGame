@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FVehicleEngineData();
 	UPackage* Z_Construct_UPackage__Script_PhysXVehicles();  // RVA 0x0067C4F0
-struct alignas(8) FVehicleEngineData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FVehicleEngineData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0067BAF0 (end 0x0067BB61, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014067BAF0 | File offset: 0x0067B0F0
 // Recovery: confirmed (TEXT("VehicleEngineData") and Z_Construct_UScriptStruct_FVehicleEngineData) | Matching: see analysis/functions-uht-staticstruct.json

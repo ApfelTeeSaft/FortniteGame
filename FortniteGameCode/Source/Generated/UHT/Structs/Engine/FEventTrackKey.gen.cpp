@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEventTrackKey();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FEventTrackKey
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEventTrackKey is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0242F080 (end 0x0242F0D2, chained .pdata fragments)
 // Original VA: 0x000000014242F080 | File offset: 0x0242E680
 // Recovery: confirmed (TEXT("EventTrackKey") and Z_Construct_UScriptStruct_FEventTrackKey) | Matching: see analysis/functions-uht-staticstruct.json

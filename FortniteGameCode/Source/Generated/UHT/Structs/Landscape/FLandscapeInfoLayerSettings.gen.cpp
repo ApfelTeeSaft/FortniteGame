@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLandscapeInfoLayerSettings();
 	UPackage* Z_Construct_UPackage__Script_Landscape();  // RVA 0x01A763B0
-struct alignas(8) FLandscapeInfoLayerSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLandscapeInfoLayerSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01A75580 (end 0x01A755F1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141A75580 | File offset: 0x01A74B80
 // Recovery: confirmed (TEXT("LandscapeInfoLayerSettings") and Z_Construct_UScriptStruct_FLandscapeInfoLayerSettings) | Matching: see analysis/functions-uht-staticstruct.json

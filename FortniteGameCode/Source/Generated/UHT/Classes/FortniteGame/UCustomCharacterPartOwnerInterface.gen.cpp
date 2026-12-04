@@ -13,6 +13,16 @@ void ICustomCharacterPartOwnerInterface::execGetCustomizationRootSkeletalMeshCom
 	*(USkeletalMeshComponent**)Z_Param__Result=P_THIS->GetCustomizationRootSkeletalMeshComponent();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00F7A040 (end 0x00F7A113)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execPlayAnimationsMatchingQuery) | Matching: see analysis/functions-uht-exec.json
+void ICustomCharacterPartOwnerInterface::execPlayAnimationsMatchingQuery(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FGameplayTagQuery,Z_Param_Out_TagQueryToMatch);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->PlayAnimationsMatchingQuery(Z_Param_Out_TagQueryToMatch);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UCustomCharacterPartOwnerInterface, 3701593446u)
 // Original dynamic initializer: RVA 0x000DCF00 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UCustomCharacterPartOwnerInterface> AutoInitializeUCustomCharacterPartOwnerInterface(TEXT("UCustomCharacterPartOwnerInterface"), sizeof(UCustomCharacterPartOwnerInterface), 3701593446u);

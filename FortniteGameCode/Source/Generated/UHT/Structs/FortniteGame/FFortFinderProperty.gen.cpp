@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortFinderProperty();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortFinderProperty
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortFinderProperty is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010E9440 (end 0x010E9492, chained .pdata fragments)
 // Original VA: 0x00000001410E9440 | File offset: 0x010E8A40
 // Recovery: confirmed (TEXT("FortFinderProperty") and Z_Construct_UScriptStruct_FFortFinderProperty) | Matching: see analysis/functions-uht-staticstruct.json

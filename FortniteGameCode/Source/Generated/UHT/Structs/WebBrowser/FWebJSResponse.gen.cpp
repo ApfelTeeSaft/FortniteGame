@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FWebJSResponse();
 	UPackage* Z_Construct_UPackage__Script_WebBrowser();  // RVA 0x025CEF80
 UScriptStruct* Z_Construct_UScriptStruct_FWebJSCallbackBase();  // RVA 0x025CEFB0
-struct alignas(8) FWebJSResponse
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FWebJSResponse is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x025CEF00 (end 0x025CEF71, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001425CEF00 | File offset: 0x025CE500
 // Recovery: confirmed (TEXT("WebJSResponse") and Z_Construct_UScriptStruct_FWebJSResponse) | Matching: see analysis/functions-uht-staticstruct.json

@@ -93,6 +93,15 @@ void UAbilitySystemComponent::execClientTryActivateAbility(UObject* Context, FFr
 	P_THIS->ClientTryActivateAbility_Implementation(Z_Param_AbilityToActivate);
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00540310 (end 0x0054033B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetUserAbilityActivationInhibited); calls the native accessor UAbilitySystemComponent::GetUserAbilityActivationInhibited | Matching: see analysis/functions-uht-exec.json
+void UAbilitySystemComponent::execGetUserAbilityActivationInhibited(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->GetUserAbilityActivationInhibited();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00540FB0 (end 0x00541138)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execNetMulticast_InvokeGameplayCueAdded) | Matching: see analysis/functions-uht-exec.json
 void UAbilitySystemComponent::execNetMulticast_InvokeGameplayCueAdded(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -227,6 +236,21 @@ void UAbilitySystemComponent::execOnRep_ServerDebugString(UObject* Context, FFra
 	P_FINISH;
 	P_NATIVE_BEGIN;
 	P_THIS->OnRep_ServerDebugString();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00542AF0 (end 0x00542C4F)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execServerAbilityRPCBatch) | Matching: see analysis/functions-uht-exec.json
+void UAbilitySystemComponent::execServerAbilityRPCBatch(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FServerAbilityRPCBatch,Z_Param_BatchInfo);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	if (!P_THIS->ServerAbilityRPCBatch_Validate(Z_Param_BatchInfo))
+	{
+		RPC_ValidateFailed(TEXT("ServerAbilityRPCBatch_Validate"));
+		return;
+	}
+	P_THIS->ServerAbilityRPCBatch_Implementation(Z_Param_BatchInfo);
 	P_NATIVE_END;
 }
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00542C50 (end 0x00542DA4)

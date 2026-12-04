@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTireConfigMaterialFriction();
 	UPackage* Z_Construct_UPackage__Script_PhysXVehicles();  // RVA 0x0067C4F0
-struct alignas(8) FTireConfigMaterialFriction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTireConfigMaterialFriction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0067B970 (end 0x0067B9E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014067B970 | File offset: 0x0067AF70
 // Recovery: confirmed (TEXT("TireConfigMaterialFriction") and Z_Construct_UScriptStruct_FTireConfigMaterialFriction) | Matching: see analysis/functions-uht-staticstruct.json

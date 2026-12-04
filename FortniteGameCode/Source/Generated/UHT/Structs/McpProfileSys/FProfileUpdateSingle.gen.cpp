@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FProfileUpdateSingle();
 	UPackage* Z_Construct_UPackage__Script_McpProfileSys();  // RVA 0x007AFA20
-struct alignas(8) FProfileUpdateSingle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FProfileUpdateSingle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007AF590 (end 0x007AF601, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407AF590 | File offset: 0x007AEB90
 // Recovery: confirmed (TEXT("ProfileUpdateSingle") and Z_Construct_UScriptStruct_FProfileUpdateSingle) | Matching: see analysis/functions-uht-staticstruct.json

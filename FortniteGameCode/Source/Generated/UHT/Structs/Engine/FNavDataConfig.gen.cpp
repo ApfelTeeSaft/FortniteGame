@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FNavDataConfig();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FNavAgentProperties();  // RVA 0x024904E0
-struct alignas(8) FNavDataConfig
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FNavDataConfig is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0248F530 (end 0x0248F582, chained .pdata fragments)
 // Original VA: 0x000000014248F530 | File offset: 0x0248EB30
 // Recovery: confirmed (TEXT("NavDataConfig") and Z_Construct_UScriptStruct_FNavDataConfig) | Matching: see analysis/functions-uht-staticstruct.json

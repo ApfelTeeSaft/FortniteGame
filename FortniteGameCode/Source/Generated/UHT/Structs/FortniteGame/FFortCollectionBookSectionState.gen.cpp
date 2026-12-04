@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortCollectionBookSectionState();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortCollectionBookSectionState
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortCollectionBookSectionState is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FC59F0 (end 0x00FC5A42, chained .pdata fragments)
 // Original VA: 0x0000000140FC59F0 | File offset: 0x00FC4FF0
 // Recovery: confirmed (TEXT("FortCollectionBookSectionState") and Z_Construct_UScriptStruct_FFortCollectionBookSectionState) | Matching: see analysis/functions-uht-staticstruct.json

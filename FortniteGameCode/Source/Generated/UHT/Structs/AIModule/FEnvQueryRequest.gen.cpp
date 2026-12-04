@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEnvQueryRequest();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(8) FEnvQueryRequest
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEnvQueryRequest is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D2F330 (end 0x01D2F382, chained .pdata fragments)
 // Original VA: 0x0000000141D2F330 | File offset: 0x01D2E930
 // Recovery: confirmed (TEXT("EnvQueryRequest") and Z_Construct_UScriptStruct_FEnvQueryRequest) | Matching: see analysis/functions-uht-staticstruct.json

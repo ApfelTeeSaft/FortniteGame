@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FClothingAssetData_Legacy();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FClothingAssetData_Legacy
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x78];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FClothingAssetData_Legacy is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024CC710 (end 0x024CC762, chained .pdata fragments)
 // Original VA: 0x00000001424CC710 | File offset: 0x024CBD10
 // Recovery: confirmed (TEXT("ClothingAssetData_Legacy") and Z_Construct_UScriptStruct_FClothingAssetData_Legacy) | Matching: see analysis/functions-uht-staticstruct.json

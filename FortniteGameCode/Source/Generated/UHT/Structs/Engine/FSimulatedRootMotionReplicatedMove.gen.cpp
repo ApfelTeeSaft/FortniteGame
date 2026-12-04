@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSimulatedRootMotionReplicatedMove();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FSimulatedRootMotionReplicatedMove
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x168];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSimulatedRootMotionReplicatedMove is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023EDF10 (end 0x023EDF62, chained .pdata fragments)
 // Original VA: 0x00000001423EDF10 | File offset: 0x023ED510
 // Recovery: confirmed (TEXT("SimulatedRootMotionReplicatedMove") and Z_Construct_UScriptStruct_FSimulatedRootMotionReplicatedMove) | Matching: see analysis/functions-uht-staticstruct.json

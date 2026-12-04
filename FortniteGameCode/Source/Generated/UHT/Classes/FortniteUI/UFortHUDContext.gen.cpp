@@ -4,6 +4,25 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028BEC20 (end 0x028BEC4B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execIsPreparingMgmtMenu); calls the native accessor UFortHUDContext::IsPreparingMgmtMenu | Matching: see analysis/functions-uht-exec.json
+void UFortHUDContext::execIsPreparingMgmtMenu(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsPreparingMgmtMenu();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028BF0A0 (end 0x028BF122)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetPreparingMgmtMenu); calls the native accessor UFortHUDContext::SetPreparingMgmtMenu | Matching: see analysis/functions-uht-exec.json
+void UFortHUDContext::execSetPreparingMgmtMenu(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_UBOOL(Z_Param_bPreparing);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetPreparingMgmtMenu(Z_Param_bPreparing);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortHUDContext, 722084168u)
 // Original dynamic initializer: RVA 0x00248260 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortHUDContext> AutoInitializeUFortHUDContext(TEXT("UFortHUDContext"), sizeof(UFortHUDContext), 722084168u);

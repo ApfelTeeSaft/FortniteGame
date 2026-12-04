@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01BE8270 (end 0x01BE829B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetOptionCount); calls the native accessor UComboBoxString::GetOptionCount | Matching: see analysis/functions-uht-exec.json
+void UComboBoxString::execGetOptionCount(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetOptionCount();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UComboBoxString, 2334016628u)
 // Original dynamic initializer: RVA 0x001B1E00 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UComboBoxString> AutoInitializeUComboBoxString(TEXT("UComboBoxString"), sizeof(UComboBoxString), 2334016628u);

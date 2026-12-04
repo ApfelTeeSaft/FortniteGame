@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAlphaBlend();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FAlphaBlend
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAlphaBlend is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023C79E0 (end 0x023C7A32, chained .pdata fragments)
 // Original VA: 0x00000001423C79E0 | File offset: 0x023C6FE0
 // Recovery: confirmed (TEXT("AlphaBlend") and Z_Construct_UScriptStruct_FAlphaBlend) | Matching: see analysis/functions-uht-staticstruct.json

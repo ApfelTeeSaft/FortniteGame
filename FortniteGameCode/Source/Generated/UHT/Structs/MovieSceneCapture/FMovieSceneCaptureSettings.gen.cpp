@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneCaptureSettings();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneCapture();  // RVA 0x01D5A550
-struct alignas(8) FMovieSceneCaptureSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x48];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneCaptureSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D5A220 (end 0x01D5A291, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D5A220 | File offset: 0x01D59820
 // Recovery: confirmed (TEXT("MovieSceneCaptureSettings") and Z_Construct_UScriptStruct_FMovieSceneCaptureSettings) | Matching: see analysis/functions-uht-staticstruct.json

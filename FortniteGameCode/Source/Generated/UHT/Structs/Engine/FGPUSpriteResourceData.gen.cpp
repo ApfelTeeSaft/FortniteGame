@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGPUSpriteResourceData();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(16) FGPUSpriteResourceData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x160];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGPUSpriteResourceData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0249E200 (end 0x0249E252, chained .pdata fragments)
 // Original VA: 0x000000014249E200 | File offset: 0x0249D800
 // Recovery: confirmed (TEXT("GPUSpriteResourceData") and Z_Construct_UScriptStruct_FGPUSpriteResourceData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortDestroyedActorRecord();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(16) FFortDestroyedActorRecord
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortDestroyedActorRecord is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010A5280 (end 0x010A52D2, chained .pdata fragments)
 // Original VA: 0x00000001410A5280 | File offset: 0x010A4880
 // Recovery: confirmed (TEXT("FortDestroyedActorRecord") and Z_Construct_UScriptStruct_FFortDestroyedActorRecord) | Matching: see analysis/functions-uht-staticstruct.json

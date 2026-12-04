@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortPartyMemberRepState();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FPartyMemberRepState();  // RVA 0x005B9050
-struct alignas(8) FFortPartyMemberRepState
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortPartyMemberRepState is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0105DC10 (end 0x0105DC62, chained .pdata fragments)
 // Original VA: 0x000000014105DC10 | File offset: 0x0105D210
 // Recovery: confirmed (TEXT("FortPartyMemberRepState") and Z_Construct_UScriptStruct_FFortPartyMemberRepState) | Matching: see analysis/functions-uht-staticstruct.json

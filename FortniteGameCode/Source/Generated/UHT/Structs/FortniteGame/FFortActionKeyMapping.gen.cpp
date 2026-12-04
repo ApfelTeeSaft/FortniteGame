@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortActionKeyMapping();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortActionKeyMapping
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortActionKeyMapping is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FBFC30 (end 0x00FBFC82, chained .pdata fragments)
 // Original VA: 0x0000000140FBFC30 | File offset: 0x00FBF230
 // Recovery: confirmed (TEXT("FortActionKeyMapping") and Z_Construct_UScriptStruct_FFortActionKeyMapping) | Matching: see analysis/functions-uht-staticstruct.json

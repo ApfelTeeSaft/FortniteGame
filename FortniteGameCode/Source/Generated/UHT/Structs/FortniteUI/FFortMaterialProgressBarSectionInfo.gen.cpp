@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMaterialProgressBarSectionInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FFortMaterialProgressBarSectionInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x48];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMaterialProgressBarSectionInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028D6F90 (end 0x028D6FE2, chained .pdata fragments)
 // Original VA: 0x00000001428D6F90 | File offset: 0x028D6590
 // Recovery: confirmed (TEXT("FortMaterialProgressBarSectionInfo") and Z_Construct_UScriptStruct_FFortMaterialProgressBarSectionInfo) | Matching: see analysis/functions-uht-staticstruct.json

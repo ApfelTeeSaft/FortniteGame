@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAIPawnStats();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFortPawnStats();  // RVA 0x0105F730
-struct alignas(8) FFortAIPawnStats
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xE8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAIPawnStats is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F90FC0 (end 0x00F91012, chained .pdata fragments)
 // Original VA: 0x0000000140F90FC0 | File offset: 0x00F905C0
 // Recovery: confirmed (TEXT("FortAIPawnStats") and Z_Construct_UScriptStruct_FFortAIPawnStats) | Matching: see analysis/functions-uht-staticstruct.json

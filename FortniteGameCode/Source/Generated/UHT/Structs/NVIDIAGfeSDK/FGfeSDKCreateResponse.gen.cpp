@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGfeSDKCreateResponse();
 	UPackage* Z_Construct_UPackage__Script_NVIDIAGfeSDK();  // RVA 0x00597A00
-struct alignas(8) FGfeSDKCreateResponse
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGfeSDKCreateResponse is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00597390 (end 0x00597401, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140597390 | File offset: 0x00596990
 // Recovery: confirmed (TEXT("GfeSDKCreateResponse") and Z_Construct_UScriptStruct_FGfeSDKCreateResponse) | Matching: see analysis/functions-uht-staticstruct.json

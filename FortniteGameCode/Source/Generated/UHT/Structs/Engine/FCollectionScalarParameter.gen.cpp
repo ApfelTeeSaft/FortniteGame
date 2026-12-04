@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FCollectionScalarParameter();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FCollectionParameterBase();  // RVA 0x024872F0
-struct alignas(8) FCollectionScalarParameter
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCollectionScalarParameter is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02486060 (end 0x024860B2, chained .pdata fragments)
 // Original VA: 0x0000000142486060 | File offset: 0x02485660
 // Recovery: confirmed (TEXT("CollectionScalarParameter") and Z_Construct_UScriptStruct_FCollectionScalarParameter) | Matching: see analysis/functions-uht-staticstruct.json

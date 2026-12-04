@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDropTimecode();
 	UPackage* Z_Construct_UPackage__Script_LinearTimecode();  // RVA 0x007E0390
-struct alignas(4) FDropTimecode
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDropTimecode is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007E01C0 (end 0x007E0231, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407E01C0 | File offset: 0x007DF7C0
 // Recovery: confirmed (TEXT("DropTimecode") and Z_Construct_UScriptStruct_FDropTimecode) | Matching: see analysis/functions-uht-staticstruct.json

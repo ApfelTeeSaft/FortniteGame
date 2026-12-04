@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLightmassMaterialInterfaceSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FLightmassMaterialInterfaceSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x14];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLightmassMaterialInterfaceSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024861E0 (end 0x02486232, chained .pdata fragments)
 // Original VA: 0x00000001424861E0 | File offset: 0x024857E0
 // Recovery: confirmed (TEXT("LightmassMaterialInterfaceSettings") and Z_Construct_UScriptStruct_FLightmassMaterialInterfaceSettings) | Matching: see analysis/functions-uht-staticstruct.json

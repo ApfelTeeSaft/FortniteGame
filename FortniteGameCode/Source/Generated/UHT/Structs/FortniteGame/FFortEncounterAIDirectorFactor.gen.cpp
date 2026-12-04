@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortEncounterAIDirectorFactor();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FFortEncounterAIDirectorFactor
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortEncounterAIDirectorFactor is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F8C130 (end 0x00F8C182, chained .pdata fragments)
 // Original VA: 0x0000000140F8C130 | File offset: 0x00F8B730
 // Recovery: confirmed (TEXT("FortEncounterAIDirectorFactor") and Z_Construct_UScriptStruct_FFortEncounterAIDirectorFactor) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTypefaceEntry();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
-struct alignas(8) FTypefaceEntry
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTypefaceEntry is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145C270 (end 0x0145C2E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145C270 | File offset: 0x0145B870
 // Recovery: confirmed (TEXT("TypefaceEntry") and Z_Construct_UScriptStruct_FTypefaceEntry) | Matching: see analysis/functions-uht-staticstruct.json

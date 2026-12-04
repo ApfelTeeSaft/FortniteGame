@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FWebJSCallbackBase();
 	UPackage* Z_Construct_UPackage__Script_WebBrowser();  // RVA 0x025CEF80
-struct alignas(8) FWebJSCallbackBase
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FWebJSCallbackBase is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x025CEE00 (end 0x025CEE71, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001425CEE00 | File offset: 0x025CE400
 // Recovery: confirmed (TEXT("WebJSCallbackBase") and Z_Construct_UScriptStruct_FWebJSCallbackBase) | Matching: see analysis/functions-uht-staticstruct.json

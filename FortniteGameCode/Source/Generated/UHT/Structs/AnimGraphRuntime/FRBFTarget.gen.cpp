@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FRBFTarget();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
 UScriptStruct* Z_Construct_UScriptStruct_FRBFEntry();  // RVA 0x01B0F520
-struct alignas(8) FRBFTarget
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x88];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRBFTarget is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0E040 (end 0x01B0E0B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0E040 | File offset: 0x01B0D640
 // Recovery: confirmed (TEXT("RBFTarget") and Z_Construct_UScriptStruct_FRBFTarget) | Matching: see analysis/functions-uht-staticstruct.json

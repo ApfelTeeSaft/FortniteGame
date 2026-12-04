@@ -5,6 +5,22 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01BA8930 (end 0x01BA894D), leaf (no .pdata)
+// Original VA: 0x0000000141BA8930 | File offset: 0x01BA7F30
+// Recovery: high-confidence inferred (called by execGetLayout at RVA 0x01BE80D0; UCanvasPanelSlot::LayoutData reflected at +0x38) | Matching: see analysis/functions-native-accessors.json
+FAnchorData UCanvasPanelSlot::GetLayout() const
+{
+	return LayoutData;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01BA9620 (end 0x01BA9627), leaf (no .pdata)
+// Original VA: 0x0000000141BA9620 | File offset: 0x01BA8C20
+// Recovery: high-confidence inferred (called by execGetOptionCount at RVA 0x01BE8270; UComboBoxString +0xB68 not reflected; OptionCount is a name inferred from GetOptionCount, not recovered) | Matching: see analysis/functions-native-accessors.json
+int32 UComboBoxString::GetOptionCount() const
+{
+	return OptionCount;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01BA9930 (end 0x01BA993F), leaf (no .pdata)
 // Original VA: 0x0000000141BA9930 | File offset: 0x01BA8F30
 // Recovery: high-confidence inferred (called by execGetParent at RVA 0x01BFD700; UPanelSlot::Parent reflected at +0x28) | Matching: see analysis/functions-native-accessors.json

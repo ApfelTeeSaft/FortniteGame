@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSocialSoundSchema();
 	UPackage* Z_Construct_UPackage__Script_SocialTypes();  // RVA 0x0077FD40
-struct alignas(8) FSocialSoundSchema
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x48];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSocialSoundSchema is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0077FC40 (end 0x0077FCB1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014077FC40 | File offset: 0x0077F240
 // Recovery: confirmed (TEXT("SocialSoundSchema") and Z_Construct_UScriptStruct_FSocialSoundSchema) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTransformConstraint();
 	UPackage* Z_Construct_UPackage__Script_AnimationCore();  // RVA 0x01AD02A0
-struct alignas(8) FTransformConstraint
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTransformConstraint is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AD0140 (end 0x01AD01B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AD0140 | File offset: 0x01ACF740
 // Recovery: confirmed (TEXT("TransformConstraint") and Z_Construct_UScriptStruct_FTransformConstraint) | Matching: see analysis/functions-uht-staticstruct.json

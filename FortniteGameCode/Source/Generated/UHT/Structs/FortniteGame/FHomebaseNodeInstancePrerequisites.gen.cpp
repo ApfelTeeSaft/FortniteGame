@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FHomebaseNodeInstancePrerequisites();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FHomebaseNodeInstancePrerequisites
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FHomebaseNodeInstancePrerequisites is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FFA8F0 (end 0x00FFA942, chained .pdata fragments)
 // Original VA: 0x0000000140FFA8F0 | File offset: 0x00FF9EF0
 // Recovery: confirmed (TEXT("HomebaseNodeInstancePrerequisites") and Z_Construct_UScriptStruct_FHomebaseNodeInstancePrerequisites) | Matching: see analysis/functions-uht-staticstruct.json

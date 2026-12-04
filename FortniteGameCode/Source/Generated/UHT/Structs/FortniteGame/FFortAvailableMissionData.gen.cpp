@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAvailableMissionData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAvailableMissionData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAvailableMissionData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010BDAF0 (end 0x010BDB42, chained .pdata fragments)
 // Original VA: 0x00000001410BDAF0 | File offset: 0x010BD0F0
 // Recovery: confirmed (TEXT("FortAvailableMissionData") and Z_Construct_UScriptStruct_FFortAvailableMissionData) | Matching: see analysis/functions-uht-staticstruct.json

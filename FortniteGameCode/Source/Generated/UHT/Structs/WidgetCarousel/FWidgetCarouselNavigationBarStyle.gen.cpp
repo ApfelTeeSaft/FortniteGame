@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FWidgetCarouselNavigationBarStyle();
 	UPackage* Z_Construct_UPackage__Script_WidgetCarousel();  // RVA 0x025630F0
 UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();  // RVA 0x0145D1D0
-struct alignas(8) FWidgetCarouselNavigationBarStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x728];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FWidgetCarouselNavigationBarStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02562FF0 (end 0x02563061, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000142562FF0 | File offset: 0x025625F0
 // Recovery: confirmed (TEXT("WidgetCarouselNavigationBarStyle") and Z_Construct_UScriptStruct_FWidgetCarouselNavigationBarStyle) | Matching: see analysis/functions-uht-staticstruct.json

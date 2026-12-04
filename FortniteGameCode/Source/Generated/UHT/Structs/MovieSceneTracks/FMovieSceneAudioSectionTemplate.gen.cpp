@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneAudioSectionTemplate();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneEvalTemplate();  // RVA 0x01AC5D80
-struct alignas(8) FMovieSceneAudioSectionTemplate
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x160];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneAudioSectionTemplate is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B50A50 (end 0x01B50AC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B50A50 | File offset: 0x01B50050
 // Recovery: confirmed (TEXT("MovieSceneAudioSectionTemplate") and Z_Construct_UScriptStruct_FMovieSceneAudioSectionTemplate) | Matching: see analysis/functions-uht-staticstruct.json

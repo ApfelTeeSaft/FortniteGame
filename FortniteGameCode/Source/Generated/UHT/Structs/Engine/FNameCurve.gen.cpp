@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FNameCurve();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FIndexedCurve();  // RVA 0x02428E50
-struct alignas(8) FNameCurve
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FNameCurve is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0248B090 (end 0x0248B0E2, chained .pdata fragments)
 // Original VA: 0x000000014248B090 | File offset: 0x0248A690
 // Recovery: confirmed (TEXT("NameCurve") and Z_Construct_UScriptStruct_FNameCurve) | Matching: see analysis/functions-uht-staticstruct.json

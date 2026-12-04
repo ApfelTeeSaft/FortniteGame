@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayAttributeData();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FGameplayAttributeData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayAttributeData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0054D2C0 (end 0x0054D331, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014054D2C0 | File offset: 0x0054C8C0
 // Recovery: confirmed (TEXT("GameplayAttributeData") and Z_Construct_UScriptStruct_FGameplayAttributeData) | Matching: see analysis/functions-uht-staticstruct.json

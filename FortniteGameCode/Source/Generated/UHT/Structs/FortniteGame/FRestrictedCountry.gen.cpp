@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FRestrictedCountry();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(1) FRestrictedCountry
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRestrictedCountry is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010509B0 (end 0x01050A21, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001410509B0 | File offset: 0x0104FFB0
 // Recovery: confirmed (TEXT("RestrictedCountry") and Z_Construct_UScriptStruct_FRestrictedCountry) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAlterationSlotStatus();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAlterationSlotStatus
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAlterationSlotStatus is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010C97D0 (end 0x010C9822, chained .pdata fragments)
 // Original VA: 0x00000001410C97D0 | File offset: 0x010C8DD0
 // Recovery: confirmed (TEXT("FortAlterationSlotStatus") and Z_Construct_UScriptStruct_FFortAlterationSlotStatus) | Matching: see analysis/functions-uht-staticstruct.json

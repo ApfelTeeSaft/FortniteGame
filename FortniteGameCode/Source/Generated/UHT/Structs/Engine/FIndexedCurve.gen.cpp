@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FIndexedCurve();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FIndexedCurve
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FIndexedCurve is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02427A40 (end 0x02427A92, chained .pdata fragments)
 // Original VA: 0x0000000142427A40 | File offset: 0x02427040
 // Recovery: confirmed (TEXT("IndexedCurve") and Z_Construct_UScriptStruct_FIndexedCurve) | Matching: see analysis/functions-uht-staticstruct.json

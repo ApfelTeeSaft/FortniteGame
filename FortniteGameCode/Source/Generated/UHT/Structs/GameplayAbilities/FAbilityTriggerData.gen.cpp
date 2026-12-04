@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAbilityTriggerData();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FAbilityTriggerData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAbilityTriggerData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0054D140 (end 0x0054D1B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014054D140 | File offset: 0x0054C740
 // Recovery: confirmed (TEXT("AbilityTriggerData") and Z_Construct_UScriptStruct_FAbilityTriggerData) | Matching: see analysis/functions-uht-staticstruct.json

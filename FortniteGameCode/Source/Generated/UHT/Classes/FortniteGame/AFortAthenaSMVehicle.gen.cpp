@@ -4,6 +4,21 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00FA0540 (end 0x00FA06C7)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execServerUpdateMoveParams) | Matching: see analysis/functions-uht-exec.json
+void AFortAthenaSMVehicle::execServerUpdateMoveParams(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FReplicatedAthenaSMVehicleState,Z_Param_InState);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	if (!P_THIS->ServerUpdateMoveParams_Validate(Z_Param_InState))
+	{
+		RPC_ValidateFailed(TEXT("ServerUpdateMoveParams_Validate"));
+		return;
+	}
+	P_THIS->ServerUpdateMoveParams_Implementation(Z_Param_InState);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(AFortAthenaSMVehicle, 3102829223u)
 // Original dynamic initializer: RVA 0x000E66B0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<AFortAthenaSMVehicle> AutoInitializeAFortAthenaSMVehicle(TEXT("AFortAthenaSMVehicle"), sizeof(AFortAthenaSMVehicle), 3102829223u);

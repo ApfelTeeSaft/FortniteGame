@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_ObserveBone();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
 UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_SkeletalControlBase();  // RVA 0x01B0F190
-struct alignas(8) FAnimNode_ObserveBone
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNode_ObserveBone is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0CEC0 (end 0x01B0CF31, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0CEC0 | File offset: 0x01B0C4C0
 // Recovery: confirmed (TEXT("AnimNode_ObserveBone") and Z_Construct_UScriptStruct_FAnimNode_ObserveBone) | Matching: see analysis/functions-uht-staticstruct.json

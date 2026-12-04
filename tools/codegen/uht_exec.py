@@ -32,6 +32,7 @@ class by name:
 from __future__ import annotations
 
 import json
+import re
 import struct
 import sys
 from collections import defaultdict
@@ -40,6 +41,7 @@ from pathlib import Path
 import capstone
 
 import uht_accessors
+import uht_layouts
 import uht_props
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
@@ -54,6 +56,7 @@ NATIVES = ROOT / "analysis" / "native-implementations.json"
 CREATOR_SYMBOLS = ROOT / "analysis" / "uht-creator-symbols.json"
 ENUM_MANIFEST = ROOT / "analysis" / "functions-uht-enums.json"
 ENUM_SYMBOLS = ROOT / "analysis" / "uht-enum-symbols.json"
+STRUCT_MANIFEST = ROOT / "analysis" / "functions-uht-structs.json"
 
 FUNC_NET, FUNC_NETVALIDATE, FUNC_CONST = 0x40, 0x80000000, 0x40000000
 CLASS_INTERFACE = 0x00004000            # EClassFlags
@@ -147,6 +150,39 @@ def byte_enum_form(dimg, exec_rva: int, rfs: dict, n_params: int, has_ret: bool)
     return params, ret
 
 
+def ret_text(sig: dict) -> str:
+    """A native's declared return type: void, T, or const T& (returns_reference)."""
+    if not sig["ret"]:
+        return "void"
+    return f"const {sig['ret']}&" if sig.get("ret_ref") else sig["ret"]
+
+
+def returns_reference(dimg, exec_rva: int, rfs: dict) -> bool | None:
+    """Whether a parameterless native that returns a class type declares it `const T&` (True) or
+    by value (False); None if the reference does not decide it.
+
+    UHT accepts a const reference return (AActor::GetTransform, `const FTransform&`) and the thunk
+    text is the same either way: *(T*)Z_Param__Result=P_THIS->F(). The call differs. A member
+    function returns a class type by value through a hidden pointer in rdx (rcx is this); a
+    reference comes back in rax with rdx untouched. So: between the last call before the native
+    call and that call, see whether rdx is written."""
+    from capstone import x86
+    end = rfs[exec_rva].end if exec_rva in rfs else None
+    t = natives.Thunk(_MD, dimg, exec_rva, end)
+    call = next((c for c in t.calls if c["post"] and c["kind"] == "virtual"), None)
+    if call is None:
+        return None
+    ins = list(_MD_DETAIL.disasm(dimg.read(exec_rva, (end or exec_rva + LEAF_LIMIT) - exec_rva), exec_rva))
+    before = [i for i in ins if i.address < call["at"]]
+    last = max((k for k, i in enumerate(before) if i.mnemonic in ("call", "jmp")), default=-1)
+    rdx = (x86.X86_REG_RDX, x86.X86_REG_EDX, x86.X86_REG_DX, x86.X86_REG_DL)
+    for i in before[last + 1:]:
+        if i.operands and i.operands[0].type == x86.X86_OP_REG and i.operands[0].reg in rdx \
+                and i.mnemonic not in ("cmp", "test"):
+            return False
+    return True
+
+
 def signature(dimg, base: int, syms: dict, names, cls: str, ufunction: str, exec_rva: int, rfs: dict) -> dict | None:
     """The UFunction's parameters (uht_props.function_signature) and constness, or None."""
     rec = funcparams(syms, cls, ufunction)
@@ -165,6 +201,9 @@ def signature(dimg, base: int, syms: dict, names, cls: str, ufunction: str, exec
     sig = uht_props.function_signature(dimg, base, rec, names, by_ref, form)
     if sig is not None:
         sig["const"] = bool(sig["flags"] & FUNC_CONST)
+        ret = sig["ret"]
+        if ret and not sig["params"] and ret[0] in "FT" and not ret.startswith("TEnumAsByte<"):
+            sig["ret_ref"] = returns_reference(dimg, exec_rva, rfs) is True
     return sig
 
 
@@ -196,9 +235,11 @@ class StructInfo(dict):
         val = None
         code = self.dimg.read(rva, 0x40)
         i = code.find(b"\x48\x8d\x15")                # lea rdx, [rip+FStructParams]
-        if i >= 0 and code.find(b"\xe8", i) > i:
+        # Then lea rcx, [rip+ReturnStruct] and the call: decoded by position, since a displacement
+        # may itself contain an E8 byte.
+        if i >= 0 and code[i + 7:i + 10] == b"\x48\x8d\x0d" and code[i + 14:i + 15] == b"\xe8":
             rec = rva + i + 7 + struct.unpack_from("<i", code, i + 3)[0]
-            call = code.find(b"\xe8", i)
+            call = i + 14
             target = rva + call + 5 + struct.unpack_from("<i", code, call + 1)[0]
             if target == CONSTRUCT_USCRIPTSTRUCT:
                 name, size, align = struct.unpack("<24xQ8xQQ", self.dimg.read(rec, 0x38))
@@ -234,6 +275,170 @@ def leaf_end(md, dimg, rva: int) -> int | None:
     return None
 
 
+CLASS_BODY_NAMES = {"Super", "ThisClass", "WithinClass", "StaticClass", "StaticPackage", "StaticClassCastFlags",
+                    "StaticConfigName", "StaticClassFlags", "GetPrivateStaticClass", "AddReferencedObjects",
+                    "__DefaultConstructor"}
+CPP_KEYWORDS = set("""alignas alignof asm auto bool break case catch char class const constexpr const_cast
+    continue decltype default delete do double dynamic_cast else enum explicit export extern false float for
+    friend goto if inline int long mutable namespace new noexcept nullptr operator private protected public
+    register reinterpret_cast return short signed sizeof static static_assert static_cast struct switch
+    template this thread_local throw true try typedef typeid typename union unsigned using virtual void
+    volatile wchar_t while""".split())
+
+
+def prop_size(typenames, base: int, p: dict) -> int | None:
+    """ElementSize of a non-bool property (a struct: its FStructParams SizeOf)."""
+    t = p["type"]
+    if t == "Struct":
+        info = typenames.structs.get(p["func"] - base) if p["func"] else None
+        return info[1] if info else None
+    if t == "Enum":
+        return uht_accessors.PROP_BYTES.get(p["inner"][0]["type"]) if p.get("inner") else None
+    return uht_accessors.PROP_BYTES.get(t)
+
+
+def place_properties(dimg, base: int, md, props: list[dict], lo: int, hi: int, have: dict, taken: set,
+                     layouts, scope: str | None, typenames, stats, what: str) -> None:
+    """Declare reflected properties at their offsets in [lo, hi) of a class or struct.
+
+    have: offset -> member spec ("plain", type, name, size, "R"), ("bytes", label, name, size, "R")
+    or ("bits", width, {bit: name}). A property is typed where layouts knows its C++ type at the
+    property's element size and the offset is aligned for it (a static array: Type Name[N]);
+    otherwise its name is declared over a byte array of its size. Skipped (left opaque): a name
+    already taken, a bool not located, a property outside [lo, hi) or overlapping a member."""
+    for p in sorted(props, key=lambda p: p["offset"]):
+        name, t = p["name"], p["type"]
+        if name in taken or name in CPP_KEYWORDS or not re.fullmatch(r"[A-Za-z_]\w*", name):
+            stats[f"{what} left opaque: name taken"] += 1
+            continue
+        if t == "Bool":
+            off = uht_accessors.bool_offset(dimg, base, p)
+            if off is not None:
+                spec, start, size = ("plain", "bool", name, 1, "R"), off, 1
+            else:
+                bit = uht_accessors.bitfield_bit(dimg, base, md, p)
+                if bit is None:
+                    stats[f"{what} left opaque: bool not located"] += 1
+                    continue
+                w = bit[1]
+                start = bit[0] // 8 // w * w
+                if any(o < start + w and start < o + (v[3] if v[0] != "bits" else v[1])
+                       for o, v in have.items() if not (o == start and v[0] == "bits")):
+                    stats[f"{what} left opaque: overlap"] += 1
+                    continue
+                cur = have.get(start)
+                if cur is not None and (cur[0] != "bits" or cur[1] != w):
+                    stats[f"{what} left opaque: overlap"] += 1
+                    continue
+                if not lo <= start < start + w <= hi:
+                    stats[f"{what} left opaque: outside the own bytes"] += 1
+                    continue
+                have.setdefault(start, ("bits", w, {}))[2].setdefault(bit[0] - 8 * start, name)
+                taken.add(name)
+                stats[f"{what} bitfields declared"] += 1
+                continue
+        else:
+            start = p["offset"]
+            esize = prop_size(typenames, base, p)
+            if esize is None:
+                stats[f"{what} left opaque: size not known"] += 1
+                continue
+            # A static array (ArrayDim > 1) is declared as UHT's source has it: Type Name[N].
+            dim = max(p["dim"], 1)
+            size = esize * dim
+            ctype = layouts.ctype(p, scope)
+            lay = layouts.layout(ctype)
+            if lay and lay[0] == esize and start % lay[1] == 0:
+                spec = ("plain", ctype, name if dim == 1 else f"{name}[{dim}]", size, "R")
+            else:
+                label = ctype or (f"{p['func'] and typenames.structs.get(p['func'] - base, ('',))[0] or ''}"
+                                  if t == "Struct" else "") or f"U{t}Property"
+                spec = ("bytes", label, name, size, "R")
+        if not lo <= start < start + size <= hi:
+            stats[f"{what} left opaque: outside the own bytes"] += 1
+            continue
+        if any(o < start + size and start < o + (v[3] if v[0] != "bits" else v[1]) for o, v in have.items()):
+            if have.get(start, (None, None, None))[:3] == spec[:3]:
+                continue
+            stats[f"{what} left opaque: overlap"] += 1
+            continue
+        have[start] = spec
+        taken.add(name)
+        stats[f"{what} declared ({'typed' if spec[0] == 'plain' else 'bytes'})"] += 1
+
+
+def reflected_members(dimg, base: int, md, classes: dict, out_order: list[str], sup, class_props, typenames,
+                      visible: dict, decls: dict, members: dict, stats, ctor_class: dict) -> dict:
+    """Every reflected property of a class, declared at its offset in the class's own bytes, and
+    the structs and delegate types those declarations use (tools/codegen/uht_layouts.py).
+
+    Types: scalars, enums the header already declares or a shim models, object and class pointers,
+    the shim types (TArray, FString, FText, FName, weak and soft object pointers, modelled structs),
+    the generated structs and the declared delegate types; anything else is its name over a byte
+    array of its size, its C++ type in the comment. Bytes no reflected property covers stay opaque.
+    The pass adds no enum declarations."""
+    known_enums = dict(typenames.used_enums)
+    lay = uht_layouts.Layouts(dimg, base, md, typenames, ctor_class, known_enums, sup)
+    eligible = [n for n in out_order
+                if classes[n].get("decoded") and not classes[n].get("intrinsic") and classes[n].get("size")
+                and not classes[n].get("no_reflected_members")]
+    all_props = [class_props(n) for n in eligible]
+    # The structs with registration fragments are defined here too: the fragments then use this
+    # definition instead of their own opaque one (tools/codegen/uht_structs.py).
+    frag = json.loads(STRUCT_MANIFEST.read_text(encoding="utf-8"))["functions"] if STRUCT_MANIFEST.exists() else []
+    lay.collect(all_props, [int(e["start_rva"], 16) for e in frag])
+    lay.declare_delegates()
+    kinds = lay.delegate_kinds(all_props + [d["props"] for d in lay.defined.values()])
+    # Structs first (their members may be other structs): each in its own bytes after its base.
+    for sname, d in lay.defined.items():
+        slo = lay.own_start(d)
+        d["members"] = {}
+        place_properties(dimg, base, md, d["props"], slo, d["size"], d["members"],
+                         {sname, "StaticStruct"}, lay, None, typenames, stats, "struct members")
+    for n in eligible:
+        c = classes[n]
+        s = sup(n)
+        lo = classes[s].get("size") if s else 8
+        hi = c["size"]
+        if lo is None or lo >= hi:
+            continue
+        taken = {n} | CLASS_BODY_NAMES | set(visible.get(n, {})) | {f"StaticRegisterNatives{n}"}
+        for line in decls.get(n, []):
+            taken |= set(re.findall(r"(\w+)\(", line.split("//")[0]))
+        have = members.setdefault(n, {})
+        for (_, v) in list(have.items()):
+            if v[0] == "plain":
+                taken.add(v[2])
+            elif v[0] == "bits":
+                taken |= set(v[2].values())
+        place_properties(dimg, base, md, class_props(n), lo, hi, have, taken, lay, n, typenames, stats,
+                         "reflected members")
+    # uht_props.parameter registers every enum it meets: keep the header's declarations and the
+    # enums the members add, except those a shim or hand-written source defines.
+    used = {k: v for k, v in typenames.used_enums.items() if k in known_enums or k not in lay.blocked_enums}
+    typenames.used_enums.clear()
+    typenames.used_enums.update(used)
+    stats["layouts: enums declared for members"] += len(set(used) - set(known_enums))
+    nested: dict[str, list[str]] = defaultdict(list)
+    global_delegates = []
+    for dname, rva in sorted((n, r) for n, rs in lay.delegate_names.items() for r in rs):
+        d = lay.delegates[rva]
+        # One declaration may stand for same-named delegates of several modules: any user decides.
+        multicast = next((kinds[r] for r in d.get("shared_rvas", [rva]) if r in kinds), True)
+        if d["outer"] is None:
+            global_delegates.append(lay.delegate_line(d, multicast))
+        else:
+            nested[d["outer"]].append(lay.delegate_line(d, multicast, "\t"))
+    for k, v in lay.stats.items():
+        stats[f"layouts: {k}"] += v
+    order = lay.struct_order()
+    return {"struct_forwards": [f"class {i};" for i in sorted(lay.interfaces)] + [f"struct {n};" for n in order],
+            "global_delegates": global_delegates,
+            "structs": [lay.struct_text(n) for n in order],
+            "nested_delegates": dict(nested),
+            "struct_names": order}
+
+
 def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -> dict:
     """Slot declarations, inline thunk definitions and manifest entries for Classes.gen.h."""
     vtj = json.loads(VTABLES.read_text(encoding="utf-8"))
@@ -244,6 +449,35 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
     ctor_class = {int(c["constructor"], 16): n for n, c in classes.items() if c.get("constructor")}
     ctor_class.update({int(c["static_class"], 16): n for n, c in classes.items() if c.get("static_class")})
     typenames = uht_props.Names(ctor_class, enum_info(dimg, base), StructInfo(dimg, base))
+
+    def class_props(n: str) -> list[dict]:
+        c = classes.get(n)
+        if not c or not c.get("constructor"):
+            return []
+        if "props" not in c:
+            c["props"] = []
+            r = int(c["constructor"], 16)
+            b = dimg.read(r, 0x30)
+            i = b.find(b"\x48\x8d\x15")
+            if i >= 0:
+                rec = r + i + 7 + struct.unpack_from("<i", b, i + 3)[0]
+                props, nprops = struct.unpack("<Qi", dimg.read(rec + 0x28, 12))
+                if 0 < nprops < 4096:
+                    c["props"] = uht_props.decode(dimg, base, props, nprops)
+        return c["props"]
+
+    # The structs Classes.gen.h defines with their members (tools/codegen/uht_layouts.py): the
+    # signatures may use them too (P_GET_STRUCT, struct returns, TArray elements). The same
+    # collection as reflected_members makes, so both agree on the set.
+    early = uht_layouts.Layouts(dimg, base, md, typenames, ctor_class, dict(typenames.used_enums), lambda c: None)
+    frag = json.loads(STRUCT_MANIFEST.read_text(encoding="utf-8"))["functions"] if STRUCT_MANIFEST.exists() else []
+    early.collect([class_props(n) for n in out_order
+                   if classes[n].get("decoded") and not classes[n].get("intrinsic") and classes[n].get("size")
+                   and not classes[n].get("no_reflected_members")],
+                  [int(e["start_rva"], 16) for e in frag])
+    typenames.extra_structs = {d["name"][1:]: (d["size"], d["align"]) for d in early.defined.values()}
+    uht_accessors.GENERATED_STRUCTS = set(early.defined)
+
 
     sigs: dict[tuple[str, str], dict] = {}
     intro = defaultdict(dict)          # introducing class -> slot -> (name, owner, ufunction)
@@ -305,7 +539,7 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
                 sig = sigs.get((owner, name))
                 if sig is not None and name not in names:
                     decl = ", ".join(d for d, _, _ in sig["params"])
-                    out.append(f"\tvirtual {sig['ret'] or 'void'} {name}({decl}){' const' if sig['const'] else ''};  "
+                    out.append(f"\tvirtual {ret_text(sig)} {name}({decl}){' const' if sig['const'] else ''};  "
                                f"// slot {i} (+0x{8 * i:X}), UFunction {owner}::{uf}")
                     names[name] = i
                     named_ok.add((owner, name))
@@ -349,7 +583,7 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
                 stats["interface slots declared as placeholders"] += 1
                 continue
             decl = ", ".join(d for d, _, _ in sig["params"])
-            out.append(f"\tvirtual {sig['ret'] or 'void'} {name}({decl}){' const' if sig['const'] else ''};  "
+            out.append(f"\tvirtual {ret_text(sig)} {name}({decl}){' const' if sig['const'] else ''};  "
                        f"// slot {i} (+0x{8 * i:X}), UFunction {n}::{e['ufunction']}")
             seen.add(name)
             named_ok.add((n, name))
@@ -362,11 +596,20 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
     for e in nat["virtual_natives"]:
         by_owner[(e["exec_rva"], e["class"], e["ufunction"])].append(e)
     direct_execs = {e["exec_rva"] for e in nat["natives"]}
+    # Thunks another manifest records already (an engine class's, compiled from the engine's own
+    # generated code: tools/engine/) are not generated again: one entry per address.
+    recorded = set()
+    for f in sorted(ROOT.joinpath("analysis").glob("functions*.json")):
+        if f.name not in ("functions-uht-exec.json", "functions-native-accessors.json"):
+            recorded |= {e["start_rva"] for e in json.loads(f.read_text(encoding="utf-8"))["functions"]}
     thunks: dict[tuple[str, str], str] = {}
     entries, entry_at = [], {}
     for (exec_rva, cls, uf), es in sorted(by_owner.items()):
         if exec_rva in direct_execs:
             continue                   # also calls a native directly: its address is unresolved
+        if f"0x{int(exec_rva, 16):08X}" in recorded:
+            stats["exec thunks recorded by another manifest (not generated)"] += 1
+            continue
         names = [e["name"].split("::", 1)[1] for e in es]
         if not all((cls, nm) in named_ok and names.count(nm) == 1 for nm in names):
             continue
@@ -410,22 +653,6 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
     # Exec thunks of direct natives that are trivial accessors (tools/codegen/uht_accessors.py): the
     # native is declared (non-virtual) and defined out of line, so the thunk's call resolves through
     # the accessor's own exact match.
-    def class_props(n: str) -> list[dict]:
-        c = classes.get(n)
-        if not c or not c.get("constructor"):
-            return []
-        if "props" not in c:
-            c["props"] = []
-            r = int(c["constructor"], 16)
-            b = dimg.read(r, 0x30)
-            i = b.find(b"\x48\x8d\x15")
-            if i >= 0:
-                rec = r + i + 7 + struct.unpack_from("<i", b, i + 3)[0]
-                props, nprops = struct.unpack("<Qi", dimg.read(rec + 0x28, 12))
-                if 0 < nprops < 4096:
-                    c["props"] = uht_props.decode(dimg, base, props, nprops)
-        return c["props"]
-
     acc = uht_accessors.find(dimg, base, md, nat["natives"], class_props, sup, typenames, uht_props,
                              lambda c, u, x: signature(dimg, base, syms, typenames, c, u, x, rfs))
     taken = {e["start_rva"] for e in entries}
@@ -458,10 +685,21 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
             cur = have.get(m["offset"])
             overlap = any(o < hi_ and lo_ < o + (v[3] if v[0] == "plain" else v[1]) and (o, v[:2]) != (m["offset"], key[:2])
                           for o, v in have.items())
-            return (overlap or (cur is not None and cur[0] == "plain" and cur != key)
+            return (overlap or (cur is not None and cur[0] == "plain" and cur[:4] != key)
                     or (cur is not None and cur[0] == "bits"
                         and (key[0] != "bits" or cur[2].get(m.get("bit"), m["name"]) != m["name"])))
 
+        for m in specs:
+            if m.get("unreflected"):
+                # Not reflected, so no record names its class: the class of the chain whose own
+                # bytes hold it, as UHT would lay it out.
+                c = cls
+                while c and not fits(dict(m, owner=c)):
+                    c = sup(c)
+                if c:
+                    m["owner"] = c
+                    if m is specs[-1]:
+                        a["owner"] = c
         if not all(fits(m) for m in specs):
             stats["accessor thunks skipped (member outside its class's own bytes)"] += 1
             continue
@@ -472,7 +710,8 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
         accessors.append(a)
         for m in specs:
             if m["kind"] == "plain":
-                members[m["owner"]][m["offset"]] = ("plain", m["ctype"], m["name"], m["size"])
+                members[m["owner"]][m["offset"]] = ("plain", m["ctype"], m["name"], m["size"],
+                                                    m.get("alias_of") if m.get("unreflected") else None)
             else:
                 members[m["owner"]].setdefault(m["offset"], ("bits", m["width"], {}))[2][m["bit"]] = m["name"]
         m = specs[-1]
@@ -484,6 +723,9 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
         stats["exec thunks with parameters"] += bool(sig["params"])
         stats[f"accessors: {m['kind']} {a['kind']}"] += 1
         r = int(a["exec_rva"], 16)
+        if f"0x{r:08X}" in recorded:
+            stats["exec thunks recorded by another manifest (not generated)"] += 1
+            continue
         end = function_end(dimg, rfs, r) if r in rfs else leaf_end(md, dimg, r)
         if end is None:
             continue
@@ -501,7 +743,10 @@ def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -
         stats["exec thunk addresses, leaf"] += r not in rfs
     for k, v in acc["rejected"].items():
         stats[f"accessor candidates rejected: {k}"] += v
+    layouts = reflected_members(dimg, base, md, classes, out_order, sup, class_props, typenames, visible, decls,
+                                members, stats, ctor_class)
     return {"decls": decls, "thunks": thunks, "roots_with_vptr": roots_with_vptr, "entries": entries,
             "interfaces": interfaces, "accessors": accessors, "members": {k: dict(v) for k, v in members.items()},
+            "layouts": layouts,
             "enums": uht_props.enum_declarations(typenames),
             "stats": dict(stats)}

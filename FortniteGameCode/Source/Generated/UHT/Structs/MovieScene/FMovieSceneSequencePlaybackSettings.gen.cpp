@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneSequencePlaybackSettings();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
-struct alignas(8) FMovieSceneSequencePlaybackSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneSequencePlaybackSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC49E0 (end 0x01AC4A51, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC49E0 | File offset: 0x01AC3FE0
 // Recovery: confirmed (TEXT("MovieSceneSequencePlaybackSettings") and Z_Construct_UScriptStruct_FMovieSceneSequencePlaybackSettings) | Matching: see analysis/functions-uht-staticstruct.json

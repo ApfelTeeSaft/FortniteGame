@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FSkeletalMeshComponentClothTickFunction();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FTickFunction();  // RVA 0x0240D700
-struct alignas(8) FSkeletalMeshComponentClothTickFunction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSkeletalMeshComponentClothTickFunction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024CC890 (end 0x024CC8E2, chained .pdata fragments)
 // Original VA: 0x00000001424CC890 | File offset: 0x024CBE90
 // Recovery: confirmed (TEXT("SkeletalMeshComponentClothTickFunction") and Z_Construct_UScriptStruct_FSkeletalMeshComponentClothTickFunction) | Matching: see analysis/functions-uht-staticstruct.json

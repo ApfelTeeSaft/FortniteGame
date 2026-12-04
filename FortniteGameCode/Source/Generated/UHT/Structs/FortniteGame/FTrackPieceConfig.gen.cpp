@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTrackPieceConfig();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FTrackPieceConfig
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1C];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTrackPieceConfig is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010CA7F0 (end 0x010CA842, chained .pdata fragments)
 // Original VA: 0x00000001410CA7F0 | File offset: 0x010C9DF0
 // Recovery: confirmed (TEXT("TrackPieceConfig") and Z_Construct_UScriptStruct_FTrackPieceConfig) | Matching: see analysis/functions-uht-staticstruct.json

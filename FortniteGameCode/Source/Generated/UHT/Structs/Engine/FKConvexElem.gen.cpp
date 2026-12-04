@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FKConvexElem();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FKShapeElem();  // RVA 0x024C7E80
-struct alignas(16) FKConvexElem
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FKConvexElem is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023F75A0 (end 0x023F75F2, chained .pdata fragments)
 // Original VA: 0x00000001423F75A0 | File offset: 0x023F6BA0
 // Recovery: confirmed (TEXT("KConvexElem") and Z_Construct_UScriptStruct_FKConvexElem) | Matching: see analysis/functions-uht-staticstruct.json

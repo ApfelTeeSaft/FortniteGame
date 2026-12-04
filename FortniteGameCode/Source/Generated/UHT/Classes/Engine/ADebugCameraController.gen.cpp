@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02400180 (end 0x024001AC)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetSelectedActor); calls the native accessor ADebugCameraController::GetSelectedActor | Matching: see analysis/functions-uht-exec.json
+void ADebugCameraController::execGetSelectedActor(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(AActor**)Z_Param__Result=P_THIS->GetSelectedActor();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02400DC0 (end 0x02400DDF), leaf (no .pdata)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execShowDebugSelectedInfo) | Matching: see analysis/functions-uht-exec.json
 void ADebugCameraController::execShowDebugSelectedInfo(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

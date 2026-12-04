@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLevelSequenceObject();
 	UPackage* Z_Construct_UPackage__Script_LevelSequence();  // RVA 0x01D4F0E0
-struct alignas(8) FLevelSequenceObject
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLevelSequenceObject is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D4EB40 (end 0x01D4EBB1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D4EB40 | File offset: 0x01D4E140
 // Recovery: confirmed (TEXT("LevelSequenceObject") and Z_Construct_UScriptStruct_FLevelSequenceObject) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FClothCollisionData();
 	UPackage* Z_Construct_UPackage__Script_ClothingSystemRuntimeInterface();  // RVA 0x01D3BB20
-struct alignas(8) FClothCollisionData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FClothCollisionData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D3B640 (end 0x01D3B6B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D3B640 | File offset: 0x01D3AC40
 // Recovery: confirmed (TEXT("ClothCollisionData") and Z_Construct_UScriptStruct_FClothCollisionData) | Matching: see analysis/functions-uht-staticstruct.json

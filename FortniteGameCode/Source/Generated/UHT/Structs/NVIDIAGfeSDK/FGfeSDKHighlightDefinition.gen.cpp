@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGfeSDKHighlightDefinition();
 	UPackage* Z_Construct_UPackage__Script_NVIDIAGfeSDK();  // RVA 0x00597A00
-struct alignas(8) FGfeSDKHighlightDefinition
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGfeSDKHighlightDefinition is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00597510 (end 0x00597581, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140597510 | File offset: 0x00596B10
 // Recovery: confirmed (TEXT("GfeSDKHighlightDefinition") and Z_Construct_UScriptStruct_FGfeSDKHighlightDefinition) | Matching: see analysis/functions-uht-staticstruct.json

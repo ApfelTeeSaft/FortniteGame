@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortWorldProfileUpdateRequest();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(16) FFortWorldProfileUpdateRequest
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x110];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortWorldProfileUpdateRequest is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01037CF0 (end 0x01037D42, chained .pdata fragments)
 // Original VA: 0x0000000141037CF0 | File offset: 0x010372F0
 // Recovery: confirmed (TEXT("FortWorldProfileUpdateRequest") and Z_Construct_UScriptStruct_FFortWorldProfileUpdateRequest) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FProcMeshTangent();
 	UPackage* Z_Construct_UPackage__Script_ProceduralMeshComponent();  // RVA 0x0069C0D0
-struct alignas(4) FProcMeshTangent
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FProcMeshTangent is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0069BBB0 (end 0x0069BC21, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014069BBB0 | File offset: 0x0069B1B0
 // Recovery: confirmed (TEXT("ProcMeshTangent") and Z_Construct_UScriptStruct_FProcMeshTangent) | Matching: see analysis/functions-uht-staticstruct.json

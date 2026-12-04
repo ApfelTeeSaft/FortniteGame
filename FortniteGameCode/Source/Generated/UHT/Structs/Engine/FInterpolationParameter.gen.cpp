@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInterpolationParameter();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FInterpolationParameter
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInterpolationParameter is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023E3350 (end 0x023E33A2, chained .pdata fragments)
 // Original VA: 0x00000001423E3350 | File offset: 0x023E2950
 // Recovery: confirmed (TEXT("InterpolationParameter") and Z_Construct_UScriptStruct_FInterpolationParameter) | Matching: see analysis/functions-uht-staticstruct.json

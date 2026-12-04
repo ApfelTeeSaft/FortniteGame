@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortOutpostCoreInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortOutpostCoreInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortOutpostCoreInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01055DE0 (end 0x01055E32, chained .pdata fragments)
 // Original VA: 0x0000000141055DE0 | File offset: 0x010553E0
 // Recovery: confirmed (TEXT("FortOutpostCoreInfo") and Z_Construct_UScriptStruct_FFortOutpostCoreInfo) | Matching: see analysis/functions-uht-staticstruct.json

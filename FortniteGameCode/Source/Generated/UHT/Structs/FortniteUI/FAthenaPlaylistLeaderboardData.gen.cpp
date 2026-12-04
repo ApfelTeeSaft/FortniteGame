@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAthenaPlaylistLeaderboardData();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FAthenaPlaylistLeaderboardData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAthenaPlaylistLeaderboardData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0287EED0 (end 0x0287EF22, chained .pdata fragments)
 // Original VA: 0x000000014287EED0 | File offset: 0x0287E4D0
 // Recovery: confirmed (TEXT("AthenaPlaylistLeaderboardData") and Z_Construct_UScriptStruct_FAthenaPlaylistLeaderboardData) | Matching: see analysis/functions-uht-staticstruct.json

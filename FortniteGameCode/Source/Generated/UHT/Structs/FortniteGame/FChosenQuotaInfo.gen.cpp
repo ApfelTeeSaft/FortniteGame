@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FChosenQuotaInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FChosenQuotaInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FChosenQuotaInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F71BB0 (end 0x00F71C02, chained .pdata fragments)
 // Original VA: 0x0000000140F71BB0 | File offset: 0x00F711B0
 // Recovery: confirmed (TEXT("ChosenQuotaInfo") and Z_Construct_UScriptStruct_FChosenQuotaInfo) | Matching: see analysis/functions-uht-staticstruct.json

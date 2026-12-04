@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDistanceDatum();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FDistanceDatum
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x14];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDistanceDatum is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024DB5F0 (end 0x024DB642, chained .pdata fragments)
 // Original VA: 0x00000001424DB5F0 | File offset: 0x024DABF0
 // Recovery: confirmed (TEXT("DistanceDatum") and Z_Construct_UScriptStruct_FDistanceDatum) | Matching: see analysis/functions-uht-staticstruct.json

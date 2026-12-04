@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSettingData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FSettingData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x78];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSettingData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01050A30 (end 0x01050AA1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141050A30 | File offset: 0x01050030
 // Recovery: confirmed (TEXT("SettingData") and Z_Construct_UScriptStruct_FSettingData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FProceduralFoliageInstance();
 	UPackage* Z_Construct_UPackage__Script_Foliage();  // RVA 0x01A48DF0
-struct alignas(16) FProceduralFoliageInstance
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FProceduralFoliageInstance is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01A48910 (end 0x01A48981, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141A48910 | File offset: 0x01A47F10
 // Recovery: confirmed (TEXT("ProceduralFoliageInstance") and Z_Construct_UScriptStruct_FProceduralFoliageInstance) | Matching: see analysis/functions-uht-staticstruct.json

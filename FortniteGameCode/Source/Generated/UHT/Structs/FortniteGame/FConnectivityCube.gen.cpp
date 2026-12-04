@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FConnectivityCube();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FConnectivityCube
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FConnectivityCube is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F661D0 (end 0x00F66222, chained .pdata fragments)
 // Original VA: 0x0000000140F661D0 | File offset: 0x00F657D0
 // Recovery: confirmed (TEXT("ConnectivityCube") and Z_Construct_UScriptStruct_FConnectivityCube) | Matching: see analysis/functions-uht-staticstruct.json

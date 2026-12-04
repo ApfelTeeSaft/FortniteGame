@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortWeaponDurabilityByRarityStats();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortWeaponDurabilityByRarityStats
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortWeaponDurabilityByRarityStats is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010D8AA0 (end 0x010D8AF2, chained .pdata fragments)
 // Original VA: 0x00000001410D8AA0 | File offset: 0x010D80A0
 // Recovery: confirmed (TEXT("FortWeaponDurabilityByRarityStats") and Z_Construct_UScriptStruct_FFortWeaponDurabilityByRarityStats) | Matching: see analysis/functions-uht-staticstruct.json

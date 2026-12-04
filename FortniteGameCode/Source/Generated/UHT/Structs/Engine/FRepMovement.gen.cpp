@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FRepMovement();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FRepMovement
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x34];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRepMovement is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240BA60 (end 0x0240BAD1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240BA60 | File offset: 0x0240B060
 // Recovery: confirmed (TEXT("RepMovement") and Z_Construct_UScriptStruct_FRepMovement) | Matching: see analysis/functions-uht-staticstruct.json

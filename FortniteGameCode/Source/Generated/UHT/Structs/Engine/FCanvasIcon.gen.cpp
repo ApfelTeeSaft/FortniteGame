@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCanvasIcon();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FCanvasIcon
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCanvasIcon is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023EDD90 (end 0x023EDDE2, chained .pdata fragments)
 // Original VA: 0x00000001423EDD90 | File offset: 0x023ED390
 // Recovery: confirmed (TEXT("CanvasIcon") and Z_Construct_UScriptStruct_FCanvasIcon) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEventChannelState();
 	UPackage* Z_Construct_UPackage__Script_ScheduledEvents();  // RVA 0x0267F6E0
-struct alignas(8) FEventChannelState
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEventChannelState is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0267F560 (end 0x0267F5D1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014267F560 | File offset: 0x0267EB60
 // Recovery: confirmed (TEXT("EventChannelState") and Z_Construct_UScriptStruct_FEventChannelState) | Matching: see analysis/functions-uht-staticstruct.json

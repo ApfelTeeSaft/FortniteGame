@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortFloatAnimationInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFortFXAnimationInfoBase();  // RVA 0x00FDC160
-struct alignas(8) FFortFloatAnimationInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortFloatAnimationInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FDAF70 (end 0x00FDAFC2, chained .pdata fragments)
 // Original VA: 0x0000000140FDAF70 | File offset: 0x00FDA570
 // Recovery: confirmed (TEXT("FortFloatAnimationInfo") and Z_Construct_UScriptStruct_FFortFloatAnimationInfo) | Matching: see analysis/functions-uht-staticstruct.json

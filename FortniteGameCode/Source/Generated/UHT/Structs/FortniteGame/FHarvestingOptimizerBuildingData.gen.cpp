@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FHarvestingOptimizerBuildingData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FOutpostBuildingData();  // RVA 0x01051D30
-struct alignas(8) FHarvestingOptimizerBuildingData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FHarvestingOptimizerBuildingData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01050330 (end 0x010503A1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141050330 | File offset: 0x0104F930
 // Recovery: confirmed (TEXT("HarvestingOptimizerBuildingData") and Z_Construct_UScriptStruct_FHarvestingOptimizerBuildingData) | Matching: see analysis/functions-uht-staticstruct.json

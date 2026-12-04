@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01081B60 (end 0x01081C7F)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execClientOnPawnDied) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerControllerZone::execClientOnPawnDied(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FFortPlayerDeathReport,Z_Param_DeathReport);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->ClientOnPawnDied_Implementation(Z_Param_DeathReport);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01081C80 (end 0x01081D04)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execClientOnPawnRevived) | Matching: see analysis/functions-uht-exec.json
 void AFortPlayerControllerZone::execClientOnPawnRevived(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -21,6 +31,16 @@ void AFortPlayerControllerZone::execClientOnPawnSpawned(UObject* Context, FFrame
 	P_FINISH;
 	P_NATIVE_BEGIN;
 	P_THIS->ClientOnPawnSpawned_Implementation();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01081D30 (end 0x01081DC3)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execClientOnZoneEndScoreReports) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerControllerZone::execClientOnZoneEndScoreReports(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_TARRAY(FFortPlayerScoreReport,Z_Param_ScoreReports);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->ClientOnZoneEndScoreReports_Implementation(Z_Param_ScoreReports);
 	P_NATIVE_END;
 }
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01081DD0 (end 0x01081E6A)

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayAbilitySpec();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializerItem();  // RVA 0x02496340
-struct alignas(8) FGameplayAbilitySpec
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayAbilitySpec is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0055B4A0 (end 0x0055B4F2, chained .pdata fragments)
 // Original VA: 0x000000014055B4A0 | File offset: 0x0055AAA0
 // Recovery: confirmed (TEXT("GameplayAbilitySpec") and Z_Construct_UScriptStruct_FGameplayAbilitySpec) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSocialListMargins();
 	UPackage* Z_Construct_UPackage__Script_SocialTypes();  // RVA 0x0077FD40
-struct alignas(4) FSocialListMargins
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x200];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSocialListMargins is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0077FB40 (end 0x0077FBB1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014077FB40 | File offset: 0x0077F140
 // Recovery: confirmed (TEXT("SocialListMargins") and Z_Construct_UScriptStruct_FSocialListMargins) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FConfirmationDialogAction();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FConfirmationDialogAction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FConfirmationDialogAction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010C96B0 (end 0x010C9702, chained .pdata fragments)
 // Original VA: 0x00000001410C96B0 | File offset: 0x010C8CB0
 // Recovery: confirmed (TEXT("ConfirmationDialogAction") and Z_Construct_UScriptStruct_FConfirmationDialogAction) | Matching: see analysis/functions-uht-staticstruct.json

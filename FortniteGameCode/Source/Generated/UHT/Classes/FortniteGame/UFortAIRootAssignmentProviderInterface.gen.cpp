@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00F9A360 (end 0x00F9A3AF)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetRootAssignmentIdentifier) | Matching: see analysis/functions-uht-exec.json
+void IFortAIRootAssignmentProviderInterface::execGetRootAssignmentIdentifier(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FFortAIAssignmentIdentifier*)Z_Param__Result=P_THIS->GetRootAssignmentIdentifier();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortAIRootAssignmentProviderInterface, 1322660730u)
 // Original dynamic initializer: RVA 0x000E4860 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortAIRootAssignmentProviderInterface> AutoInitializeUFortAIRootAssignmentProviderInterface(TEXT("UFortAIRootAssignmentProviderInterface"), sizeof(UFortAIRootAssignmentProviderInterface), 1322660730u);

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAthenaSeasonStats();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FFortAthenaSeasonStats
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAthenaSeasonStats is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0102F770 (end 0x0102F7C2, chained .pdata fragments)
 // Original VA: 0x000000014102F770 | File offset: 0x0102ED70
 // Recovery: confirmed (TEXT("FortAthenaSeasonStats") and Z_Construct_UScriptStruct_FFortAthenaSeasonStats) | Matching: see analysis/functions-uht-staticstruct.json

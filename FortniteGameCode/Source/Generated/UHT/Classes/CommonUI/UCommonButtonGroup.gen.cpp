@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x002C6000 (end 0x002C602B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetSelectedButtonIndex); calls the native accessor UCommonButtonGroup::GetSelectedButtonIndex | Matching: see analysis/functions-uht-exec.json
+void UCommonButtonGroup::execGetSelectedButtonIndex(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetSelectedButtonIndex();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x002C6830 (end 0x002C68B4)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execOnButtonHovered) | Matching: see analysis/functions-uht-exec.json
 void UCommonButtonGroup::execOnButtonHovered(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

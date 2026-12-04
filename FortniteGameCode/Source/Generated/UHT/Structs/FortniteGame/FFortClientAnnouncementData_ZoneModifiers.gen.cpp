@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortClientAnnouncementData_ZoneModifiers();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFortClientAnnouncementData();  // RVA 0x00FC0E60
-struct alignas(8) FFortClientAnnouncementData_ZoneModifiers
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortClientAnnouncementData_ZoneModifiers is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FBFE10 (end 0x00FBFE62, chained .pdata fragments)
 // Original VA: 0x0000000140FBFE10 | File offset: 0x00FBF410
 // Recovery: confirmed (TEXT("FortClientAnnouncementData_ZoneModifiers") and Z_Construct_UScriptStruct_FFortClientAnnouncementData_ZoneModifiers) | Matching: see analysis/functions-uht-staticstruct.json

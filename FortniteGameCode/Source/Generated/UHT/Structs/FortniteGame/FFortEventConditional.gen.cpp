@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortEventConditional();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortEventConditional
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortEventConditional is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010B2EC0 (end 0x010B2F12, chained .pdata fragments)
 // Original VA: 0x00000001410B2EC0 | File offset: 0x010B24C0
 // Recovery: confirmed (TEXT("FortEventConditional") and Z_Construct_UScriptStruct_FFortEventConditional) | Matching: see analysis/functions-uht-staticstruct.json

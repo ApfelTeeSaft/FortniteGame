@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBuildingRequirements();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FBuildingRequirements
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBuildingRequirements is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028A31F0 (end 0x028A3242, chained .pdata fragments)
 // Original VA: 0x00000001428A31F0 | File offset: 0x028A27F0
 // Recovery: confirmed (TEXT("BuildingRequirements") and Z_Construct_UScriptStruct_FBuildingRequirements) | Matching: see analysis/functions-uht-staticstruct.json

@@ -4,6 +4,25 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02896610 (end 0x0289663B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetSelected); calls the native accessor UFortBaseButton::GetSelected | Matching: see analysis/functions-uht-exec.json
+void UFortBaseButton::execGetSelected(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->GetSelected();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02897D30 (end 0x02897DB2)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetBangVisibility); calls the native accessor UFortBaseButton::SetBangVisibility | Matching: see analysis/functions-uht-exec.json
+void UFortBaseButton::execSetBangVisibility(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_UBOOL(Z_Param_bVisible);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetBangVisibility(Z_Param_bVisible);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortBaseButton, 671997873u)
 // Original dynamic initializer: RVA 0x00240260 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortBaseButton> AutoInitializeUFortBaseButton(TEXT("UFortBaseButton"), sizeof(UFortBaseButton), 671997873u);

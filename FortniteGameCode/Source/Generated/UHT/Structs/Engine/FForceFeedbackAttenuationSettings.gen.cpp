@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FForceFeedbackAttenuationSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FBaseAttenuationSettings();  // RVA 0x023DBF70
-struct alignas(8) FForceFeedbackAttenuationSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FForceFeedbackAttenuationSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240FB80 (end 0x0240FBD2, chained .pdata fragments)
 // Original VA: 0x000000014240FB80 | File offset: 0x0240F180
 // Recovery: confirmed (TEXT("ForceFeedbackAttenuationSettings") and Z_Construct_UScriptStruct_FForceFeedbackAttenuationSettings) | Matching: see analysis/functions-uht-staticstruct.json

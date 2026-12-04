@@ -9,7 +9,8 @@ MetaClassFunc +0x38, ClassFunc +0x40). Bool has ElementSize +0x30, NativeBool +0
 Order. ConstructUProperties builds the records in PropertyArray order and each property is
 prepended to its function's chain, so the array lists the parameters in reverse declaration
 order. Array and Set records are followed by one inner record, Map by two, Enum by its
-underlying property. The Offset fields (decreasing along the array) confirm the order.
+underlying property; inner records nest (a Map's enum-class key is followed by its underlying
+record, then the value). The Offset fields (decreasing along the array) confirm the order.
 
 Text. For each parameter, UHT 4.20's ExportFunctionThunk writes P_GET_<macro>[_REF] with
 GetCPPMacroType's macro and type, names it Z_Param_<Name> (Z_Param_Out_<Name> for
@@ -67,11 +68,13 @@ MODELLED_STRUCTS = {"Vector": (12, 4), "Rotator": (12, 4), "Vector2D": (8, 4), "
                     "InputEvent": (24, 8), "PointerEvent": (104, 8), "FortFeedbackHandle": (24, 8),
                     "FortSentenceAudio": (64, 8), "FortConversationSentence": (200, 8), "Geometry": (56, 4),
                     "SlateColor": (40, 8), "SlateBrush": (120, 8)}
-# Enums EngineStructsRecovered.h defines, with the reference's enumerator values, for the
-# structs' constructors; enum_declarations does not redeclare them.
+# Enums the shims define in every unit with the reference's enumerator values
+# (EngineStructsRecovered.h, for the structs' constructors; AxisRecovered.h, through
+# TransformTypeRecovered.h); enum_declarations does not redeclare them.
 MODELLED_ENUMS = {"EViewTargetBlendFunction", "EGameplayAbilityActivationMode::Type", "EFortItemEntryState::Type",
                   "EFortFeedbackBroadcastFilter", "ESlateColorStylingMode::Type", "ESlateBrushDrawType::Type",
-                  "ESlateBrushTileType::Type", "ESlateBrushMirrorType::Type", "ESlateBrushImageType::Type"}
+                  "ESlateBrushTileType::Type", "ESlateBrushMirrorType::Type", "ESlateBrushImageType::Type",
+                  "EAxis::Type"}
 REGISTER_RETURN = {"bool", "uint8", "int8", "int16", "int32", "int64", "uint16", "uint32", "uint64", "float", "double"}
 
 
@@ -90,13 +93,22 @@ def decode(dimg, base: int, props: int, nprops: int) -> list[dict]:
                      "offset": struct.unpack_from("<i", extra)[0], "func": struct.unpack_from("<Q", extra, 8)[0],
                      "func2": struct.unpack_from("<Q", extra, 16)[0], "bool": struct.unpack_from("<IB", extra),
                      "rva": p})
+    def take(i: int) -> tuple[dict, int]:
+        # Inner records nest: a Map's enum-class key is followed by its own underlying record
+        # before the value record.
+        r, j = dict(recs[i]), i + 1
+        r["inner"] = []
+        for _ in range(INNER.get(r["type"], 0)):
+            if j >= len(recs):
+                break
+            sub, j = take(j)
+            r["inner"].append(sub)
+        return r, j
+
     out, i = [], 0
     while i < len(recs):
-        r = dict(recs[i])
-        k = INNER.get(r["type"], 0)
-        r["inner"] = recs[i + 1:i + 1 + k]
+        r, i = take(i)
         out.append(r)
-        i += 1 + k
     return out[::-1]
 
 
@@ -108,6 +120,13 @@ class Names:
         self.classes, self.enums = classes, enums
         self.structs = structs if structs is not None else {}   # a lazily filled mapping may be empty
         self.used_enums: dict[str, dict] = {}     # C++ declarations the signatures need
+        # Structs Classes.gen.h defines with their reflected members (tools/codegen/uht_layouts.py):
+        # name without the F -> (SizeOf, AlignOf). Filled by uht_exec.build before any signature.
+        self.extra_structs: dict[str, tuple] = {}
+
+    def struct_known(self, info: tuple) -> bool:
+        """A struct (name, SizeOf, AlignOf) the shims model or Classes.gen.h defines at that layout."""
+        return MODELLED_STRUCTS.get(info[0]) == tuple(info[1:]) or self.extra_structs.get(info[0]) == tuple(info[1:])
 
     def enum(self, va: int, base: int, underlying: str | None) -> dict | None:
         e = self.enums.get(va - base) if va else None
@@ -187,10 +206,20 @@ def parameter(p: dict, names: Names, base: int, strings_by_ref: bool = False,
             return None
         ctype = f"TArray<{elem}>"
         line = f"P_GET_TARRAY{ref}({elem},{pname});"
+    elif t in ("Map", "Set"):
+        # SetRecovered.h constructs and destroys the local container; a by-value native parameter
+        # or a return would copy or move it, which is not modelled.
+        if retp or not p["flags"] & (CPF_OUTPARM | CPF_REFERENCEPARM):
+            return None
+        elems = container_elements(p, names, base)
+        if elems is None:
+            return None
+        ctype = f"{'TMap' if t == 'Map' else 'TSet'}<{', '.join(elems)}>"
+        line = f"P_GET_{'TMAP' if t == 'Map' else 'TSET'}{ref}({','.join(elems)},{pname});"
     elif t == "Struct":
         info = names.structs.get(p["func"] - base) if p["func"] else None
-        if info is None or MODELLED_STRUCTS.get(info[0]) != info[1:]:
-            return None                # only structs the shims define, at the reference's size/alignment
+        if info is None or not names.struct_known(info):
+            return None                # only structs the shims or Classes.gen.h define, at the reference's size/alignment
         ctype = f"F{info[0]}"
         line = f"P_GET_STRUCT{ref}({ctype},{pname});"
     elif t in NUMERIC:
@@ -227,6 +256,26 @@ def parameter(p: dict, names: Names, base: int, strings_by_ref: bool = False,
             "ret": ctype, "store": store or ctype}
 
 
+def map_inners(p: dict) -> tuple[dict, dict] | None:
+    """(key, value) inner records of a Map property: UHT 4.20 gives the key property Offset 0
+    and the value property Offset 1."""
+    ins = p.get("inner") or []
+    by = {i["offset"]: i for i in ins}
+    return (by[0], by[1]) if len(ins) == 2 and set(by) == {0, 1} else None
+
+
+def container_elements(p: dict, names: Names, base: int, element=None) -> list[str] | None:
+    """Element types of a Map (key, value) or Set (element) property, by element (element_type
+    by default)."""
+    element = element or (lambda i: element_type(i, names, base))
+    if p["type"] == "Map":
+        kv = map_inners(p)
+        ts = [element(i) for i in kv] if kv else [None]
+    else:
+        ts = [element(p["inner"][0])] if p.get("inner") else [None]
+    return None if None in ts else ts
+
+
 def element_type(inner: dict, names: Names, base: int) -> str | None:
     """C++ type of a TArray element (UArrayProperty::GetCPPMacroType: Inner->GetCPPType()).
     ContainersRecovered.h's ConstructItems/DestructItems copy and destroy any element type
@@ -243,6 +292,9 @@ def element_type(inner: dict, names: Names, base: int) -> str | None:
         return f"{c}*" if c else None
     if t == "Class" and not inner["flags"] & CPF_UOBJECTWRAPPER:
         return "UClass*"
+    if t == "Class":
+        meta = names.classes.get(inner["func"] - base) if inner["func"] else None    # MetaClassFunc
+        return f"TSubclassOf<{meta}>" if meta else None
     if t == "Str":
         return "FString"
     if t == "Text":
@@ -252,7 +304,7 @@ def element_type(inner: dict, names: Names, base: int) -> str | None:
         return f"TSoftObjectPtr<{c}>" if c else None
     if t == "Struct":
         info = names.structs.get(inner["func"] - base) if inner["func"] else None
-        return f"F{info[0]}" if info and MODELLED_STRUCTS.get(info[0]) == info[1:] else None
+        return f"F{info[0]}" if info and names.struct_known(info) else None
     return None
 
 
@@ -298,6 +350,7 @@ def function_signature(dimg, base: int, rec: int, names: Names, strings_by_ref: 
             r = t["ret"]
             if ret is not None or not (r in REGISTER_RETURN or r.endswith("*") or r == "FName"
                                        or r in names.used_enums or r[1:] in MODELLED_STRUCTS
+                                       or r[1:] in names.extra_structs
                                        or r in ("FString", "FText")
                                        or r.startswith(("TArray<", "TSubclassOf<", "TSoftObjectPtr<", "TEnumAsByte<"))):
                 return None

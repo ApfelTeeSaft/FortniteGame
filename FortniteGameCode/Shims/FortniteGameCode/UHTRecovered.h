@@ -6,6 +6,9 @@
 #include "FortniteGameCode/UE4CodeGenRecovered.h"
 #include "FortniteGameCode/UObjectRegistrationRecovered.h"
 #include "FortniteGameCode/ScriptRecovered.h"
+#include "FortniteGameCode/DelegateRecovered.h"     // the delegate types' bases (Classes.gen.h)
+#include "FortniteGameCode/ObjectHandlesRecovered.h" // soft class, interface and lazy pointers (Classes.gen.h)
+#include "FortniteGameCode/TransformTypeRecovered.h"  // FTransform for members (no constants needed)
 
 typedef unsigned long long uint64;
 

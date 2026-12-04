@@ -13,6 +13,15 @@ void UFortRewardInfoButton::execGetItemInstance(UObject* Context, FFrame& Stack,
 	*(UFortItem**)Z_Param__Result=P_THIS->GetItemInstance();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028EF760 (end 0x028EF78B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetQuantity); calls the native accessor UFortRewardInfoButton::GetQuantity | Matching: see analysis/functions-uht-exec.json
+void UFortRewardInfoButton::execGetQuantity(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetQuantity();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortRewardInfoButton, 355932523u)
 // Original dynamic initializer: RVA 0x002585E0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortRewardInfoButton> AutoInitializeUFortRewardInfoButton(TEXT("UFortRewardInfoButton"), sizeof(UFortRewardInfoButton), 355932523u);

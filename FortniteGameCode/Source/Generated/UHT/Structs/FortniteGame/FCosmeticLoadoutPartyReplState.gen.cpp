@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCosmeticLoadoutPartyReplState();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FCosmeticLoadoutPartyReplState
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCosmeticLoadoutPartyReplState is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F9E6C0 (end 0x00F9E712, chained .pdata fragments)
 // Original VA: 0x0000000140F9E6C0 | File offset: 0x00F9DCC0
 // Recovery: confirmed (TEXT("CosmeticLoadoutPartyReplState") and Z_Construct_UScriptStruct_FCosmeticLoadoutPartyReplState) | Matching: see analysis/functions-uht-staticstruct.json

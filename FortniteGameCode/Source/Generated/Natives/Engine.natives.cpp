@@ -29,6 +29,14 @@ float ACharacter::GetAnimRootMotionTranslationScale() const
 	return AnimRootMotionTranslationScale;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01F89070 (end 0x01F89078), leaf (no .pdata)
+// Original VA: 0x0000000141F89070 | File offset: 0x01F88670
+// Recovery: high-confidence inferred (called by execGetSelectedActor at RVA 0x02400180; ADebugCameraController +0x690 not reflected; SelectedActor is a name inferred from GetSelectedActor, not recovered) | Matching: see analysis/functions-native-accessors.json
+AActor* ADebugCameraController::GetSelectedActor() const
+{
+	return SelectedActor;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0202EC60 (end 0x0202EC75), leaf (no .pdata)
 // Original VA: 0x000000014202EC60 | File offset: 0x0202E260
 // Recovery: high-confidence inferred (called by execGetOwningPawn at RVA 0x02422950; AController::Pawn reflected at +0x348) | Matching: see analysis/functions-native-accessors.json
@@ -117,6 +125,22 @@ void UForceFeedbackComponent::SetIntensityMultiplier(float NewIntensityMultiplie
 	IntensityMultiplier = NewIntensityMultiplier;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02345210 (end 0x02345214), leaf (no .pdata)
+// Original VA: 0x0000000142345210 | File offset: 0x02344810
+// Recovery: high-confidence inferred (called by execGetFoliageQuality at RVA 0x02422820; UGameUserSettings +0x4C not reflected; FoliageQuality is a name inferred from GetFoliageQuality, not recovered) | Matching: see analysis/functions-native-accessors.json
+int32 UGameUserSettings::GetFoliageQuality() const
+{
+	return FoliageQuality;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01FFA2E0 (end 0x01FFA2E4), leaf (no .pdata)
+// Original VA: 0x0000000141FFA2E0 | File offset: 0x01FF98E0
+// Recovery: high-confidence inferred (called by execGetViewDistanceQuality at RVA 0x02423140; UGameUserSettings +0x34 not reflected; ViewDistanceQuality is a name inferred from GetViewDistanceQuality, not recovered) | Matching: see analysis/functions-native-accessors.json
+int32 UGameUserSettings::GetViewDistanceQuality() const
+{
+	return ViewDistanceQuality;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02000990 (end 0x02000995), leaf (no .pdata)
 // Original VA: 0x0000000142000990 | File offset: 0x01FFFF90
 // Recovery: high-confidence inferred (called by execIsDynamicResolutionEnabled at RVA 0x02423200; UGameUserSettings::bUseDynamicResolution reflected at +0x29) | Matching: see analysis/functions-native-accessors.json
@@ -131,6 +155,14 @@ bool UGameUserSettings::IsDynamicResolutionEnabled() const
 bool UGameUserSettings::IsHDREnabled() const
 {
 	return bUseHDRDisplayOutput;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0200BF10 (end 0x0200BF14), leaf (no .pdata)
+// Original VA: 0x000000014200BF10 | File offset: 0x0200B510
+// Recovery: high-confidence inferred (called by execSetAntiAliasingQuality at RVA 0x02423790; UGameUserSettings +0x38 not reflected; AntiAliasingQuality is a name inferred from SetAntiAliasingQuality, not recovered) | Matching: see analysis/functions-native-accessors.json
+void UGameUserSettings::SetAntiAliasingQuality(int32 Value)
+{
+	AntiAliasingQuality = Value;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0200C120 (end 0x0200C124), leaf (no .pdata)
@@ -149,12 +181,36 @@ void UGameUserSettings::SetFrameRateLimit(float NewLimit)
 	FrameRateLimit = NewLimit;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0200CFD0 (end 0x0200CFD4), leaf (no .pdata)
+// Original VA: 0x000000014200CFD0 | File offset: 0x0200C5D0
+// Recovery: high-confidence inferred (called by execSetShadowQuality at RVA 0x02423DD0; UGameUserSettings +0x3C not reflected; ShadowQuality is a name inferred from SetShadowQuality, not recovered) | Matching: see analysis/functions-native-accessors.json
+void UGameUserSettings::SetShadowQuality(int32 Value)
+{
+	ShadowQuality = Value;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0200D320 (end 0x0200D324), leaf (no .pdata)
+// Original VA: 0x000000014200D320 | File offset: 0x0200C920
+// Recovery: high-confidence inferred (called by execSetTextureQuality at RVA 0x02423E50; UGameUserSettings +0x44 not reflected; TextureQuality is a name inferred from SetTextureQuality, not recovered) | Matching: see analysis/functions-native-accessors.json
+void UGameUserSettings::SetTextureQuality(int32 Value)
+{
+	TextureQuality = Value;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0200D590 (end 0x0200D594), leaf (no .pdata)
 // Original VA: 0x000000014200D590 | File offset: 0x0200CB90
 // Recovery: high-confidence inferred (called by execSetVSyncEnabled at RVA 0x02423ED0; UGameUserSettings::bUseVSync reflected at +0x28) | Matching: see analysis/functions-native-accessors.json
 void UGameUserSettings::SetVSyncEnabled(bool bEnable)
 {
 	bUseVSync = bEnable;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0200D620 (end 0x0200D624), leaf (no .pdata)
+// Original VA: 0x000000014200D620 | File offset: 0x0200CC20
+// Recovery: high-confidence inferred (called by execSetVisualEffectQuality at RVA 0x02423FE0; UGameUserSettings +0x48 not reflected; VisualEffectQuality is a name inferred from SetVisualEffectQuality, not recovered) | Matching: see analysis/functions-native-accessors.json
+void UGameUserSettings::SetVisualEffectQuality(int32 Value)
+{
+	VisualEffectQuality = Value;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02081B90 (end 0x02081B98), leaf (no .pdata)
@@ -181,6 +237,22 @@ void USceneCaptureComponent::SetCaptureSortPriority(int32 NewCaptureSortPriority
 	CaptureSortPriority = NewCaptureSortPriority;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x022802C0 (end 0x022802DB), leaf (no .pdata)
+// Original VA: 0x00000001422802C0 | File offset: 0x0227F8C0
+// Recovery: high-confidence inferred (called by execGetBounds at RVA 0x024CE6D0; USkeletalMesh::ExtendedBounds reflected at +0x64) | Matching: see analysis/functions-native-accessors.json
+FBoxSphereBounds USkeletalMesh::GetBounds()
+{
+	return ExtendedBounds;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02281EE0 (end 0x02281EFB), leaf (no .pdata)
+// Original VA: 0x0000000142281EE0 | File offset: 0x022814E0
+// Recovery: high-confidence inferred (called by execGetImportedBounds at RVA 0x024CE960; USkeletalMesh::ImportedBounds reflected at +0x48) | Matching: see analysis/functions-native-accessors.json
+FBoxSphereBounds USkeletalMesh::GetImportedBounds()
+{
+	return ImportedBounds;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01F3ABC0 (end 0x01F3ABC8), leaf (no .pdata)
 // Original VA: 0x0000000141F3ABC0 | File offset: 0x01F3A1C0
 // Recovery: high-confidence inferred (called by execGetAnimInstance at RVA 0x024CE5A0; USkeletalMeshComponent::AnimScriptInstance reflected at +0x820) | Matching: see analysis/functions-native-accessors.json
@@ -195,6 +267,14 @@ UAnimInstance* USkeletalMeshComponent::GetAnimInstance() const
 EAnimationMode::Type USkeletalMeshComponent::GetAnimationMode() const
 {
 	return AnimationMode;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02280BB0 (end 0x02280BB9), leaf (no .pdata)
+// Original VA: 0x0000000142280BB0 | File offset: 0x022801B0
+// Recovery: high-confidence inferred (called by execGetClothMaxDistanceScale at RVA 0x024CE720; USkeletalMeshComponent +0x91C not reflected; ClothMaxDistanceScale is a name inferred from GetClothMaxDistanceScale, not recovered) | Matching: see analysis/functions-native-accessors.json
+float USkeletalMeshComponent::GetClothMaxDistanceScale()
+{
+	return ClothMaxDistanceScale;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01F3C5E0 (end 0x01F3C5E8), leaf (no .pdata)
@@ -219,6 +299,14 @@ bool USkeletalMeshComponent::GetDisablePostProcessBlueprint() const
 UAnimInstance* USkeletalMeshComponent::GetPostProcessInstance() const
 {
 	return PostProcessAnimInstance;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0228D3E0 (end 0x0228D3E9), leaf (no .pdata)
+// Original VA: 0x000000014228D3E0 | File offset: 0x0228C9E0
+// Recovery: high-confidence inferred (called by execSetClothMaxDistanceScale at RVA 0x024D00B0; USkeletalMeshComponent +0x91C not reflected; ClothMaxDistanceScale is a name inferred from GetClothMaxDistanceScale, not recovered) | Matching: see analysis/functions-native-accessors.json
+void USkeletalMeshComponent::SetClothMaxDistanceScale(float Scale)
+{
+	ClothMaxDistanceScale = Scale;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0228D820 (end 0x0228D834), leaf (no .pdata)
@@ -267,6 +355,22 @@ ESplineMeshAxis::Type USplineMeshComponent::GetForwardAxis() const
 FVector USplineMeshComponent::GetSplineUpDir() const
 {
 	return SplineUpDir;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02000880 (end 0x02000888), leaf (no .pdata)
+// Original VA: 0x0000000142000880 | File offset: 0x01FFFE80
+// Recovery: high-confidence inferred (called by execIsCollisionFixApplied at RVA 0x024E2890; USpringArmComponent +0x2C8 not reflected; bIsCollisionFixApplied is a name inferred from IsCollisionFixApplied, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool USpringArmComponent::IsCollisionFixApplied() const
+{
+	return bIsCollisionFixApplied;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02307C30 (end 0x02307C54), leaf (no .pdata)
+// Original VA: 0x0000000142307C30 | File offset: 0x02307230
+// Recovery: high-confidence inferred (called by execGetBounds at RVA 0x024E8AB0; UStaticMesh::ExtendedBounds reflected at +0x108) | Matching: see analysis/functions-native-accessors.json
+FBoxSphereBounds UStaticMesh::GetBounds() const
+{
+	return ExtendedBounds;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02345CF0 (end 0x02345CFA), leaf (no .pdata)

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FVehicleDifferential4WData();
 	UPackage* Z_Construct_UPackage__Script_PhysXVehicles();  // RVA 0x0067C4F0
-struct alignas(4) FVehicleDifferential4WData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1C];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FVehicleDifferential4WData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0067BA70 (end 0x0067BAE1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014067BA70 | File offset: 0x0067B070
 // Recovery: confirmed (TEXT("VehicleDifferential4WData") and Z_Construct_UScriptStruct_FVehicleDifferential4WData) | Matching: see analysis/functions-uht-staticstruct.json

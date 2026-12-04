@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneVector4KeyStruct();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneVectorKeyStructBase();  // RVA 0x01B533E0
-struct alignas(16) FMovieSceneVector4KeyStruct
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneVector4KeyStruct is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B51B50 (end 0x01B51BC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B51B50 | File offset: 0x01B51150
 // Recovery: confirmed (TEXT("MovieSceneVector4KeyStruct") and Z_Construct_UScriptStruct_FMovieSceneVector4KeyStruct) | Matching: see analysis/functions-uht-staticstruct.json

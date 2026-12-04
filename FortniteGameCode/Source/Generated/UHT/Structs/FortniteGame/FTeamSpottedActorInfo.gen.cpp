@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FTeamSpottedActorInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializerItem();  // RVA 0x02496340
-struct alignas(8) FTeamSpottedActorInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTeamSpottedActorInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010B3640 (end 0x010B3692, chained .pdata fragments)
 // Original VA: 0x00000001410B3640 | File offset: 0x010B2C40
 // Recovery: confirmed (TEXT("TeamSpottedActorInfo") and Z_Construct_UScriptStruct_FTeamSpottedActorInfo) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayTagQuery();
 	UPackage* Z_Construct_UPackage__Script_GameplayTags();  // RVA 0x01C94090
-struct alignas(8) FGameplayTagQuery
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x48];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayTagQuery is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C93470 (end 0x01C934E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C93470 | File offset: 0x01C92A70
 // Recovery: confirmed (TEXT("GameplayTagQuery") and Z_Construct_UScriptStruct_FGameplayTagQuery) | Matching: see analysis/functions-uht-staticstruct.json

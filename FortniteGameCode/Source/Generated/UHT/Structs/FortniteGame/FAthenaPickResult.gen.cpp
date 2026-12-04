@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAthenaPickResult();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FAthenaPickResult
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAthenaPickResult is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010C9590 (end 0x010C95E2, chained .pdata fragments)
 // Original VA: 0x00000001410C9590 | File offset: 0x010C8B90
 // Recovery: confirmed (TEXT("AthenaPickResult") and Z_Construct_UScriptStruct_FAthenaPickResult) | Matching: see analysis/functions-uht-staticstruct.json

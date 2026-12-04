@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAthenaBatchedDamageGameplayCues();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FAthenaBatchedDamageGameplayCues
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAthenaBatchedDamageGameplayCues is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0107FAD0 (end 0x0107FB22, chained .pdata fragments)
 // Original VA: 0x000000014107FAD0 | File offset: 0x0107F0D0
 // Recovery: confirmed (TEXT("AthenaBatchedDamageGameplayCues") and Z_Construct_UScriptStruct_FAthenaBatchedDamageGameplayCues) | Matching: see analysis/functions-uht-staticstruct.json

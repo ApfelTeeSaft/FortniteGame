@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAthenaAimAssist();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(16) FFortAthenaAimAssist
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xE0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAthenaAimAssist is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F9E840 (end 0x00F9E892, chained .pdata fragments)
 // Original VA: 0x0000000140F9E840 | File offset: 0x00F9DE40
 // Recovery: confirmed (TEXT("FortAthenaAimAssist") and Z_Construct_UScriptStruct_FFortAthenaAimAssist) | Matching: see analysis/functions-uht-staticstruct.json

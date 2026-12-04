@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortItemManagementInventoryFilterTabLabelInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
 UScriptStruct* Z_Construct_UScriptStruct_FFortTabButtonLabelInfo();  // RVA 0x02905DE0
-struct alignas(8) FFortItemManagementInventoryFilterTabLabelInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x98];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortItemManagementInventoryFilterTabLabelInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028C9BD0 (end 0x028C9C22, chained .pdata fragments)
 // Original VA: 0x00000001428C9BD0 | File offset: 0x028C91D0
 // Recovery: confirmed (TEXT("FortItemManagementInventoryFilterTabLabelInfo") and Z_Construct_UScriptStruct_FFortItemManagementInventoryFilterTabLabelInfo) | Matching: see analysis/functions-uht-staticstruct.json

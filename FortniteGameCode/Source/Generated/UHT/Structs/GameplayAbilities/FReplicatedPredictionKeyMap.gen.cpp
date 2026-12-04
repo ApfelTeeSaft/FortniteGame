@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FReplicatedPredictionKeyMap();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializer();  // RVA 0x02496310
-struct alignas(8) FReplicatedPredictionKeyMap
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FReplicatedPredictionKeyMap is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00565F60 (end 0x00565FB2, chained .pdata fragments)
 // Original VA: 0x0000000140565F60 | File offset: 0x00565560
 // Recovery: confirmed (TEXT("ReplicatedPredictionKeyMap") and Z_Construct_UScriptStruct_FReplicatedPredictionKeyMap) | Matching: see analysis/functions-uht-staticstruct.json

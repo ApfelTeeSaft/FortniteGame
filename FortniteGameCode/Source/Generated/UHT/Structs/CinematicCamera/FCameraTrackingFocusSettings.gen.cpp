@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCameraTrackingFocusSettings();
 	UPackage* Z_Construct_UPackage__Script_CinematicCamera();  // RVA 0x01C0B210
-struct alignas(8) FCameraTrackingFocusSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCameraTrackingFocusSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C0AE50 (end 0x01C0AEC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C0AE50 | File offset: 0x01C0A450
 // Recovery: confirmed (TEXT("CameraTrackingFocusSettings") and Z_Construct_UScriptStruct_FCameraTrackingFocusSettings) | Matching: see analysis/functions-uht-staticstruct.json

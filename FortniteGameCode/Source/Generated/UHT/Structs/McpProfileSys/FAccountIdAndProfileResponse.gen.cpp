@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAccountIdAndProfileResponse();
 	UPackage* Z_Construct_UPackage__Script_McpProfileSys();  // RVA 0x007AFA20
-struct alignas(8) FAccountIdAndProfileResponse
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x80];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAccountIdAndProfileResponse is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007AEC90 (end 0x007AED01, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407AEC90 | File offset: 0x007AE290
 // Recovery: confirmed (TEXT("AccountIdAndProfileResponse") and Z_Construct_UScriptStruct_FAccountIdAndProfileResponse) | Matching: see analysis/functions-uht-staticstruct.json

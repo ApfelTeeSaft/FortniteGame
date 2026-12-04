@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FARTraceResult();
 	UPackage* Z_Construct_UPackage__Script_AugmentedReality();  // RVA 0x02921AF0
-struct alignas(16) FARTraceResult
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FARTraceResult is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02921710 (end 0x02921781, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000142921710 | File offset: 0x02920D10
 // Recovery: confirmed (TEXT("ARTraceResult") and Z_Construct_UScriptStruct_FARTraceResult) | Matching: see analysis/functions-uht-staticstruct.json

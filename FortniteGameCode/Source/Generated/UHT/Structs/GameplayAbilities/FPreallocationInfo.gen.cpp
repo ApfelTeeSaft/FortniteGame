@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPreallocationInfo();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FPreallocationInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPreallocationInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0055BB00 (end 0x0055BB52, chained .pdata fragments)
 // Original VA: 0x000000014055BB00 | File offset: 0x0055B100
 // Recovery: confirmed (TEXT("PreallocationInfo") and Z_Construct_UScriptStruct_FPreallocationInfo) | Matching: see analysis/functions-uht-staticstruct.json

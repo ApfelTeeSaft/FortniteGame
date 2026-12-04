@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTagAndValue();
 	UPackage* Z_Construct_UPackage__Script_AssetRegistry();  // RVA 0x01C804E0
-struct alignas(8) FTagAndValue
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTagAndValue is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C7FF50 (end 0x01C7FFC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C7FF50 | File offset: 0x01C7F550
 // Recovery: confirmed (TEXT("TagAndValue") and Z_Construct_UScriptStruct_FTagAndValue) | Matching: see analysis/functions-uht-staticstruct.json

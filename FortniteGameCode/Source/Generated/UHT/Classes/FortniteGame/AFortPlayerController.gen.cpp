@@ -125,6 +125,16 @@ void AFortPlayerController::execClientOnGenericPlayerInitialization(UObject* Con
 	P_THIS->ClientOnGenericPlayerInitialization_Implementation();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0106E110 (end 0x0106E22E)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execClientOpenChoiceUI) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerController::execClientOpenChoiceUI(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FChoiceData,Z_Param_ChoiceItems);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->ClientOpenChoiceUI_Implementation(Z_Param_ChoiceItems);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0106E230 (end 0x0106E2FF)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execClientPingMinimap) | Matching: see analysis/functions-uht-exec.json
 void AFortPlayerController::execClientPingMinimap(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -377,6 +387,16 @@ void AFortPlayerController::execIsPlayingEmote(UObject* Context, FFrame& Stack, 
 	*(bool*)Z_Param__Result=P_THIS->IsPlayingEmote();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0106FBA0 (end 0x0106FC5F)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execIsRequirementsMet) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerController::execIsRequirementsMet(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FFortRequirementsInfo,Z_Param_Out_InRequirements);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsRequirementsMet(Z_Param_Out_InRequirements);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0106FE20 (end 0x0106FEE0)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execLocalOnUiChoiceCompleted) | Matching: see analysis/functions-uht-exec.json
 void AFortPlayerController::execLocalOnUiChoiceCompleted(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -620,6 +640,24 @@ void AFortPlayerController::execServerCreateAIDirectorDataManager(UObject* Conte
 		return;
 	}
 	P_THIS->ServerCreateAIDirectorDataManager_Implementation();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010715A0 (end 0x0107176E)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execServerCreateBuildingActor) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerController::execServerCreateBuildingActor(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FBuildingClassData,Z_Param_BuildingClassData);
+	P_GET_STRUCT(FVector_NetQuantize10,Z_Param_BuildLoc);
+	P_GET_STRUCT(FRotator,Z_Param_BuildRot);
+	P_GET_UBOOL(Z_Param_bMirrored);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	if (!P_THIS->ServerCreateBuildingActor_Validate(Z_Param_BuildingClassData,Z_Param_BuildLoc,Z_Param_BuildRot,Z_Param_bMirrored))
+	{
+		RPC_ValidateFailed(TEXT("ServerCreateBuildingActor_Validate"));
+		return;
+	}
+	P_THIS->ServerCreateBuildingActor_Implementation(Z_Param_BuildingClassData,Z_Param_BuildLoc,Z_Param_BuildRot,Z_Param_bMirrored);
 	P_NATIVE_END;
 }
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01071770 (end 0x010717BE)
@@ -1280,6 +1318,22 @@ void AFortPlayerController::execServerSetReadyToContinue(UObject* Context, FFram
 	P_THIS->ServerSetReadyToContinue_Implementation(Z_Param_bReady,EFortGameplayState::Type(Z_Param_RequestedState),Z_Param_bTryStartTimer);
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01074130 (end 0x0107427D)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execServerSetupWeakSpotsOnBuildingActor) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerController::execServerSetupWeakSpotsOnBuildingActor(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_OBJECT(ABuildingSMActor,Z_Param_BuildingActor);
+	P_GET_STRUCT(FFortCrackEffectData,Z_Param_CrackData);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	if (!P_THIS->ServerSetupWeakSpotsOnBuildingActor_Validate(Z_Param_BuildingActor,Z_Param_CrackData))
+	{
+		RPC_ValidateFailed(TEXT("ServerSetupWeakSpotsOnBuildingActor_Validate"));
+		return;
+	}
+	P_THIS->ServerSetupWeakSpotsOnBuildingActor_Implementation(Z_Param_BuildingActor,Z_Param_CrackData);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01074280 (end 0x01074393)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execServerSpawnInventoryDrop) | Matching: see analysis/functions-uht-exec.json
 void AFortPlayerController::execServerSpawnInventoryDrop(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -1442,6 +1496,21 @@ void AFortPlayerController::execServerTriggerCombatEvent(UObject* Context, FFram
 		return;
 	}
 	P_THIS->ServerTriggerCombatEvent_Implementation(EFortCombatEvents::Type(Z_Param_TriggeredEvent),Z_Param_HeatMultiplier);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01074A10 (end 0x01074ACB)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execServerTriggerCombatEventBatch) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerController::execServerTriggerCombatEventBatch(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_TARRAY(FFortCombatManagerEvent,Z_Param_Payload);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	if (!P_THIS->ServerTriggerCombatEventBatch_Validate(Z_Param_Payload))
+	{
+		RPC_ValidateFailed(TEXT("ServerTriggerCombatEventBatch_Validate"));
+		return;
+	}
+	P_THIS->ServerTriggerCombatEventBatch_Implementation(Z_Param_Payload);
 	P_NATIVE_END;
 }
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01074AD0 (end 0x01074B85)

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FURL();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FURL
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x70];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FURL is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240BF60 (end 0x0240BFD1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240BF60 | File offset: 0x0240B560
 // Recovery: confirmed (TEXT("URL") and Z_Construct_UScriptStruct_FURL) | Matching: see analysis/functions-uht-staticstruct.json

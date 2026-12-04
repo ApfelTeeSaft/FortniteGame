@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortPublicAccountInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FFortPublicAccountInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x34];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortPublicAccountInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01023820 (end 0x01023872, chained .pdata fragments)
 // Original VA: 0x0000000141023820 | File offset: 0x01022E20
 // Recovery: confirmed (TEXT("FortPublicAccountInfo") and Z_Construct_UScriptStruct_FFortPublicAccountInfo) | Matching: see analysis/functions-uht-staticstruct.json

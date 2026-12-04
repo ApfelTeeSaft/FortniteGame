@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortDialogDescription();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(16) FFortDialogDescription
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x150];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortDialogDescription is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010C9A10 (end 0x010C9A62, chained .pdata fragments)
 // Original VA: 0x00000001410C9A10 | File offset: 0x010C9010
 // Recovery: confirmed (TEXT("FortDialogDescription") and Z_Construct_UScriptStruct_FFortDialogDescription) | Matching: see analysis/functions-uht-staticstruct.json

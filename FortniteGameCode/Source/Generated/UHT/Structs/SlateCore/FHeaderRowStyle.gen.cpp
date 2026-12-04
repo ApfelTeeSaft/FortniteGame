@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FHeaderRowStyle();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();  // RVA 0x0145D1D0
-struct alignas(8) FHeaderRowStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FHeaderRowStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B4F0 (end 0x0145B561, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B4F0 | File offset: 0x0145AAF0
 // Recovery: confirmed (TEXT("HeaderRowStyle") and Z_Construct_UScriptStruct_FHeaderRowStyle) | Matching: see analysis/functions-uht-staticstruct.json

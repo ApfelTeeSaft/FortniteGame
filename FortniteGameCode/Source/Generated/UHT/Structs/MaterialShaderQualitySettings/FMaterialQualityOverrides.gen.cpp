@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMaterialQualityOverrides();
 	UPackage* Z_Construct_UPackage__Script_MaterialShaderQualitySettings();  // RVA 0x01664330
-struct alignas(1) FMaterialQualityOverrides
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x7];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMaterialQualityOverrides is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01664220 (end 0x01664291, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141664220 | File offset: 0x01663820
 // Recovery: confirmed (TEXT("MaterialQualityOverrides") and Z_Construct_UScriptStruct_FMaterialQualityOverrides) | Matching: see analysis/functions-uht-staticstruct.json

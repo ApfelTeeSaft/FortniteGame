@@ -4,6 +4,26 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010A6C80 (end 0x010A6D3A)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execCanExecute) | Matching: see analysis/functions-uht-exec.json
+void AFortScriptedAction::execCanExecute(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FFortScriptedActionParams,Z_Param_Out_Params);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->CanExecute_Implementation(Z_Param_Out_Params);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010A7080 (end 0x010A7126)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execExecute) | Matching: see analysis/functions-uht-exec.json
+void AFortScriptedAction::execExecute(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FFortScriptedActionParams,Z_Param_Out_Params);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Execute_Implementation(Z_Param_Out_Params);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(AFortScriptedAction, 473034142u)
 // Original dynamic initializer: RVA 0x00112AD0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<AFortScriptedAction> AutoInitializeAFortScriptedAction(TEXT("AFortScriptedAction"), sizeof(AFortScriptedAction), 473034142u);

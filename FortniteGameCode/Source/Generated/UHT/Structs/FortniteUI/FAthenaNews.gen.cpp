@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAthenaNews();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FAthenaNews
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAthenaNews is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02886F60 (end 0x02886FB2, chained .pdata fragments)
 // Original VA: 0x0000000142886F60 | File offset: 0x02886560
 // Recovery: confirmed (TEXT("AthenaNews") and Z_Construct_UScriptStruct_FAthenaNews) | Matching: see analysis/functions-uht-staticstruct.json

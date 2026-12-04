@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGlobalCurveDataOverride();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FGlobalCurveDataOverride
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGlobalCurveDataOverride is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0054D340 (end 0x0054D3B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014054D340 | File offset: 0x0054C940
 // Recovery: confirmed (TEXT("GlobalCurveDataOverride") and Z_Construct_UScriptStruct_FGlobalCurveDataOverride) | Matching: see analysis/functions-uht-staticstruct.json

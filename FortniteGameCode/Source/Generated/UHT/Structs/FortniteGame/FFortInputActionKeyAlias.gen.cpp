@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortInputActionKeyAlias();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortInputActionKeyAlias
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortInputActionKeyAlias is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0107FC50 (end 0x0107FCA2, chained .pdata fragments)
 // Original VA: 0x000000014107FC50 | File offset: 0x0107F250
 // Recovery: confirmed (TEXT("FortInputActionKeyAlias") and Z_Construct_UScriptStruct_FFortInputActionKeyAlias) | Matching: see analysis/functions-uht-staticstruct.json

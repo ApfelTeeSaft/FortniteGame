@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimLegIKData();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
-struct alignas(16) FAnimLegIKData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x70];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimLegIKData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0C0C0 (end 0x01B0C131, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0C0C0 | File offset: 0x01B0B6C0
 // Recovery: confirmed (TEXT("AnimLegIKData") and Z_Construct_UScriptStruct_FAnimLegIKData) | Matching: see analysis/functions-uht-staticstruct.json

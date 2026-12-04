@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FNamedFloat();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FNamedFloat
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FNamedFloat is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023C81C0 (end 0x023C8212, chained .pdata fragments)
 // Original VA: 0x00000001423C81C0 | File offset: 0x023C77C0
 // Recovery: confirmed (TEXT("NamedFloat") and Z_Construct_UScriptStruct_FNamedFloat) | Matching: see analysis/functions-uht-staticstruct.json

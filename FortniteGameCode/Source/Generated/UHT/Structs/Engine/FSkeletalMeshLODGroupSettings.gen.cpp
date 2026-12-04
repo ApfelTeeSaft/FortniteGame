@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSkeletalMeshLODGroupSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FSkeletalMeshLODGroupSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSkeletalMeshLODGroupSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024D4A70 (end 0x024D4AC2, chained .pdata fragments)
 // Original VA: 0x00000001424D4A70 | File offset: 0x024D4070
 // Recovery: confirmed (TEXT("SkeletalMeshLODGroupSettings") and Z_Construct_UScriptStruct_FSkeletalMeshLODGroupSettings) | Matching: see analysis/functions-uht-staticstruct.json

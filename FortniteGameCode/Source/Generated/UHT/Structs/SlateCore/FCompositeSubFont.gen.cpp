@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FCompositeSubFont();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FCompositeFallbackFont();  // RVA 0x0145CC30
-struct alignas(8) FCompositeSubFont
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCompositeSubFont is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B070 (end 0x0145B0E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B070 | File offset: 0x0145A670
 // Recovery: confirmed (TEXT("CompositeSubFont") and Z_Construct_UScriptStruct_FCompositeSubFont) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FStrategicBuildingLevelUnlocks();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FStrategicBuildingLevelUnlocks
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FStrategicBuildingLevelUnlocks is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010F1640 (end 0x010F1692, chained .pdata fragments)
 // Original VA: 0x00000001410F1640 | File offset: 0x010F0C40
 // Recovery: confirmed (TEXT("StrategicBuildingLevelUnlocks") and Z_Construct_UScriptStruct_FStrategicBuildingLevelUnlocks) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FStructSerializerArrayTestStruct();
 	UPackage* Z_Construct_UPackage__Script_Serialization();  // RVA 0x02515E40
-struct alignas(8) FStructSerializerArrayTestStruct
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FStructSerializerArrayTestStruct is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02515AC0 (end 0x02515B31, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000142515AC0 | File offset: 0x025150C0
 // Recovery: confirmed (TEXT("StructSerializerArrayTestStruct") and Z_Construct_UScriptStruct_FStructSerializerArrayTestStruct) | Matching: see analysis/functions-uht-staticstruct.json

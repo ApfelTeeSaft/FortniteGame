@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTileGroupSelection();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FTileGroupSelection
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTileGroupSelection is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010F17C0 (end 0x010F1812, chained .pdata fragments)
 // Original VA: 0x00000001410F17C0 | File offset: 0x010F0DC0
 // Recovery: confirmed (TEXT("TileGroupSelection") and Z_Construct_UScriptStruct_FTileGroupSelection) | Matching: see analysis/functions-uht-staticstruct.json

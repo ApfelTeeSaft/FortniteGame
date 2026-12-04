@@ -4,6 +4,27 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x029153F0 (end 0x02915494)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execPopContentWidgetInternal) | Matching: see analysis/functions-uht-exec.json
+void UFortUIStateWidget_NUI::execPopContentWidgetInternal(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FContentPushState,Z_Param_State);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(UWidget**)Z_Param__Result=P_THIS->PopContentWidgetInternal_Implementation(Z_Param_State);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x029156A0 (end 0x0291577B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execPushContentWidgetInternal) | Matching: see analysis/functions-uht-exec.json
+void UFortUIStateWidget_NUI::execPushContentWidgetInternal(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_OBJECT(UWidget,Z_Param_Widget);
+	P_GET_STRUCT(FContentPushState,Z_Param_State);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->PushContentWidgetInternal_Implementation(Z_Param_Widget,Z_Param_State);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortUIStateWidget_NUI, 1358759396u)
 // Original dynamic initializer: RVA 0x00262AA0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortUIStateWidget_NUI> AutoInitializeUFortUIStateWidget_NUI(TEXT("UFortUIStateWidget_NUI"), sizeof(UFortUIStateWidget_NUI), 1358759396u);

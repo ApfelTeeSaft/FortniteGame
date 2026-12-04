@@ -4,6 +4,17 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02889C50 (end 0x02889DE1)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execOnHandleAction) | Matching: see analysis/functions-uht-exec.json
+void UFortActionHandlerPanel::execOnHandleAction(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FEventReply,Z_Param_Out_Result);
+	P_GET_UBOOL_REF(Z_Param_Out_bPassThrough);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnHandleAction_Implementation(Z_Param_Out_Result,Z_Param_Out_bPassThrough);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortActionHandlerPanel, 588000550u)
 // Original dynamic initializer: RVA 0x0023B7C0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortActionHandlerPanel> AutoInitializeUFortActionHandlerPanel(TEXT("UFortActionHandlerPanel"), sizeof(UFortActionHandlerPanel), 588000550u);

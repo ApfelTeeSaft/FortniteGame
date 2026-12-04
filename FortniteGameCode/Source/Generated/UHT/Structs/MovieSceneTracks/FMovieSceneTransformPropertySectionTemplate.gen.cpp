@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneTransformPropertySectionTemplate();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
 UScriptStruct* Z_Construct_UScriptStruct_FMovieScenePropertySectionTemplate();  // RVA 0x01AC6140
-struct alignas(8) FMovieSceneTransformPropertySectionTemplate
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4B0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneTransformPropertySectionTemplate is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B51A50 (end 0x01B51AC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B51A50 | File offset: 0x01B51050
 // Recovery: confirmed (TEXT("MovieSceneTransformPropertySectionTemplate") and Z_Construct_UScriptStruct_FMovieSceneTransformPropertySectionTemplate) | Matching: see analysis/functions-uht-staticstruct.json

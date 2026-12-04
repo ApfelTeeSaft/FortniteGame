@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FOverlayItem();
 	UPackage* Z_Construct_UPackage__Script_Overlay();  // RVA 0x02516C20
-struct alignas(8) FOverlayItem
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOverlayItem is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02516B10 (end 0x02516B81, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000142516B10 | File offset: 0x02516110
 // Recovery: confirmed (TEXT("OverlayItem") and Z_Construct_UScriptStruct_FOverlayItem) | Matching: see analysis/functions-uht-staticstruct.json

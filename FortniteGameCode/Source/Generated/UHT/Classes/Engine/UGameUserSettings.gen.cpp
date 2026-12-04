@@ -41,6 +41,15 @@ void UGameUserSettings::execGetDefaultResolutionScale(UObject* Context, FFrame& 
 	*(float*)Z_Param__Result=P_THIS->GetDefaultResolutionScale();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02422820 (end 0x0242284B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetFoliageQuality); calls the native accessor UGameUserSettings::GetFoliageQuality | Matching: see analysis/functions-uht-exec.json
+void UGameUserSettings::execGetFoliageQuality(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetFoliageQuality();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01009760 (end 0x0100978F)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execGetOverallScalabilityLevel) | Matching: see analysis/functions-uht-exec.json
 void UGameUserSettings::execGetOverallScalabilityLevel(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -57,6 +66,15 @@ void UGameUserSettings::execGetRecommendedResolutionScale(UObject* Context, FFra
 	P_FINISH;
 	P_NATIVE_BEGIN;
 	*(float*)Z_Param__Result=P_THIS->GetRecommendedResolutionScale();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02423140 (end 0x0242316B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetViewDistanceQuality); calls the native accessor UGameUserSettings::GetViewDistanceQuality | Matching: see analysis/functions-uht-exec.json
+void UGameUserSettings::execGetViewDistanceQuality(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetViewDistanceQuality();
 	P_NATIVE_END;
 }
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D5F180 (end 0x01D5F1AF)
@@ -126,6 +144,16 @@ void UGameUserSettings::execSaveSettings(UObject* Context, FFrame& Stack, void* 
 	P_THIS->SaveSettings();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02423790 (end 0x0242380E)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetAntiAliasingQuality); calls the native accessor UGameUserSettings::SetAntiAliasingQuality | Matching: see analysis/functions-uht-exec.json
+void UGameUserSettings::execSetAntiAliasingQuality(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UIntProperty,Z_Param_Value);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetAntiAliasingQuality(Z_Param_Value);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02423940 (end 0x024239C2)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execSetDynamicResolutionEnabled); calls the native accessor UGameUserSettings::SetDynamicResolutionEnabled | Matching: see analysis/functions-uht-exec.json
 void UGameUserSettings::execSetDynamicResolutionEnabled(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -156,6 +184,26 @@ void UGameUserSettings::execSetOverallScalabilityLevel(UObject* Context, FFrame&
 	P_THIS->SetOverallScalabilityLevel(Z_Param_Value);
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02423DD0 (end 0x02423E4E)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetShadowQuality); calls the native accessor UGameUserSettings::SetShadowQuality | Matching: see analysis/functions-uht-exec.json
+void UGameUserSettings::execSetShadowQuality(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UIntProperty,Z_Param_Value);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetShadowQuality(Z_Param_Value);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02423E50 (end 0x02423ECE)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetTextureQuality); calls the native accessor UGameUserSettings::SetTextureQuality | Matching: see analysis/functions-uht-exec.json
+void UGameUserSettings::execSetTextureQuality(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UIntProperty,Z_Param_Value);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetTextureQuality(Z_Param_Value);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023F9950 (end 0x023F996F), leaf (no .pdata)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execSetToDefaults) | Matching: see analysis/functions-uht-exec.json
 void UGameUserSettings::execSetToDefaults(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -173,6 +221,16 @@ void UGameUserSettings::execSetVSyncEnabled(UObject* Context, FFrame& Stack, voi
 	P_FINISH;
 	P_NATIVE_BEGIN;
 	P_THIS->SetVSyncEnabled(Z_Param_bEnable);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02423FE0 (end 0x0242405E)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetVisualEffectQuality); calls the native accessor UGameUserSettings::SetVisualEffectQuality | Matching: see analysis/functions-uht-exec.json
+void UGameUserSettings::execSetVisualEffectQuality(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UIntProperty,Z_Param_Value);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetVisualEffectQuality(Z_Param_Value);
 	P_NATIVE_END;
 }
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01009D80 (end 0x01009DAF)

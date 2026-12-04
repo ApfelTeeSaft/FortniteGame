@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCameraLensSettings();
 	UPackage* Z_Construct_UPackage__Script_CinematicCamera();  // RVA 0x01C0B210
-struct alignas(4) FCameraLensSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x14];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCameraLensSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C0AD50 (end 0x01C0ADC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C0AD50 | File offset: 0x01C0A350
 // Recovery: confirmed (TEXT("CameraLensSettings") and Z_Construct_UScriptStruct_FCameraLensSettings) | Matching: see analysis/functions-uht-staticstruct.json

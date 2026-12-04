@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAccumulatedItemEntry();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FAccumulatedItemEntry
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAccumulatedItemEntry is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0108AF20 (end 0x0108AF72, chained .pdata fragments)
 // Original VA: 0x000000014108AF20 | File offset: 0x0108A520
 // Recovery: confirmed (TEXT("AccumulatedItemEntry") and Z_Construct_UScriptStruct_FAccumulatedItemEntry) | Matching: see analysis/functions-uht-staticstruct.json

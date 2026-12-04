@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneLevelVisibilitySectionTemplate();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneEvalTemplate();  // RVA 0x01AC5D80
-struct alignas(8) FMovieSceneLevelVisibilitySectionTemplate
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneLevelVisibilitySectionTemplate is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B51450 (end 0x01B514C1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B51450 | File offset: 0x01B50A50
 // Recovery: confirmed (TEXT("MovieSceneLevelVisibilitySectionTemplate") and Z_Construct_UScriptStruct_FMovieSceneLevelVisibilitySectionTemplate) | Matching: see analysis/functions-uht-staticstruct.json

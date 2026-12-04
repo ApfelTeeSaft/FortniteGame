@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortBuildingInstruction();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(16) FFortBuildingInstruction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x70];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortBuildingInstruction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FACE40 (end 0x00FACE92, chained .pdata fragments)
 // Original VA: 0x0000000140FACE40 | File offset: 0x00FAC440
 // Recovery: confirmed (TEXT("FortBuildingInstruction") and Z_Construct_UScriptStruct_FFortBuildingInstruction) | Matching: see analysis/functions-uht-staticstruct.json

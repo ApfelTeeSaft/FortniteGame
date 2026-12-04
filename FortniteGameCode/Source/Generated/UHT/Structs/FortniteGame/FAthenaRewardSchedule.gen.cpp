@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAthenaRewardSchedule();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FAthenaRewardSchedule
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAthenaRewardSchedule is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F60CC0 (end 0x00F60D12, chained .pdata fragments)
 // Original VA: 0x0000000140F60CC0 | File offset: 0x00F602C0
 // Recovery: confirmed (TEXT("AthenaRewardSchedule") and Z_Construct_UScriptStruct_FAthenaRewardSchedule) | Matching: see analysis/functions-uht-staticstruct.json

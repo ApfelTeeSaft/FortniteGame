@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBeamModifierOptions();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FBeamModifierOptions
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBeamModifierOptions is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02495410 (end 0x02495462, chained .pdata fragments)
 // Original VA: 0x0000000142495410 | File offset: 0x02494A10
 // Recovery: confirmed (TEXT("BeamModifierOptions") and Z_Construct_UScriptStruct_FBeamModifierOptions) | Matching: see analysis/functions-uht-staticstruct.json

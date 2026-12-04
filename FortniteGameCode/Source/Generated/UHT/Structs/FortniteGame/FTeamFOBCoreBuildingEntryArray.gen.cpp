@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FTeamFOBCoreBuildingEntryArray();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializer();  // RVA 0x02496310
-struct alignas(8) FTeamFOBCoreBuildingEntryArray
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTeamFOBCoreBuildingEntryArray is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010B35E0 (end 0x010B3632, chained .pdata fragments)
 // Original VA: 0x00000001410B35E0 | File offset: 0x010B2BE0
 // Recovery: confirmed (TEXT("TeamFOBCoreBuildingEntryArray") and Z_Construct_UScriptStruct_FTeamFOBCoreBuildingEntryArray) | Matching: see analysis/functions-uht-staticstruct.json

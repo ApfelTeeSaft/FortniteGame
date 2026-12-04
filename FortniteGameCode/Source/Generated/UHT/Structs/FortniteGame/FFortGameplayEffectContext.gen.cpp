@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortGameplayEffectContext();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FGameplayEffectContext();  // RVA 0x00564D10
-struct alignas(8) FFortGameplayEffectContext
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortGameplayEffectContext is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F81B40 (end 0x00F81B92, chained .pdata fragments)
 // Original VA: 0x0000000140F81B40 | File offset: 0x00F81140
 // Recovery: confirmed (TEXT("FortGameplayEffectContext") and Z_Construct_UScriptStruct_FFortGameplayEffectContext) | Matching: see analysis/functions-uht-staticstruct.json

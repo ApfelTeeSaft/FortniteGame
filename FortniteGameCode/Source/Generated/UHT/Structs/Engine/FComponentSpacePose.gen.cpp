@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FComponentSpacePose();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FComponentSpacePose
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FComponentSpacePose is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023C7F80 (end 0x023C7FD2, chained .pdata fragments)
 // Original VA: 0x00000001423C7F80 | File offset: 0x023C7580
 // Recovery: confirmed (TEXT("ComponentSpacePose") and Z_Construct_UScriptStruct_FComponentSpacePose) | Matching: see analysis/functions-uht-staticstruct.json

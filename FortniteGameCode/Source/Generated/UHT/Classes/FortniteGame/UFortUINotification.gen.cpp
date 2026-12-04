@@ -31,6 +31,15 @@ void UFortUINotification::execNotificationShown(UObject* Context, FFrame& Stack,
 	P_THIS->NotificationShown_Implementation();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010D7A60 (end 0x010D7A8B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execShouldShowNotification); calls the native accessor UFortUINotification::ShouldShowNotification | Matching: see analysis/functions-uht-exec.json
+void UFortUINotification::execShouldShowNotification(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->ShouldShowNotification();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01053080 (end 0x0105309F), leaf (no .pdata)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execTakeAction) | Matching: see analysis/functions-uht-exec.json
 void UFortUINotification::execTakeAction(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

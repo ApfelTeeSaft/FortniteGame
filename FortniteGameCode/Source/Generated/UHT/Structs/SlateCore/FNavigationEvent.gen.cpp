@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FNavigationEvent();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FInputEvent();  // RVA 0x0145CF00
-struct alignas(8) FNavigationEvent
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FNavigationEvent is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B8F0 (end 0x0145B961, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B8F0 | File offset: 0x0145AEF0
 // Recovery: confirmed (TEXT("NavigationEvent") and Z_Construct_UScriptStruct_FNavigationEvent) | Matching: see analysis/functions-uht-staticstruct.json

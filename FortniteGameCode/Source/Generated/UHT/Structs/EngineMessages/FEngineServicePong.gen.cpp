@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEngineServicePong();
 	UPackage* Z_Construct_UPackage__Script_EngineMessages();  // RVA 0x01C829A0
-struct alignas(8) FEngineServicePong
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEngineServicePong is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C828A0 (end 0x01C82911, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C828A0 | File offset: 0x01C81EA0
 // Recovery: confirmed (TEXT("EngineServicePong") and Z_Construct_UScriptStruct_FEngineServicePong) | Matching: see analysis/functions-uht-staticstruct.json

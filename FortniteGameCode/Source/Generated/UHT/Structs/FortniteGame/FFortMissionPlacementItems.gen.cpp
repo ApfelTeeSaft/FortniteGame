@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMissionPlacementItems();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortMissionPlacementItems
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMissionPlacementItems is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01041010 (end 0x01041062, chained .pdata fragments)
 // Original VA: 0x0000000141041010 | File offset: 0x01040610
 // Recovery: confirmed (TEXT("FortMissionPlacementItems") and Z_Construct_UScriptStruct_FFortMissionPlacementItems) | Matching: see analysis/functions-uht-staticstruct.json

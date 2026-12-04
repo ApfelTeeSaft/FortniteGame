@@ -117,6 +117,14 @@ void AFortAIPawn::SetShouldStartSleeping(bool bHintStartSleeping)
 	bShouldStartSleeping = bHintStartSleeping;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00F0C4F0 (end 0x00F0C513), leaf (no .pdata)
+// Original VA: 0x0000000140F0C4F0 | File offset: 0x00F0BAF0
+// Recovery: high-confidence inferred (called by execGetSpawnParameters at RVA 0x00F7E870; AFortAbilityDecoTool::CachedSpawnParameters reflected at +0xAA0) | Matching: see analysis/functions-native-accessors.json
+void AFortAbilityDecoTool::GetSpawnParameters(FAbilityToolSpawnParameters& OutSpawnParamters) const
+{
+	OutSpawnParamters = CachedSpawnParameters;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0096ECE0 (end 0x0096ECE9), leaf (no .pdata)
 // Original VA: 0x000000014096ECE0 | File offset: 0x0096E2E0
 // Recovery: high-confidence inferred (called by execGetDropEndTime at RVA 0x00F9FE10; AFortAthenaAircraft::DropEndTime reflected at +0x398) | Matching: see analysis/functions-native-accessors.json
@@ -195,6 +203,14 @@ int32 AFortGameStatePvPBaseDestruction::GetMaxTeamLevel() const
 float AFortGameStateZone::GetGameDifficulty() const
 {
 	return GameDifficulty;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00B6B8C0 (end 0x00B6B8C8), leaf (no .pdata)
+// Original VA: 0x0000000140B6B8C0 | File offset: 0x00B6AEC0
+// Recovery: high-confidence inferred (called by execShouldDisablePlayerTeleportingDuringMissionResults at RVA 0x00FF6DE0; AFortGameStateZone +0xC20 not reflected; bShouldDisablePlayerTeleportingDuringMissionResults is a name inferred from ShouldDisablePlayerTeleportingDuringMissionResults, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool AFortGameStateZone::ShouldDisablePlayerTeleportingDuringMissionResults() const
+{
+	return bShouldDisablePlayerTeleportingDuringMissionResults;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F36C20 (end 0x00F36C28), leaf (no .pdata)
@@ -293,6 +309,14 @@ bool AFortPlayerControllerAthena::GetRevertPlayerListenerChangeFlag() const
 	return bRevertPlayerListenerChange;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x009A7200 (end 0x009A7208), leaf (no .pdata)
+// Original VA: 0x00000001409A7200 | File offset: 0x009A6800
+// Recovery: high-confidence inferred (called by execIsInAircraft at RVA 0x0107B0A0; AFortPlayerControllerAthena +0x3085 not reflected; bIsInAircraft is a name inferred from IsInAircraft, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool AFortPlayerControllerAthena::IsInAircraft() const
+{
+	return bIsInAircraft;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00E61CE0 (end 0x00E61CE8), leaf (no .pdata)
 // Original VA: 0x0000000140E61CE0 | File offset: 0x00E612E0
 // Recovery: high-confidence inferred (called by execGetPendingItemToFabricate at RVA 0x0107AE60; AFortPlayerControllerOutpost::ItemPendingToFabricate reflected at +0x29C0) | Matching: see analysis/functions-native-accessors.json
@@ -357,6 +381,14 @@ float AFortSafeZoneIndicator::GetSafeZoneRadius() const
 	return Radius;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00A49020 (end 0x00A49028), leaf (no .pdata)
+// Original VA: 0x0000000140A49020 | File offset: 0x00A48620
+// Recovery: high-confidence inferred (called by execAreBuildingsLoaded at RVA 0x010A6C50; AFortSaveFileBuildingInstructionsHandler +0x5A9 not reflected; bAreBuildingsLoaded is a name inferred from AreBuildingsLoaded, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool AFortSaveFileBuildingInstructionsHandler::AreBuildingsLoaded()
+{
+	return bAreBuildingsLoaded;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00BD4510 (end 0x00BD4518), leaf (no .pdata)
 // Original VA: 0x0000000140BD4510 | File offset: 0x00BD3B10
 // Recovery: high-confidence inferred (called by execGetTeamCornerstone at RVA 0x010B4900; AFortTeamInfoPvPBaseDestruction::TeamCornerstone reflected at +0x418) | Matching: see analysis/functions-native-accessors.json
@@ -371,6 +403,22 @@ AFortPvPBaseCornerstone* AFortTeamInfoPvPBaseDestruction::GetTeamCornerstone() c
 float AFortTimeOfDayManager::GetStormStrength() const
 {
 	return StormStrength;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00BE0D20 (end 0x00BE0D29), leaf (no .pdata)
+// Original VA: 0x0000000140BE0D20 | File offset: 0x00BE0320
+// Recovery: high-confidence inferred (called by execSetDirectionalLightColorMultiplier at RVA 0x010C0E60; AFortTimeOfDayManager +0xB4C not reflected; DirectionalLightColorMultiplier is a name inferred from SetDirectionalLightColorMultiplier, not recovered) | Matching: see analysis/functions-native-accessors.json
+void AFortTimeOfDayManager::SetDirectionalLightColorMultiplier(float NewDirectionalLightColorMultiplier)
+{
+	DirectionalLightColorMultiplier = NewDirectionalLightColorMultiplier;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00BE0D30 (end 0x00BE0D39), leaf (no .pdata)
+// Original VA: 0x0000000140BE0D30 | File offset: 0x00BE0330
+// Recovery: high-confidence inferred (called by execSetFogDirectionalInscatteringMultiplier at RVA 0x010C0EE0; AFortTimeOfDayManager +0xB50 not reflected; FogDirectionalInscatteringMultiplier is a name inferred from SetFogDirectionalInscatteringMultiplier, not recovered) | Matching: see analysis/functions-native-accessors.json
+void AFortTimeOfDayManager::SetFogDirectionalInscatteringMultiplier(float NewFogDirectionalInscatteringMultiplier)
+{
+	FogDirectionalInscatteringMultiplier = NewFogDirectionalInscatteringMultiplier;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00BE1B40 (end 0x00BE1B49), leaf (no .pdata)
@@ -725,6 +773,14 @@ int32 UFortHero::GetUnclampedLevel() const
 	return level;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00CC7620 (end 0x00CC7628), leaf (no .pdata)
+// Original VA: 0x0000000140CC7620 | File offset: 0x00CC6C20
+// Recovery: high-confidence inferred (called by execIsConnectedToGame at RVA 0x0101FFC0; UFortMatchmakingContext +0x128 not reflected; bIsConnectedToGame is a name inferred from IsConnectedToGame, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortMatchmakingContext::IsConnectedToGame() const
+{
+	return bIsConnectedToGame;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00BE2480 (end 0x00BE2487), leaf (no .pdata)
 // Original VA: 0x0000000140BE2480 | File offset: 0x00BE1A80
 // Recovery: high-confidence inferred (called by execSetTimerDisplayFormat at RVA 0x0104CD30; UFortMissionTimerComponent::bDisplayInTimeFormat reflected at +0x150) | Matching: see analysis/functions-native-accessors.json
@@ -747,6 +803,22 @@ UFortUITeamInfo* UFortPartyContext::GetLocalPlayerTeam() const
 bool UFortQuestItemDefinition::ExpandsStormShield() const
 {
 	return bExpandsStormShield;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00E92B40 (end 0x00E92B4E), leaf (no .pdata)
+// Original VA: 0x0000000140E92B40 | File offset: 0x00E92140
+// Recovery: high-confidence inferred (called by execGetCategory at RVA 0x01097FF0; UFortQuestItemDefinition::Category reflected at +0x3C8) | Matching: see analysis/functions-native-accessors.json
+FDataTableRowHandle UFortQuestItemDefinition::GetCategory() const
+{
+	return Category;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00E95A70 (end 0x00E95A7E), leaf (no .pdata)
+// Original VA: 0x0000000140E95A70 | File offset: 0x00E95070
+// Recovery: high-confidence inferred (called by execGetPrerequisiteObjective at RVA 0x010986F0; UFortQuestItemDefinition::PrerequisiteObjective reflected at +0x3A8) | Matching: see analysis/functions-native-accessors.json
+FDataTableRowHandle UFortQuestItemDefinition::GetPrerequisiteObjective() const
+{
+	return PrerequisiteObjective;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00E96270 (end 0x00E96278), leaf (no .pdata)
@@ -789,12 +861,28 @@ bool UFortQuestItemDefinition::ShouldAutoLaunch() const
 	return bAutoLaunch;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00E98120 (end 0x00E98128), leaf (no .pdata)
+// Original VA: 0x0000000140E98120 | File offset: 0x00E97720
+// Recovery: high-confidence inferred (called by execHasUnsavedPrimaryMissionProgress at RVA 0x010995F0; UFortQuestManager +0x216 not reflected; bHasUnsavedPrimaryMissionProgress is a name inferred from HasUnsavedPrimaryMissionProgress, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortQuestManager::HasUnsavedPrimaryMissionProgress() const
+{
+	return bHasUnsavedPrimaryMissionProgress;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00E67C50 (end 0x00E67C58), leaf (no .pdata)
 // Original VA: 0x0000000140E67C50 | File offset: 0x00E67250
 // Recovery: high-confidence inferred (called by execIsVisibleToUser at RVA 0x0109F800; UFortQuestObjectiveInfo::bVisible reflected at +0xA4) | Matching: see analysis/functions-native-accessors.json
 bool UFortQuestObjectiveInfo::IsVisibleToUser() const
 {
 	return bVisible;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00EF0D80 (end 0x00EF0D88), leaf (no .pdata)
+// Original VA: 0x0000000140EF0D80 | File offset: 0x00EF0380
+// Recovery: high-confidence inferred (called by execShouldShowNotification at RVA 0x010D7A60; UFortUINotification +0x99 not reflected; bShouldShowNotification is a name inferred from ShouldShowNotification, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortUINotification::ShouldShowNotification() const
+{
+	return bShouldShowNotification;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F07100 (end 0x00F07109), leaf (no .pdata)
@@ -835,6 +923,14 @@ FVector2D UFortWeaponItemDefinition::GetReticleCenterImageOffset() const
 TEnumAsByte<EFortWeaponTriggerType::Type> UFortWeaponItemDefinition::GetTriggerType() const
 {
 	return TriggerType;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00F0EA40 (end 0x00F0EA4E), leaf (no .pdata)
+// Original VA: 0x0000000140F0EA40 | File offset: 0x00F0E040
+// Recovery: high-confidence inferred (called by execGetWeaponStatHandle at RVA 0x010DA070; UFortWeaponItemDefinition::WeaponStatHandle reflected at +0x4F8) | Matching: see analysis/functions-native-accessors.json
+FDataTableRowHandle UFortWeaponItemDefinition::GetWeaponStatHandle() const
+{
+	return WeaponStatHandle;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F20F50 (end 0x00F20F58), leaf (no .pdata)

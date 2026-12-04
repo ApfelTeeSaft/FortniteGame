@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FShapedTextOptions();
 	UPackage* Z_Construct_UPackage__Script_UMG();  // RVA 0x01BFD110
-struct alignas(4) FShapedTextOptions
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FShapedTextOptions is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01BF2D60 (end 0x01BF2DB2, chained .pdata fragments)
 // Original VA: 0x0000000141BF2D60 | File offset: 0x01BF2360
 // Recovery: confirmed (TEXT("ShapedTextOptions") and Z_Construct_UScriptStruct_FShapedTextOptions) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGeometryCacheMeshBatchInfo();
 	UPackage* Z_Construct_UPackage__Script_GeometryCache();  // RVA 0x01D404C0
-struct alignas(4) FGeometryCacheMeshBatchInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGeometryCacheMeshBatchInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D3FE50 (end 0x01D3FEC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D3FE50 | File offset: 0x01D3F450
 // Recovery: confirmed (TEXT("GeometryCacheMeshBatchInfo") and Z_Construct_UScriptStruct_FGeometryCacheMeshBatchInfo) | Matching: see analysis/functions-uht-staticstruct.json

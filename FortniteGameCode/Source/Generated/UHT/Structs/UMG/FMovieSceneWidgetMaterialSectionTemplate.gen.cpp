@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneWidgetMaterialSectionTemplate();
 	UPackage* Z_Construct_UPackage__Script_UMG();  // RVA 0x01BFD110
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneParameterSectionTemplate();  // RVA 0x01B53140
-struct alignas(8) FMovieSceneWidgetMaterialSectionTemplate
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneWidgetMaterialSectionTemplate is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01BED2A0 (end 0x01BED2F2, chained .pdata fragments)
 // Original VA: 0x0000000141BED2A0 | File offset: 0x01BEC8A0
 // Recovery: confirmed (TEXT("MovieSceneWidgetMaterialSectionTemplate") and Z_Construct_UScriptStruct_FMovieSceneWidgetMaterialSectionTemplate) | Matching: see analysis/functions-uht-staticstruct.json

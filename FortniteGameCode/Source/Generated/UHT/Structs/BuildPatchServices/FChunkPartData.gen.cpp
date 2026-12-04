@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FChunkPartData();
 	UPackage* Z_Construct_UPackage__Script_BuildPatchServices();  // RVA 0x0264BA60
-struct alignas(4) FChunkPartData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FChunkPartData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0264B800 (end 0x0264B871, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014264B800 | File offset: 0x0264AE00
 // Recovery: confirmed (TEXT("ChunkPartData") and Z_Construct_UScriptStruct_FChunkPartData) | Matching: see analysis/functions-uht-staticstruct.json

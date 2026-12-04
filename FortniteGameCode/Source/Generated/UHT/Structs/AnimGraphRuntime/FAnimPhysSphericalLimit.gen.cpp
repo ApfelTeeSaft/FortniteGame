@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimPhysSphericalLimit();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
-struct alignas(8) FAnimPhysSphericalLimit
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimPhysSphericalLimit is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0DAC0 (end 0x01B0DB31, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0DAC0 | File offset: 0x01B0D0C0
 // Recovery: confirmed (TEXT("AnimPhysSphericalLimit") and Z_Construct_UScriptStruct_FAnimPhysSphericalLimit) | Matching: see analysis/functions-uht-staticstruct.json

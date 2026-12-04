@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortQuestRewardNotification();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortQuestRewardNotification
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortQuestRewardNotification is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0102FF50 (end 0x0102FFA2, chained .pdata fragments)
 // Original VA: 0x000000014102FF50 | File offset: 0x0102F550
 // Recovery: confirmed (TEXT("FortQuestRewardNotification") and Z_Construct_UScriptStruct_FFortQuestRewardNotification) | Matching: see analysis/functions-uht-staticstruct.json

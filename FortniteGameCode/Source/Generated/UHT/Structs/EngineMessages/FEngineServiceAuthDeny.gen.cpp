@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEngineServiceAuthDeny();
 	UPackage* Z_Construct_UPackage__Script_EngineMessages();  // RVA 0x01C829A0
-struct alignas(8) FEngineServiceAuthDeny
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEngineServiceAuthDeny is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C82620 (end 0x01C82691, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C82620 | File offset: 0x01C81C20
 // Recovery: confirmed (TEXT("EngineServiceAuthDeny") and Z_Construct_UScriptStruct_FEngineServiceAuthDeny) | Matching: see analysis/functions-uht-staticstruct.json

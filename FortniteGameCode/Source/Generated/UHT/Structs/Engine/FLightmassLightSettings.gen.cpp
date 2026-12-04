@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLightmassLightSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FLightmassLightSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLightmassLightSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240B2E0 (end 0x0240B351, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240B2E0 | File offset: 0x0240A8E0
 // Recovery: confirmed (TEXT("LightmassLightSettings") and Z_Construct_UScriptStruct_FLightmassLightSettings) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortPlayerDeathReport();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortPlayerDeathReport
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortPlayerDeathReport is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FC5DB0 (end 0x00FC5E02, chained .pdata fragments)
 // Original VA: 0x0000000140FC5DB0 | File offset: 0x00FC53B0
 // Recovery: confirmed (TEXT("FortPlayerDeathReport") and Z_Construct_UScriptStruct_FFortPlayerDeathReport) | Matching: see analysis/functions-uht-staticstruct.json

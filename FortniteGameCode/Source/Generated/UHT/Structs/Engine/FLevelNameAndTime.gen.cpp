@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLevelNameAndTime();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FLevelNameAndTime
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLevelNameAndTime is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023FE090 (end 0x023FE0E2, chained .pdata fragments)
 // Original VA: 0x00000001423FE090 | File offset: 0x023FD690
 // Recovery: confirmed (TEXT("LevelNameAndTime") and Z_Construct_UScriptStruct_FLevelNameAndTime) | Matching: see analysis/functions-uht-staticstruct.json

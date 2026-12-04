@@ -113,6 +113,17 @@ void IFortClientAnnouncement_TutorialInterface::execSetVAlign(UObject* Context, 
 	P_THIS->SetVAlign(EVerticalAlignment(Z_Param_VAlign));
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00FC23A0 (end 0x00FC2487)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execWaitForContinue) | Matching: see analysis/functions-uht-exec.json
+void IFortClientAnnouncement_TutorialInterface::execWaitForContinue(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_OBJECT(UObject,Z_Param_WorldContextObject);
+	P_GET_STRUCT(FLatentActionInfo,Z_Param_LatentInfo);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->WaitForContinue(Z_Param_WorldContextObject,Z_Param_LatentInfo);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortClientAnnouncement_TutorialInterface, 1468466977u)
 // Original dynamic initializer: RVA 0x000EB250 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortClientAnnouncement_TutorialInterface> AutoInitializeUFortClientAnnouncement_TutorialInterface(TEXT("UFortClientAnnouncement_TutorialInterface"), sizeof(UFortClientAnnouncement_TutorialInterface), 1468466977u);

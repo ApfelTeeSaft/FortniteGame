@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortHighlightColorsContainer();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FFortHighlightColorsContainer
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortHighlightColorsContainer is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FE0CD0 (end 0x00FE0D22, chained .pdata fragments)
 // Original VA: 0x0000000140FE0CD0 | File offset: 0x00FE02D0
 // Recovery: confirmed (TEXT("FortHighlightColorsContainer") and Z_Construct_UScriptStruct_FFortHighlightColorsContainer) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMissionTimeDisplayData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FMissionTimeDisplayData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x2C];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMissionTimeDisplayData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0104A6B0 (end 0x0104A702, chained .pdata fragments)
 // Original VA: 0x000000014104A6B0 | File offset: 0x01049CB0
 // Recovery: confirmed (TEXT("MissionTimeDisplayData") and Z_Construct_UScriptStruct_FMissionTimeDisplayData) | Matching: see analysis/functions-uht-staticstruct.json

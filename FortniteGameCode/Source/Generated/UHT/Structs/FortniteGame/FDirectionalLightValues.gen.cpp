@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDirectionalLightValues();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FDirectionalLightValues
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDirectionalLightValues is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010BD910 (end 0x010BD962, chained .pdata fragments)
 // Original VA: 0x00000001410BD910 | File offset: 0x010BCF10
 // Recovery: confirmed (TEXT("DirectionalLightValues") and Z_Construct_UScriptStruct_FDirectionalLightValues) | Matching: see analysis/functions-uht-staticstruct.json

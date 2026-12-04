@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_CopyPoseFromMesh();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
 UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_Base();  // RVA 0x023CF590
-struct alignas(8) FAnimNode_CopyPoseFromMesh
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xE8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNode_CopyPoseFromMesh is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0C8C0 (end 0x01B0C931, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0C8C0 | File offset: 0x01B0BEC0
 // Recovery: confirmed (TEXT("AnimNode_CopyPoseFromMesh") and Z_Construct_UScriptStruct_FAnimNode_CopyPoseFromMesh) | Matching: see analysis/functions-uht-staticstruct.json

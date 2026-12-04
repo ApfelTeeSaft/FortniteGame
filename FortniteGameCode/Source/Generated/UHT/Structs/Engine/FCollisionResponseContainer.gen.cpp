@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCollisionResponseContainer();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(1) FCollisionResponseContainer
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCollisionResponseContainer is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240AB60 (end 0x0240ABD1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240AB60 | File offset: 0x0240A160
 // Recovery: confirmed (TEXT("CollisionResponseContainer") and Z_Construct_UScriptStruct_FCollisionResponseContainer) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FRadialDamageParams();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FRadialDamageParams
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x14];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRadialDamageParams is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240B8E0 (end 0x0240B951, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240B8E0 | File offset: 0x0240AEE0
 // Recovery: confirmed (TEXT("RadialDamageParams") and Z_Construct_UScriptStruct_FRadialDamageParams) | Matching: see analysis/functions-uht-staticstruct.json

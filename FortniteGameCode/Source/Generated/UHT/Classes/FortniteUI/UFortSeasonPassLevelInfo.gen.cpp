@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0291AE00 (end 0x0291AE2B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetLevel); calls the native accessor UFortSeasonPassLevelInfo::GetLevel | Matching: see analysis/functions-uht-exec.json
+void UFortSeasonPassLevelInfo::execGetLevel(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetLevel();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortSeasonPassLevelInfo, 87807659u)
 // Original dynamic initializer: RVA 0x00265620 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortSeasonPassLevelInfo> AutoInitializeUFortSeasonPassLevelInfo(TEXT("UFortSeasonPassLevelInfo"), sizeof(UFortSeasonPassLevelInfo), 87807659u);

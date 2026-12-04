@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FVehicleInputRate();
 	UPackage* Z_Construct_UPackage__Script_PhysXVehicles();  // RVA 0x0067C4F0
-struct alignas(4) FVehicleInputRate
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FVehicleInputRate is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0067BBF0 (end 0x0067BC61, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014067BBF0 | File offset: 0x0067B1F0
 // Recovery: confirmed (TEXT("VehicleInputRate") and Z_Construct_UScriptStruct_FVehicleInputRate) | Matching: see analysis/functions-uht-staticstruct.json

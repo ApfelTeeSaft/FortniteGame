@@ -24,6 +24,16 @@ void IFortCarriedObjectHolderInterface::execGetAttachmentComponent(UObject* Cont
 	*(USceneComponent**)Z_Param__Result=P_THIS->GetAttachmentComponent(Z_Param_SocketName);
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00FB67D0 (end 0x00FB6895)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetCarriedObjectAttachmentInfo) | Matching: see analysis/functions-uht-exec.json
+void IFortCarriedObjectHolderInterface::execGetCarriedObjectAttachmentInfo(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FCarriedObjectAttachmentInfo,Z_Param_Out_OutAttachInfo);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->GetCarriedObjectAttachmentInfo(Z_Param_Out_OutAttachInfo);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FB8CF0 (end 0x00FB8D71)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execOnCarriedObjectAttach) | Matching: see analysis/functions-uht-exec.json
 void IFortCarriedObjectHolderInterface::execOnCarriedObjectAttach(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

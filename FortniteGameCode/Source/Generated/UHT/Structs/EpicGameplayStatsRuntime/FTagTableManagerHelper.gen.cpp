@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTagTableManagerHelper();
 	UPackage* Z_Construct_UPackage__Script_EpicGameplayStatsRuntime();  // RVA 0x00792910
-struct alignas(1) FTagTableManagerHelper
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTagTableManagerHelper is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00792730 (end 0x007927A1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140792730 | File offset: 0x00791D30
 // Recovery: confirmed (TEXT("TagTableManagerHelper") and Z_Construct_UScriptStruct_FTagTableManagerHelper) | Matching: see analysis/functions-uht-staticstruct.json

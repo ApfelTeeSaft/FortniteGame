@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSocketReference();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
-struct alignas(16) FSocketReference
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSocketReference is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0E1C0 (end 0x01B0E231, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0E1C0 | File offset: 0x01B0D7C0
 // Recovery: confirmed (TEXT("SocketReference") and Z_Construct_UScriptStruct_FSocketReference) | Matching: see analysis/functions-uht-staticstruct.json

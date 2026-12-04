@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMeleeWeaponStats();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFortBaseWeaponStats();  // RVA 0x010D9870
-struct alignas(8) FFortMeleeWeaponStats
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x148];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMeleeWeaponStats is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010D89E0 (end 0x010D8A32, chained .pdata fragments)
 // Original VA: 0x00000001410D89E0 | File offset: 0x010D7FE0
 // Recovery: confirmed (TEXT("FortMeleeWeaponStats") and Z_Construct_UScriptStruct_FFortMeleeWeaponStats) | Matching: see analysis/functions-uht-staticstruct.json

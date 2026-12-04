@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0100A540 (end 0x0100A5E7)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execServerOnAttemptInteract) | Matching: see analysis/functions-uht-exec.json
+void IFortInteractInterface::execServerOnAttemptInteract(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FInteractionType,Z_Param_Out_InteractType);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->ServerOnAttemptInteract(Z_Param_Out_InteractType);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortInteractInterface, 253240066u)
 // Original dynamic initializer: RVA 0x000FB240 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortInteractInterface> AutoInitializeUFortInteractInterface(TEXT("UFortInteractInterface"), sizeof(UFortInteractInterface), 253240066u);

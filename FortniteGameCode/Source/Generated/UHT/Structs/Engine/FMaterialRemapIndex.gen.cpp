@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMaterialRemapIndex();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FMaterialRemapIndex
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMaterialRemapIndex is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024E7130 (end 0x024E7182, chained .pdata fragments)
 // Original VA: 0x00000001424E7130 | File offset: 0x024E6730
 // Recovery: confirmed (TEXT("MaterialRemapIndex") and Z_Construct_UScriptStruct_FMaterialRemapIndex) | Matching: see analysis/functions-uht-staticstruct.json

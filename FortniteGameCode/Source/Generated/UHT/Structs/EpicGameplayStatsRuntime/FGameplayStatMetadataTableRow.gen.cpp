@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayStatMetadataTableRow();
 	UPackage* Z_Construct_UPackage__Script_EpicGameplayStatsRuntime();  // RVA 0x00792910
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(16) FGameplayStatMetadataTableRow
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayStatMetadataTableRow is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007925B0 (end 0x00792621, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407925B0 | File offset: 0x00791BB0
 // Recovery: confirmed (TEXT("GameplayStatMetadataTableRow") and Z_Construct_UScriptStruct_FGameplayStatMetadataTableRow) | Matching: see analysis/functions-uht-staticstruct.json

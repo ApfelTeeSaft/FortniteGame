@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMoveConfig();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortMoveConfig
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMoveConfig is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F98DB0 (end 0x00F98E02, chained .pdata fragments)
 // Original VA: 0x0000000140F98DB0 | File offset: 0x00F983B0
 // Recovery: confirmed (TEXT("FortMoveConfig") and Z_Construct_UScriptStruct_FFortMoveConfig) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FQosSearchPass();
 	UPackage* Z_Construct_UPackage__Script_Qos();  // RVA 0x005A2270
-struct alignas(4) FQosSearchPass
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FQosSearchPass is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x005A2040 (end 0x005A20B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001405A2040 | File offset: 0x005A1640
 // Recovery: confirmed (TEXT("QosSearchPass") and Z_Construct_UScriptStruct_FQosSearchPass) | Matching: see analysis/functions-uht-staticstruct.json

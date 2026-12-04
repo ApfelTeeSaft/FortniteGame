@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortTeamMemberInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortTeamMemberInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1A8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortTeamMemberInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010D4440 (end 0x010D4492, chained .pdata fragments)
 // Original VA: 0x00000001410D4440 | File offset: 0x010D3A40
 // Recovery: confirmed (TEXT("FortTeamMemberInfo") and Z_Construct_UScriptStruct_FFortTeamMemberInfo) | Matching: see analysis/functions-uht-staticstruct.json

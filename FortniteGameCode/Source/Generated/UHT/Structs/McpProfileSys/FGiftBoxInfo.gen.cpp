@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGiftBoxInfo();
 	UPackage* Z_Construct_UPackage__Script_McpProfileSys();  // RVA 0x007AFA20
-struct alignas(8) FGiftBoxInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x48];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGiftBoxInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007AEE90 (end 0x007AEF01, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407AEE90 | File offset: 0x007AE490
 // Recovery: confirmed (TEXT("GiftBoxInfo") and Z_Construct_UScriptStruct_FGiftBoxInfo) | Matching: see analysis/functions-uht-staticstruct.json

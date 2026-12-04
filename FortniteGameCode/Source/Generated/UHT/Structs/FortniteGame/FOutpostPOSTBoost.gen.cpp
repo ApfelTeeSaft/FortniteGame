@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FOutpostPOSTBoost();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FOutpostPOSTBoost
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOutpostPOSTBoost is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010506B0 (end 0x01050721, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001410506B0 | File offset: 0x0104FCB0
 // Recovery: confirmed (TEXT("OutpostPOSTBoost") and Z_Construct_UScriptStruct_FOutpostPOSTBoost) | Matching: see analysis/functions-uht-staticstruct.json

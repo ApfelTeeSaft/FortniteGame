@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEnvOverlapData();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(4) FEnvOverlapData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEnvOverlapData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D2F270 (end 0x01D2F2C2, chained .pdata fragments)
 // Original VA: 0x0000000141D2F270 | File offset: 0x01D2E870
 // Recovery: confirmed (TEXT("EnvOverlapData") and Z_Construct_UScriptStruct_FEnvOverlapData) | Matching: see analysis/functions-uht-staticstruct.json

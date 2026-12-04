@@ -22,6 +22,15 @@ void UFortItem::execCanBeUnslotted(UObject* Context, FFrame& Stack, void* const 
 	*(bool*)Z_Param__Result=P_THIS->CanBeUnslotted();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01008C50 (end 0x01008CCE)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetAlterationSlots) | Matching: see analysis/functions-uht-exec.json
+void UFortItem::execGetAlterationSlots(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(TArray<FFortAlterationSlotStatus>*)Z_Param__Result=P_THIS->GetAlterationSlots();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01008CD0 (end 0x01008DA8)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execGetCoolDownTimeRemaining) | Matching: see analysis/functions-uht-exec.json
 void UFortItem::execGetCoolDownTimeRemaining(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -383,6 +392,19 @@ void UFortItem::execIsTemporaryItem(UObject* Context, FFrame& Stack, void* const
 	P_FINISH;
 	P_NATIVE_BEGIN;
 	*(bool*)Z_Param__Result=P_THIS->IsTemporaryItem();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0100A6F0 (end 0x0100A8D7)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execTryGetCategory) | Matching: see analysis/functions-uht-exec.json
+void UFortItem::execTryGetCategory(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_ENUM(EFortItemCategoryOrdinal,Z_Param_Ordinal);
+	P_GET_PROPERTY_REF(UTextProperty,Z_Param_Out_OutCategoryDisplayName);
+	P_GET_UBOOL_REF(Z_Param_Out_OutHasIcon);
+	P_GET_STRUCT_REF(FFortMultiSizeBrush,Z_Param_Out_OutCategoryIconBrush);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->TryGetCategory(EFortItemCategoryOrdinal(Z_Param_Ordinal),Z_Param_Out_OutCategoryDisplayName,Z_Param_Out_OutHasIcon,Z_Param_Out_OutCategoryIconBrush);
 	P_NATIVE_END;
 }
 // IMPLEMENT_CLASS(UFortItem, 2675330950u)

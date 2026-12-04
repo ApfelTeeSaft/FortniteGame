@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCameraCutInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FCameraCutInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCameraCutInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02485FA0 (end 0x02485FF2, chained .pdata fragments)
 // Original VA: 0x0000000142485FA0 | File offset: 0x024855A0
 // Recovery: confirmed (TEXT("CameraCutInfo") and Z_Construct_UScriptStruct_FCameraCutInfo) | Matching: see analysis/functions-uht-staticstruct.json

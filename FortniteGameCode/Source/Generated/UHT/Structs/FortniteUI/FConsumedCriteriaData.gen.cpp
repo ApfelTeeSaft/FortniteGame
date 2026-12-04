@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FConsumedCriteriaData();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FConsumedCriteriaData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FConsumedCriteriaData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028A3250 (end 0x028A32A2, chained .pdata fragments)
 // Original VA: 0x00000001428A3250 | File offset: 0x028A2850
 // Recovery: confirmed (TEXT("ConsumedCriteriaData") and Z_Construct_UScriptStruct_FConsumedCriteriaData) | Matching: see analysis/functions-uht-staticstruct.json

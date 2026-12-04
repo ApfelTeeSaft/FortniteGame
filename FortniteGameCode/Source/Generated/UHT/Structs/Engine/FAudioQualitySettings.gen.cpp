@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAudioQualitySettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FAudioQualitySettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAudioQualitySettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023DA830 (end 0x023DA882, chained .pdata fragments)
 // Original VA: 0x00000001423DA830 | File offset: 0x023D9E30
 // Recovery: confirmed (TEXT("AudioQualitySettings") and Z_Construct_UScriptStruct_FAudioQualitySettings) | Matching: see analysis/functions-uht-staticstruct.json

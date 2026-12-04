@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FConeConstraint();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FConstraintBaseParams();  // RVA 0x023F8C00
-struct alignas(4) FConeConstraint
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FConeConstraint is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023F7300 (end 0x023F7352, chained .pdata fragments)
 // Original VA: 0x00000001423F7300 | File offset: 0x023F6900
 // Recovery: confirmed (TEXT("ConeConstraint") and Z_Construct_UScriptStruct_FConeConstraint) | Matching: see analysis/functions-uht-staticstruct.json

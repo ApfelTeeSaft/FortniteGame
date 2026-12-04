@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDirectorTrackCut();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FDirectorTrackCut
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDirectorTrackCut is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0242F020 (end 0x0242F072, chained .pdata fragments)
 // Original VA: 0x000000014242F020 | File offset: 0x0242E620
 // Recovery: confirmed (TEXT("DirectorTrackCut") and Z_Construct_UScriptStruct_FDirectorTrackCut) | Matching: see analysis/functions-uht-staticstruct.json

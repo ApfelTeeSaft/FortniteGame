@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTagContainerAggregator();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FTagContainerAggregator
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x88];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTagContainerAggregator is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00564470 (end 0x005644C2, chained .pdata fragments)
 // Original VA: 0x0000000140564470 | File offset: 0x00563A70
 // Recovery: confirmed (TEXT("TagContainerAggregator") and Z_Construct_UScriptStruct_FTagContainerAggregator) | Matching: see analysis/functions-uht-staticstruct.json

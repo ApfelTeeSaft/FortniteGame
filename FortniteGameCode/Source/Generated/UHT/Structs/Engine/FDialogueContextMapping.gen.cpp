@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDialogueContextMapping();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FDialogueContextMapping
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDialogueContextMapping is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023FDFD0 (end 0x023FE022, chained .pdata fragments)
 // Original VA: 0x00000001423FDFD0 | File offset: 0x023FD5D0
 // Recovery: confirmed (TEXT("DialogueContextMapping") and Z_Construct_UScriptStruct_FDialogueContextMapping) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortNamedWeightRow();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortNamedWeightRow
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortNamedWeightRow is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010C9F50 (end 0x010C9FA2, chained .pdata fragments)
 // Original VA: 0x00000001410C9F50 | File offset: 0x010C9550
 // Recovery: confirmed (TEXT("FortNamedWeightRow") and Z_Construct_UScriptStruct_FFortNamedWeightRow) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPoseDataContainer();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FPoseDataContainer
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPoseDataContainer is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024B7AB0 (end 0x024B7B02, chained .pdata fragments)
 // Original VA: 0x00000001424B7AB0 | File offset: 0x024B70B0
 // Recovery: confirmed (TEXT("PoseDataContainer") and Z_Construct_UScriptStruct_FPoseDataContainer) | Matching: see analysis/functions-uht-staticstruct.json

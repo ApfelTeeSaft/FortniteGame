@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMeshSectionInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FMeshSectionInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMeshSectionInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024E7190 (end 0x024E71E2, chained .pdata fragments)
 // Original VA: 0x00000001424E7190 | File offset: 0x024E6790
 // Recovery: confirmed (TEXT("MeshSectionInfo") and Z_Construct_UScriptStruct_FMeshSectionInfo) | Matching: see analysis/functions-uht-staticstruct.json

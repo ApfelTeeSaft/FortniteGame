@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimationFrameSnapshot();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(1) FAnimationFrameSnapshot
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimationFrameSnapshot is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023C7DA0 (end 0x023C7DF2, chained .pdata fragments)
 // Original VA: 0x00000001423C7DA0 | File offset: 0x023C73A0
 // Recovery: confirmed (TEXT("AnimationFrameSnapshot") and Z_Construct_UScriptStruct_FAnimationFrameSnapshot) | Matching: see analysis/functions-uht-staticstruct.json

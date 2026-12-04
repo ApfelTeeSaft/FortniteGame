@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimSlotDesc();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FAnimSlotDesc
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimSlotDesc is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240A7E0 (end 0x0240A851, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240A7E0 | File offset: 0x02409DE0
 // Recovery: confirmed (TEXT("AnimSlotDesc") and Z_Construct_UScriptStruct_FAnimSlotDesc) | Matching: see analysis/functions-uht-staticstruct.json

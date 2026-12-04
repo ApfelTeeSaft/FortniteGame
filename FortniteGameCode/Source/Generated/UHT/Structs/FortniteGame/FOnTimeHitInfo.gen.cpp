@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FOnTimeHitInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FOnTimeHitInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOnTimeHitInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010CA5B0 (end 0x010CA602, chained .pdata fragments)
 // Original VA: 0x00000001410CA5B0 | File offset: 0x010C9BB0
 // Recovery: confirmed (TEXT("OnTimeHitInfo") and Z_Construct_UScriptStruct_FOnTimeHitInfo) | Matching: see analysis/functions-uht-staticstruct.json

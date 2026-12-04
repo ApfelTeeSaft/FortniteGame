@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPhysicsConstraintProfileHandle();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FPhysicsConstraintProfileHandle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x110];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPhysicsConstraintProfileHandle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024A9A50 (end 0x024A9AA2, chained .pdata fragments)
 // Original VA: 0x00000001424A9A50 | File offset: 0x024A9050
 // Recovery: confirmed (TEXT("PhysicsConstraintProfileHandle") and Z_Construct_UScriptStruct_FPhysicsConstraintProfileHandle) | Matching: see analysis/functions-uht-staticstruct.json

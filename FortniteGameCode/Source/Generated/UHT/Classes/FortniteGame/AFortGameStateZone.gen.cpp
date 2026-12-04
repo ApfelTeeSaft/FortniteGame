@@ -137,6 +137,30 @@ void AFortGameStateZone::execServerFireAIDirectorEvent(UObject* Context, FFrame&
 	P_THIS->ServerFireAIDirectorEvent_Implementation(EFortAIDirectorEvent(Z_Param_Event),Z_Param_EventSource,Z_Param_EventTarget,Z_Param_EventMultiplier);
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00FF6B60 (end 0x00FF6C1B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execServerFireAIDirectorEventBatch) | Matching: see analysis/functions-uht-exec.json
+void AFortGameStateZone::execServerFireAIDirectorEventBatch(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_TARRAY(FFortAIDirectorEvent,Z_Param_Payload);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	if (!P_THIS->ServerFireAIDirectorEventBatch_Validate(Z_Param_Payload))
+	{
+		RPC_ValidateFailed(TEXT("ServerFireAIDirectorEventBatch_Validate"));
+		return;
+	}
+	P_THIS->ServerFireAIDirectorEventBatch_Implementation(Z_Param_Payload);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00FF6DE0 (end 0x00FF6E0B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execShouldDisablePlayerTeleportingDuringMissionResults); calls the native accessor AFortGameStateZone::ShouldDisablePlayerTeleportingDuringMissionResults | Matching: see analysis/functions-uht-exec.json
+void AFortGameStateZone::execShouldDisablePlayerTeleportingDuringMissionResults(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->ShouldDisablePlayerTeleportingDuringMissionResults();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(AFortGameStateZone, 1421512874u)
 // Original dynamic initializer: RVA 0x000F8770 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<AFortGameStateZone> AutoInitializeAFortGameStateZone(TEXT("AFortGameStateZone"), sizeof(AFortGameStateZone), 1421512874u);

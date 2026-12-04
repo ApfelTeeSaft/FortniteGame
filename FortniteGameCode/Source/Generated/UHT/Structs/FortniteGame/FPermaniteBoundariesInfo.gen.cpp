@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPermaniteBoundariesInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FPermaniteBoundariesInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x14];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPermaniteBoundariesInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FEE430 (end 0x00FEE482, chained .pdata fragments)
 // Original VA: 0x0000000140FEE430 | File offset: 0x00FEDA30
 // Recovery: confirmed (TEXT("PermaniteBoundariesInfo") and Z_Construct_UScriptStruct_FPermaniteBoundariesInfo) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FQuickBar();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FQuickBar
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FQuickBar is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0109D810 (end 0x0109D862, chained .pdata fragments)
 // Original VA: 0x000000014109D810 | File offset: 0x0109CE10
 // Recovery: confirmed (TEXT("QuickBar") and Z_Construct_UScriptStruct_FQuickBar) | Matching: see analysis/functions-uht-staticstruct.json

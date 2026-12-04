@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortEditorTheaterMapRegionColor();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortEditorTheaterMapRegionColor
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortEditorTheaterMapRegionColor is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010B2E60 (end 0x010B2EB2, chained .pdata fragments)
 // Original VA: 0x00000001410B2E60 | File offset: 0x010B2460
 // Recovery: confirmed (TEXT("FortEditorTheaterMapRegionColor") and Z_Construct_UScriptStruct_FFortEditorTheaterMapRegionColor) | Matching: see analysis/functions-uht-staticstruct.json

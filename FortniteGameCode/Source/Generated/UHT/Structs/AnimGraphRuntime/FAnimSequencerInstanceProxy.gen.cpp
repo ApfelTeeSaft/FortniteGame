@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimSequencerInstanceProxy();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
 UScriptStruct* Z_Construct_UScriptStruct_FAnimInstanceProxy();  // RVA 0x023CF4A0
-struct alignas(16) FAnimSequencerInstanceProxy
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x720];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimSequencerInstanceProxy is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0DB40 (end 0x01B0DBB1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0DB40 | File offset: 0x01B0D140
 // Recovery: confirmed (TEXT("AnimSequencerInstanceProxy") and Z_Construct_UScriptStruct_FAnimSequencerInstanceProxy) | Matching: see analysis/functions-uht-staticstruct.json

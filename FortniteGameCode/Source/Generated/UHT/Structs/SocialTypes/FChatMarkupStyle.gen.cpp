@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FChatMarkupStyle();
 	UPackage* Z_Construct_UPackage__Script_SocialTypes();  // RVA 0x0077FD40
-struct alignas(8) FChatMarkupStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x590];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FChatMarkupStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0077F940 (end 0x0077F9B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014077F940 | File offset: 0x0077EF40
 // Recovery: confirmed (TEXT("ChatMarkupStyle") and Z_Construct_UScriptStruct_FChatMarkupStyle) | Matching: see analysis/functions-uht-staticstruct.json

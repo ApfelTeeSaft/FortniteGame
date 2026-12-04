@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortBatchUpdatePlayer_DeployableBaseUpdate();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortBatchUpdatePlayer_DeployableBaseUpdate
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortBatchUpdatePlayer_DeployableBaseUpdate is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01037810 (end 0x01037862, chained .pdata fragments)
 // Original VA: 0x0000000141037810 | File offset: 0x01036E10
 // Recovery: confirmed (TEXT("FortBatchUpdatePlayer_DeployableBaseUpdate") and Z_Construct_UScriptStruct_FFortBatchUpdatePlayer_DeployableBaseUpdate) | Matching: see analysis/functions-uht-staticstruct.json

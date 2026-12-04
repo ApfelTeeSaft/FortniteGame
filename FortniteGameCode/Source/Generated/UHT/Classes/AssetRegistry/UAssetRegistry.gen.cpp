@@ -36,6 +36,17 @@ void IAssetRegistry::execGetAssetByObjectPath(UObject* Context, FFrame& Stack, v
 	*(FAssetData*)Z_Param__Result=P_THIS->GetAssetByObjectPath(Z_Param_ObjectPath,Z_Param_bIncludeOnlyOnDiskAssets);
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01C80B90 (end 0x01C80D7E)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetAssets) | Matching: see analysis/functions-uht-exec.json
+void IAssetRegistry::execGetAssets(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FARFilter,Z_Param_Out_Filter);
+	P_GET_TARRAY_REF(FAssetData,Z_Param_Out_OutAssetData);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->GetAssets(Z_Param_Out_Filter,Z_Param_Out_OutAssetData);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C80D80 (end 0x01C80F07)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execGetAssetsByClass) | Matching: see analysis/functions-uht-exec.json
 void IAssetRegistry::execGetAssetsByClass(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -103,6 +114,17 @@ void IAssetRegistry::execIsLoadingAssets(UObject* Context, FFrame& Stack, void* 
 	P_FINISH;
 	P_NATIVE_BEGIN;
 	*(bool*)Z_Param__Result=P_THIS->IsLoadingAssets();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01C81DE0 (end 0x01C81FD4)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execRunAssetsThroughFilter) | Matching: see analysis/functions-uht-exec.json
+void IAssetRegistry::execRunAssetsThroughFilter(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_TARRAY_REF(FAssetData,Z_Param_Out_AssetDataList);
+	P_GET_STRUCT_REF(FARFilter,Z_Param_Out_Filter);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->RunAssetsThroughFilter(Z_Param_Out_AssetDataList,Z_Param_Out_Filter);
 	P_NATIVE_END;
 }
 // IMPLEMENT_CLASS(UAssetRegistry, 1881570138u)

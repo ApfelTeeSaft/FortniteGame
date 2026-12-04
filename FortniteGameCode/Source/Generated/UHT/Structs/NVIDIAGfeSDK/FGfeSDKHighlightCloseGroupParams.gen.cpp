@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGfeSDKHighlightCloseGroupParams();
 	UPackage* Z_Construct_UPackage__Script_NVIDIAGfeSDK();  // RVA 0x00597A00
-struct alignas(8) FGfeSDKHighlightCloseGroupParams
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGfeSDKHighlightCloseGroupParams is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00597410 (end 0x00597481, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140597410 | File offset: 0x00596A10
 // Recovery: confirmed (TEXT("GfeSDKHighlightCloseGroupParams") and Z_Construct_UScriptStruct_FGfeSDKHighlightCloseGroupParams) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortTierCollectionLayoutOutput();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortTierCollectionLayoutOutput
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortTierCollectionLayoutOutput is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010BDC10 (end 0x010BDC62, chained .pdata fragments)
 // Original VA: 0x00000001410BDC10 | File offset: 0x010BD210
 // Recovery: confirmed (TEXT("FortTierCollectionLayoutOutput") and Z_Construct_UScriptStruct_FFortTierCollectionLayoutOutput) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAbilitySetDeliveryInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAbilitySetDeliveryInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAbilitySetDeliveryInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F819C0 (end 0x00F81A12, chained .pdata fragments)
 // Original VA: 0x0000000140F819C0 | File offset: 0x00F80FC0
 // Recovery: confirmed (TEXT("FortAbilitySetDeliveryInfo") and Z_Construct_UScriptStruct_FFortAbilitySetDeliveryInfo) | Matching: see analysis/functions-uht-staticstruct.json

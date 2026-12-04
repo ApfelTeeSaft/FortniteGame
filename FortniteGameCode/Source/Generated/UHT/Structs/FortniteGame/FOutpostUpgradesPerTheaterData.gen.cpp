@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FOutpostUpgradesPerTheaterData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FOutpostUpgradesPerTheaterData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOutpostUpgradesPerTheaterData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01050930 (end 0x010509A1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141050930 | File offset: 0x0104FF30
 // Recovery: confirmed (TEXT("OutpostUpgradesPerTheaterData") and Z_Construct_UScriptStruct_FOutpostUpgradesPerTheaterData) | Matching: see analysis/functions-uht-staticstruct.json

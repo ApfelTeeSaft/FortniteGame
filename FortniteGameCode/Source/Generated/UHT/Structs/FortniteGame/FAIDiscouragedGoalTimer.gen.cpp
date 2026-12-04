@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAIDiscouragedGoalTimer();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FAIDiscouragedGoalTimer
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAIDiscouragedGoalTimer is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F90D20 (end 0x00F90D72, chained .pdata fragments)
 // Original VA: 0x0000000140F90D20 | File offset: 0x00F90320
 // Recovery: confirmed (TEXT("AIDiscouragedGoalTimer") and Z_Construct_UScriptStruct_FAIDiscouragedGoalTimer) | Matching: see analysis/functions-uht-staticstruct.json

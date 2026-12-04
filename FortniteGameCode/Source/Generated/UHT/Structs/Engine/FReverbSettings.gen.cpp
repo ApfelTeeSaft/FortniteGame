@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FReverbSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FReverbSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FReverbSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023DAF50 (end 0x023DAFA2, chained .pdata fragments)
 // Original VA: 0x00000001423DAF50 | File offset: 0x023DA550
 // Recovery: confirmed (TEXT("ReverbSettings") and Z_Construct_UScriptStruct_FReverbSettings) | Matching: see analysis/functions-uht-staticstruct.json

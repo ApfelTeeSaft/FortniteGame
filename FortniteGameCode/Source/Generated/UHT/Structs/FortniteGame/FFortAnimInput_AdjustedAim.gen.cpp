@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAnimInput_AdjustedAim();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAnimInput_AdjustedAim
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x130];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAnimInput_AdjustedAim is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F98A50 (end 0x00F98AA2, chained .pdata fragments)
 // Original VA: 0x0000000140F98A50 | File offset: 0x00F98050
 // Recovery: confirmed (TEXT("FortAnimInput_AdjustedAim") and Z_Construct_UScriptStruct_FFortAnimInput_AdjustedAim) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FExposedValueCopyRecord();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FExposedValueCopyRecord
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FExposedValueCopyRecord is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023CE240 (end 0x023CE292, chained .pdata fragments)
 // Original VA: 0x00000001423CE240 | File offset: 0x023CD840
 // Recovery: confirmed (TEXT("ExposedValueCopyRecord") and Z_Construct_UScriptStruct_FExposedValueCopyRecord) | Matching: see analysis/functions-uht-staticstruct.json

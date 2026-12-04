@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPlatformRuntimeAudioCompressionOverrides();
 	UPackage* Z_Construct_UPackage__Script_AudioPlatformConfiguration();  // RVA 0x01D3AA60
-struct alignas(4) FPlatformRuntimeAudioCompressionOverrides
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPlatformRuntimeAudioCompressionOverrides is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D3A9B0 (end 0x01D3AA21, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D3A9B0 | File offset: 0x01D39FB0
 // Recovery: confirmed (TEXT("PlatformRuntimeAudioCompressionOverrides") and Z_Construct_UScriptStruct_FPlatformRuntimeAudioCompressionOverrides) | Matching: see analysis/functions-uht-staticstruct.json

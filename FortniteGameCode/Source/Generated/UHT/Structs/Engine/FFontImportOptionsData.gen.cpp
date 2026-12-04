@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFontImportOptionsData();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FFontImportOptionsData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFontImportOptionsData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240FB20 (end 0x0240FB72, chained .pdata fragments)
 // Original VA: 0x000000014240FB20 | File offset: 0x0240F120
 // Recovery: confirmed (TEXT("FontImportOptionsData") and Z_Construct_UScriptStruct_FFontImportOptionsData) | Matching: see analysis/functions-uht-staticstruct.json

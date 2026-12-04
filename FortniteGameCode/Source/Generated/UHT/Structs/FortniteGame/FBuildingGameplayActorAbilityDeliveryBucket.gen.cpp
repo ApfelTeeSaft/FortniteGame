@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBuildingGameplayActorAbilityDeliveryBucket();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FBuildingGameplayActorAbilityDeliveryBucket
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBuildingGameplayActorAbilityDeliveryBucket is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F6BF00 (end 0x00F6BF52, chained .pdata fragments)
 // Original VA: 0x0000000140F6BF00 | File offset: 0x00F6B500
 // Recovery: confirmed (TEXT("BuildingGameplayActorAbilityDeliveryBucket") and Z_Construct_UScriptStruct_FBuildingGameplayActorAbilityDeliveryBucket) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FSkeletalMeshComponentEndPhysicsTickFunction();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FTickFunction();  // RVA 0x0240D700
-struct alignas(8) FSkeletalMeshComponentEndPhysicsTickFunction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSkeletalMeshComponentEndPhysicsTickFunction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024CC8F0 (end 0x024CC942, chained .pdata fragments)
 // Original VA: 0x00000001424CC8F0 | File offset: 0x024CBEF0
 // Recovery: confirmed (TEXT("SkeletalMeshComponentEndPhysicsTickFunction") and Z_Construct_UScriptStruct_FSkeletalMeshComponentEndPhysicsTickFunction) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FProcMeshSection();
 	UPackage* Z_Construct_UPackage__Script_ProceduralMeshComponent();  // RVA 0x0069C0D0
-struct alignas(8) FProcMeshSection
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FProcMeshSection is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0069BB30 (end 0x0069BBA1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014069BB30 | File offset: 0x0069B130
 // Recovery: confirmed (TEXT("ProcMeshSection") and Z_Construct_UScriptStruct_FProcMeshSection) | Matching: see analysis/functions-uht-staticstruct.json

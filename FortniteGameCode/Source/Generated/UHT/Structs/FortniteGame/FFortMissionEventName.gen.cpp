@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMissionEventName();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFortEventName();  // RVA 0x010CC620
-struct alignas(8) FFortMissionEventName
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMissionEventName is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010C9DD0 (end 0x010C9E22, chained .pdata fragments)
 // Original VA: 0x00000001410C9DD0 | File offset: 0x010C93D0
 // Recovery: confirmed (TEXT("FortMissionEventName") and Z_Construct_UScriptStruct_FFortMissionEventName) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FOutpostDisintegrationData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FOutpostDisintegrationData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOutpostDisintegrationData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01050530 (end 0x010505A1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141050530 | File offset: 0x0104FB30
 // Recovery: confirmed (TEXT("OutpostDisintegrationData") and Z_Construct_UScriptStruct_FOutpostDisintegrationData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FKeyHandleMap();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FKeyHandleMap
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FKeyHandleMap is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024318B0 (end 0x02431902, chained .pdata fragments)
 // Original VA: 0x00000001424318B0 | File offset: 0x02430EB0
 // Recovery: confirmed (TEXT("KeyHandleMap") and Z_Construct_UScriptStruct_FKeyHandleMap) | Matching: see analysis/functions-uht-staticstruct.json

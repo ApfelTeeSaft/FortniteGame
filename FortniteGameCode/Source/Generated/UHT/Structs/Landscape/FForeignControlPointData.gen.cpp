@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FForeignControlPointData();
 	UPackage* Z_Construct_UPackage__Script_Landscape();  // RVA 0x01A763B0
-struct alignas(1) FForeignControlPointData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FForeignControlPointData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01A75100 (end 0x01A75171, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141A75100 | File offset: 0x01A74700
 // Recovery: confirmed (TEXT("ForeignControlPointData") and Z_Construct_UScriptStruct_FForeignControlPointData) | Matching: see analysis/functions-uht-staticstruct.json

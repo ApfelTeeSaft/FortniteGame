@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAIDamageEvent();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(8) FAIDamageEvent
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAIDamageEvent is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D1B2F0 (end 0x01D1B361, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D1B2F0 | File offset: 0x01D1A8F0
 // Recovery: confirmed (TEXT("AIDamageEvent") and Z_Construct_UScriptStruct_FAIDamageEvent) | Matching: see analysis/functions-uht-staticstruct.json

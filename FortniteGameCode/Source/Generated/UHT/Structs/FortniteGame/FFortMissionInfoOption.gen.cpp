@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMissionInfoOption();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortMissionInfoOption
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMissionInfoOption is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01040EF0 (end 0x01040F42, chained .pdata fragments)
 // Original VA: 0x0000000141040EF0 | File offset: 0x010404F0
 // Recovery: confirmed (TEXT("FortMissionInfoOption") and Z_Construct_UScriptStruct_FFortMissionInfoOption) | Matching: see analysis/functions-uht-staticstruct.json

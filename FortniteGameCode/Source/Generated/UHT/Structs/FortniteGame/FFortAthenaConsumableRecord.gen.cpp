@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAthenaConsumableRecord();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAthenaConsumableRecord
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAthenaConsumableRecord is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0102F710 (end 0x0102F762, chained .pdata fragments)
 // Original VA: 0x000000014102F710 | File offset: 0x0102ED10
 // Recovery: confirmed (TEXT("FortAthenaConsumableRecord") and Z_Construct_UScriptStruct_FFortAthenaConsumableRecord) | Matching: see analysis/functions-uht-staticstruct.json

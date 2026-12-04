@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FClusterNode();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FClusterNode
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FClusterNode is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0241EE00 (end 0x0241EE52, chained .pdata fragments)
 // Original VA: 0x000000014241EE00 | File offset: 0x0241E400
 // Recovery: confirmed (TEXT("ClusterNode") and Z_Construct_UScriptStruct_FClusterNode) | Matching: see analysis/functions-uht-staticstruct.json

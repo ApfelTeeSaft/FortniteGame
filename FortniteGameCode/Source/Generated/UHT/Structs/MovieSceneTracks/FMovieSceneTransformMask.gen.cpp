@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneTransformMask();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
-struct alignas(4) FMovieSceneTransformMask
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneTransformMask is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B519D0 (end 0x01B51A41, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B519D0 | File offset: 0x01B50FD0
 // Recovery: confirmed (TEXT("MovieSceneTransformMask") and Z_Construct_UScriptStruct_FMovieSceneTransformMask) | Matching: see analysis/functions-uht-staticstruct.json

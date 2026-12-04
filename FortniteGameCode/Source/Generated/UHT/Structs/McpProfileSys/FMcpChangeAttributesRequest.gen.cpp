@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMcpChangeAttributesRequest();
 	UPackage* Z_Construct_UPackage__Script_McpProfileSys();  // RVA 0x007AFA20
-struct alignas(8) FMcpChangeAttributesRequest
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMcpChangeAttributesRequest is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007AEF90 (end 0x007AF001, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407AEF90 | File offset: 0x007AE590
 // Recovery: confirmed (TEXT("McpChangeAttributesRequest") and Z_Construct_UScriptStruct_FMcpChangeAttributesRequest) | Matching: see analysis/functions-uht-staticstruct.json

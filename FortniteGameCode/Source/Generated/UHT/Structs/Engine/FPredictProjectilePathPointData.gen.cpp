@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPredictProjectilePathPointData();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FPredictProjectilePathPointData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1C];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPredictProjectilePathPointData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0241EF20 (end 0x0241EF72, chained .pdata fragments)
 // Original VA: 0x000000014241EF20 | File offset: 0x0241E520
 // Recovery: confirmed (TEXT("PredictProjectilePathPointData") and Z_Construct_UScriptStruct_FPredictProjectilePathPointData) | Matching: see analysis/functions-uht-staticstruct.json

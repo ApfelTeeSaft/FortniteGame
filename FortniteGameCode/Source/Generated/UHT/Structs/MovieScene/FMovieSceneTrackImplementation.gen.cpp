@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneTrackImplementation();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneEvalTemplateBase();  // RVA 0x01AC5DB0
-struct alignas(8) FMovieSceneTrackImplementation
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneTrackImplementation is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC4EE0 (end 0x01AC4F51, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC4EE0 | File offset: 0x01AC44E0
 // Recovery: confirmed (TEXT("MovieSceneTrackImplementation") and Z_Construct_UScriptStruct_FMovieSceneTrackImplementation) | Matching: see analysis/functions-uht-staticstruct.json

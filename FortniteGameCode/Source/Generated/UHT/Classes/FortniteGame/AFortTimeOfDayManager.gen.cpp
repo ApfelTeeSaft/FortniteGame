@@ -49,6 +49,26 @@ void AFortTimeOfDayManager::execOnRep_TimeOfDayInit(UObject* Context, FFrame& St
 	P_THIS->OnRep_TimeOfDayInit();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010C0E60 (end 0x010C0EDB)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetDirectionalLightColorMultiplier); calls the native accessor AFortTimeOfDayManager::SetDirectionalLightColorMultiplier | Matching: see analysis/functions-uht-exec.json
+void AFortTimeOfDayManager::execSetDirectionalLightColorMultiplier(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UFloatProperty,Z_Param_NewDirectionalLightColorMultiplier);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetDirectionalLightColorMultiplier(Z_Param_NewDirectionalLightColorMultiplier);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010C0EE0 (end 0x010C0F5B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetFogDirectionalInscatteringMultiplier); calls the native accessor AFortTimeOfDayManager::SetFogDirectionalInscatteringMultiplier | Matching: see analysis/functions-uht-exec.json
+void AFortTimeOfDayManager::execSetFogDirectionalInscatteringMultiplier(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UFloatProperty,Z_Param_NewFogDirectionalInscatteringMultiplier);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetFogDirectionalInscatteringMultiplier(Z_Param_NewFogDirectionalInscatteringMultiplier);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010C0FE0 (end 0x010C105B)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execSetStormStrength); calls the native accessor AFortTimeOfDayManager::SetStormStrength | Matching: see analysis/functions-uht-exec.json
 void AFortTimeOfDayManager::execSetStormStrength(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPreviewAssetAttachContainer();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FPreviewAssetAttachContainer
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPreviewAssetAttachContainer is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024B7B70 (end 0x024B7BC2, chained .pdata fragments)
 // Original VA: 0x00000001424B7B70 | File offset: 0x024B7170
 // Recovery: confirmed (TEXT("PreviewAssetAttachContainer") and Z_Construct_UScriptStruct_FPreviewAssetAttachContainer) | Matching: see analysis/functions-uht-staticstruct.json

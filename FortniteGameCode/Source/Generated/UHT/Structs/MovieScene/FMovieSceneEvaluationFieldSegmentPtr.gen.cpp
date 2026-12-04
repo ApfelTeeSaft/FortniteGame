@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneEvaluationFieldSegmentPtr();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneEvaluationFieldTrackPtr();  // RVA 0x01AC5E70
-struct alignas(4) FMovieSceneEvaluationFieldSegmentPtr
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneEvaluationFieldSegmentPtr is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC3CE0 (end 0x01AC3D51, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC3CE0 | File offset: 0x01AC32E0
 // Recovery: confirmed (TEXT("MovieSceneEvaluationFieldSegmentPtr") and Z_Construct_UScriptStruct_FMovieSceneEvaluationFieldSegmentPtr) | Matching: see analysis/functions-uht-staticstruct.json

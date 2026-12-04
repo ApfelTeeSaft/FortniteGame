@@ -4,6 +4,24 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x025E0630 (end 0x025E065B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetHeight); calls the native accessor UMediaTexture::GetHeight | Matching: see analysis/functions-uht-exec.json
+void UMediaTexture::execGetHeight(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetHeight();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x025E1530 (end 0x025E155B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetWidth); calls the native accessor UMediaTexture::GetWidth | Matching: see analysis/functions-uht-exec.json
+void UMediaTexture::execGetWidth(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetWidth();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UMediaTexture, 3490649006u)
 // Original dynamic initializer: RVA 0x00225F90 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UMediaTexture> AutoInitializeUMediaTexture(TEXT("UMediaTexture"), sizeof(UMediaTexture), 3490649006u);

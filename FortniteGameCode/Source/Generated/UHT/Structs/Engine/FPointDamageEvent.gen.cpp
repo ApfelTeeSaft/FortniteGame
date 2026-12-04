@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FPointDamageEvent();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FDamageEvent();  // RVA 0x0240D0A0
-struct alignas(8) FPointDamageEvent
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPointDamageEvent is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240B6E0 (end 0x0240B751, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240B6E0 | File offset: 0x0240ACE0
 // Recovery: confirmed (TEXT("PointDamageEvent") and Z_Construct_UScriptStruct_FPointDamageEvent) | Matching: see analysis/functions-uht-staticstruct.json

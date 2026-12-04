@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayAbilityTargetData();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FGameplayAbilityTargetData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayAbilityTargetData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0055B680 (end 0x0055B6D2, chained .pdata fragments)
 // Original VA: 0x000000014055B680 | File offset: 0x0055AC80
 // Recovery: confirmed (TEXT("GameplayAbilityTargetData") and Z_Construct_UScriptStruct_FGameplayAbilityTargetData) | Matching: see analysis/functions-uht-staticstruct.json

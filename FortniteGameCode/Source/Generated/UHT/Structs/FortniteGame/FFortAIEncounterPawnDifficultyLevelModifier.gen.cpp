@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAIEncounterPawnDifficultyLevelModifier();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAIEncounterPawnDifficultyLevelModifier
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAIEncounterPawnDifficultyLevelModifier is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F875A0 (end 0x00F875F2, chained .pdata fragments)
 // Original VA: 0x0000000140F875A0 | File offset: 0x00F86BA0
 // Recovery: confirmed (TEXT("FortAIEncounterPawnDifficultyLevelModifier") and Z_Construct_UScriptStruct_FFortAIEncounterPawnDifficultyLevelModifier) | Matching: see analysis/functions-uht-staticstruct.json

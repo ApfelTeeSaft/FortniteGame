@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FOutpostItemUpgradeData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FOutpostItemUpgradeData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOutpostItemUpgradeData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01050630 (end 0x010506A1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141050630 | File offset: 0x0104FC30
 // Recovery: confirmed (TEXT("OutpostItemUpgradeData") and Z_Construct_UScriptStruct_FOutpostItemUpgradeData) | Matching: see analysis/functions-uht-staticstruct.json

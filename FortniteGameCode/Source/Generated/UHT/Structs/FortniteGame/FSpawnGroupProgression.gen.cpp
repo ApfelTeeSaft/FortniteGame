@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSpawnGroupProgression();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FSpawnGroupProgression
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSpawnGroupProgression is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F8C430 (end 0x00F8C482, chained .pdata fragments)
 // Original VA: 0x0000000140F8C430 | File offset: 0x00F8BA30
 // Recovery: confirmed (TEXT("SpawnGroupProgression") and Z_Construct_UScriptStruct_FSpawnGroupProgression) | Matching: see analysis/functions-uht-staticstruct.json

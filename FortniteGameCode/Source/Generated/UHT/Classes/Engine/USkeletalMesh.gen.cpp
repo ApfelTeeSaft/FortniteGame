@@ -4,6 +4,24 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x024CE6D0 (end 0x024CE714)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetBounds); calls the native accessor USkeletalMesh::GetBounds | Matching: see analysis/functions-uht-exec.json
+void USkeletalMesh::execGetBounds(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FBoxSphereBounds*)Z_Param__Result=P_THIS->GetBounds();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x024CE960 (end 0x024CE9A4)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetImportedBounds); calls the native accessor USkeletalMesh::GetImportedBounds | Matching: see analysis/functions-uht-exec.json
+void USkeletalMesh::execGetImportedBounds(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FBoxSphereBounds*)Z_Param__Result=P_THIS->GetImportedBounds();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(USkeletalMesh, 2375173164u)
 // Original dynamic initializer: RVA 0x00219FD0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<USkeletalMesh> AutoInitializeUSkeletalMesh(TEXT("USkeletalMesh"), sizeof(USkeletalMesh), 2375173164u);

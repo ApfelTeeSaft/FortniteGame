@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLensBloomSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FLensBloomSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLensBloomSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024C5520 (end 0x024C5572, chained .pdata fragments)
 // Original VA: 0x00000001424C5520 | File offset: 0x024C4B20
 // Recovery: confirmed (TEXT("LensBloomSettings") and Z_Construct_UScriptStruct_FLensBloomSettings) | Matching: see analysis/functions-uht-staticstruct.json

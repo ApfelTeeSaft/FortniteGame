@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTransformBase();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FTransformBase
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTransformBase is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024C2A80 (end 0x024C2AD2, chained .pdata fragments)
 // Original VA: 0x00000001424C2A80 | File offset: 0x024C2080
 // Recovery: confirmed (TEXT("TransformBase") and Z_Construct_UScriptStruct_FTransformBase) | Matching: see analysis/functions-uht-staticstruct.json

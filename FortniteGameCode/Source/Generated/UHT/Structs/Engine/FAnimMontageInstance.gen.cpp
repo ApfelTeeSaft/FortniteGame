@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimMontageInstance();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(16) FAnimMontageInstance
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x220];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimMontageInstance is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023CDB80 (end 0x023CDBD2, chained .pdata fragments)
 // Original VA: 0x00000001423CDB80 | File offset: 0x023CD180
 // Recovery: confirmed (TEXT("AnimMontageInstance") and Z_Construct_UScriptStruct_FAnimMontageInstance) | Matching: see analysis/functions-uht-staticstruct.json

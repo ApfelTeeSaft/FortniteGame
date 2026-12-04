@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortTooltipValueData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortTooltipValueData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x70];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortTooltipValueData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010CA430 (end 0x010CA482, chained .pdata fragments)
 // Original VA: 0x00000001410CA430 | File offset: 0x010C9A30
 // Recovery: confirmed (TEXT("FortTooltipValueData") and Z_Construct_UScriptStruct_FFortTooltipValueData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimSetMeshLinkup();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FAnimSetMeshLinkup
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimSetMeshLinkup is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023D5BE0 (end 0x023D5C32, chained .pdata fragments)
 // Original VA: 0x00000001423D5BE0 | File offset: 0x023D51E0
 // Recovery: confirmed (TEXT("AnimSetMeshLinkup") and Z_Construct_UScriptStruct_FAnimSetMeshLinkup) | Matching: see analysis/functions-uht-staticstruct.json

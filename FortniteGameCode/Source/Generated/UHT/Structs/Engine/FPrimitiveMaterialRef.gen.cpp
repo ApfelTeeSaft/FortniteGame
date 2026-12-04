@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPrimitiveMaterialRef();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FPrimitiveMaterialRef
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPrimitiveMaterialRef is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240B7E0 (end 0x0240B851, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240B7E0 | File offset: 0x0240ADE0
 // Recovery: confirmed (TEXT("PrimitiveMaterialRef") and Z_Construct_UScriptStruct_FPrimitiveMaterialRef) | Matching: see analysis/functions-uht-staticstruct.json

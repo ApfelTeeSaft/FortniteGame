@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortUINodePrerequisite();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FFortUINodePrerequisite
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x5F0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortUINodePrerequisite is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028DE220 (end 0x028DE291, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001428DE220 | File offset: 0x028DD820
 // Recovery: confirmed (TEXT("FortUINodePrerequisite") and Z_Construct_UScriptStruct_FFortUINodePrerequisite) | Matching: see analysis/functions-uht-staticstruct.json

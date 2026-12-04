@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTileDefinition();
 	UPackage* Z_Construct_UPackage__Script_EpicCMSUIFramework();  // RVA 0x002E3EC0
-struct alignas(8) FTileDefinition
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x88];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTileDefinition is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x002E3B20 (end 0x002E3B91, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001402E3B20 | File offset: 0x002E3120
 // Recovery: confirmed (TEXT("TileDefinition") and Z_Construct_UScriptStruct_FTileDefinition) | Matching: see analysis/functions-uht-staticstruct.json

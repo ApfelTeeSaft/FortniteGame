@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortItemCard_TierMeter_Configuration();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(4) FFortItemCard_TierMeter_Configuration
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortItemCard_TierMeter_Configuration is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028C1570 (end 0x028C15C2, chained .pdata fragments)
 // Original VA: 0x00000001428C1570 | File offset: 0x028C0B70
 // Recovery: confirmed (TEXT("FortItemCard_TierMeter_Configuration") and Z_Construct_UScriptStruct_FFortItemCard_TierMeter_Configuration) | Matching: see analysis/functions-uht-staticstruct.json

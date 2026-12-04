@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FTransformCurve();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FAnimCurveBase();  // RVA 0x023C90C0
-struct alignas(8) FTransformCurve
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x470];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTransformCurve is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023C8460 (end 0x023C84B2, chained .pdata fragments)
 // Original VA: 0x00000001423C8460 | File offset: 0x023C7A60
 // Recovery: confirmed (TEXT("TransformCurve") and Z_Construct_UScriptStruct_FTransformCurve) | Matching: see analysis/functions-uht-staticstruct.json

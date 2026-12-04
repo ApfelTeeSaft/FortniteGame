@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FIOSBuildResourceFilePath();
 	UPackage* Z_Construct_UPackage__Script_IOSRuntimeSettings();  // RVA 0x0291FB10
-struct alignas(8) FIOSBuildResourceFilePath
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FIOSBuildResourceFilePath is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0291F9D0 (end 0x0291FA41, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014291F9D0 | File offset: 0x0291EFD0
 // Recovery: confirmed (TEXT("IOSBuildResourceFilePath") and Z_Construct_UScriptStruct_FIOSBuildResourceFilePath) | Matching: see analysis/functions-uht-staticstruct.json

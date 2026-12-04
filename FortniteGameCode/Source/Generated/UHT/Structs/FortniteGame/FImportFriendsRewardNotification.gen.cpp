@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FImportFriendsRewardNotification();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FImportFriendsRewardNotification
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FImportFriendsRewardNotification is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01030130 (end 0x01030182, chained .pdata fragments)
 // Original VA: 0x0000000141030130 | File offset: 0x0102F730
 // Recovery: confirmed (TEXT("ImportFriendsRewardNotification") and Z_Construct_UScriptStruct_FImportFriendsRewardNotification) | Matching: see analysis/functions-uht-staticstruct.json

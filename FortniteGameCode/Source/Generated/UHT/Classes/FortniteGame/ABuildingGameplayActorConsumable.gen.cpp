@@ -22,6 +22,16 @@ void ABuildingGameplayActorConsumable::execGetOnConsumeMontage(UObject* Context,
 	*(UAnimMontage**)Z_Param__Result=P_THIS->GetOnConsumeMontage();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00F6F4C0 (end 0x00F6F584)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execPrepareOnConsumeGameplayEffectSpec) | Matching: see analysis/functions-uht-exec.json
+void ABuildingGameplayActorConsumable::execPrepareOnConsumeGameplayEffectSpec(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FGameplayEffectSpecHandle,Z_Param_Out_SpecHandle);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->PrepareOnConsumeGameplayEffectSpec_Implementation(Z_Param_Out_SpecHandle);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(ABuildingGameplayActorConsumable, 588693375u)
 // Original dynamic initializer: RVA 0x000DAEB0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<ABuildingGameplayActorConsumable> AutoInitializeABuildingGameplayActorConsumable(TEXT("ABuildingGameplayActorConsumable"), sizeof(ABuildingGameplayActorConsumable), 588693375u);

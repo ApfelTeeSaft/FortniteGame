@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FInlineEditableTextBlockStyle();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();  // RVA 0x0145D1D0
-struct alignas(8) FInlineEditableTextBlockStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8F8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInlineEditableTextBlockStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B5F0 (end 0x0145B661, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B5F0 | File offset: 0x0145ABF0
 // Recovery: confirmed (TEXT("InlineEditableTextBlockStyle") and Z_Construct_UScriptStruct_FInlineEditableTextBlockStyle) | Matching: see analysis/functions-uht-staticstruct.json

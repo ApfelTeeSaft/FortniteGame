@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FProfileHttpRequest();
 	UPackage* Z_Construct_UPackage__Script_McpProfileSys();  // RVA 0x007AFA20
-struct alignas(16) FProfileHttpRequest
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x70];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FProfileHttpRequest is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007AF410 (end 0x007AF481, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407AF410 | File offset: 0x007AEA10
 // Recovery: confirmed (TEXT("ProfileHttpRequest") and Z_Construct_UScriptStruct_FProfileHttpRequest) | Matching: see analysis/functions-uht-staticstruct.json

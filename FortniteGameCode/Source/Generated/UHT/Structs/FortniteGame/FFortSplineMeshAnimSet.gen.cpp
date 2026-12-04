@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortSplineMeshAnimSet();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortSplineMeshAnimSet
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortSplineMeshAnimSet is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FDB330 (end 0x00FDB382, chained .pdata fragments)
 // Original VA: 0x0000000140FDB330 | File offset: 0x00FDA930
 // Recovery: confirmed (TEXT("FortSplineMeshAnimSet") and Z_Construct_UScriptStruct_FFortSplineMeshAnimSet) | Matching: see analysis/functions-uht-staticstruct.json

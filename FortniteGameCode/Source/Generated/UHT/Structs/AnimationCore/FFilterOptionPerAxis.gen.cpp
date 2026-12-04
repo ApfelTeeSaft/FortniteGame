@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFilterOptionPerAxis();
 	UPackage* Z_Construct_UPackage__Script_AnimationCore();  // RVA 0x01AD02A0
-struct alignas(1) FFilterOptionPerAxis
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x3];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFilterOptionPerAxis is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01ACFEC0 (end 0x01ACFF31, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141ACFEC0 | File offset: 0x01ACF4C0
 // Recovery: confirmed (TEXT("FilterOptionPerAxis") and Z_Construct_UScriptStruct_FFilterOptionPerAxis) | Matching: see analysis/functions-uht-staticstruct.json

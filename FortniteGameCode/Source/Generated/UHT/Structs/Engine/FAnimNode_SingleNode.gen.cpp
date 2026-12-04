@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_SingleNode();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_Base();  // RVA 0x023CF590
-struct alignas(8) FAnimNode_SingleNode
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNode_SingleNode is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023D5940 (end 0x023D5992, chained .pdata fragments)
 // Original VA: 0x00000001423D5940 | File offset: 0x023D4F40
 // Recovery: confirmed (TEXT("AnimNode_SingleNode") and Z_Construct_UScriptStruct_FAnimNode_SingleNode) | Matching: see analysis/functions-uht-staticstruct.json

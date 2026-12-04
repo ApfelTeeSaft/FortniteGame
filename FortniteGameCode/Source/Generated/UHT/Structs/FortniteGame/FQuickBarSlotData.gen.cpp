@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FQuickBarSlotData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FQuickBarSlotData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FQuickBarSlotData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0109D990 (end 0x0109D9E2, chained .pdata fragments)
 // Original VA: 0x000000014109D990 | File offset: 0x0109CF90
 // Recovery: confirmed (TEXT("QuickBarSlotData") and Z_Construct_UScriptStruct_FQuickBarSlotData) | Matching: see analysis/functions-uht-staticstruct.json

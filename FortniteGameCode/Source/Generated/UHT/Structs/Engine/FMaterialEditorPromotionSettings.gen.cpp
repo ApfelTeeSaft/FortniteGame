@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMaterialEditorPromotionSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FMaterialEditorPromotionSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMaterialEditorPromotionSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023DAD70 (end 0x023DADC2, chained .pdata fragments)
 // Original VA: 0x00000001423DAD70 | File offset: 0x023DA370
 // Recovery: confirmed (TEXT("MaterialEditorPromotionSettings") and Z_Construct_UScriptStruct_FMaterialEditorPromotionSettings) | Matching: see analysis/functions-uht-staticstruct.json

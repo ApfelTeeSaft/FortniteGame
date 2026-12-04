@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGenericStruct();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FGenericStruct
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGenericStruct is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02452BF0 (end 0x02452C42, chained .pdata fragments)
 // Original VA: 0x0000000142452BF0 | File offset: 0x024521F0
 // Recovery: confirmed (TEXT("GenericStruct") and Z_Construct_UScriptStruct_FGenericStruct) | Matching: see analysis/functions-uht-staticstruct.json

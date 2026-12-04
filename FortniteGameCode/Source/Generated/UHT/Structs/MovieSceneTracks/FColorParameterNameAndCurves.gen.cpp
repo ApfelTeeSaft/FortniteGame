@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FColorParameterNameAndCurves();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
-struct alignas(8) FColorParameterNameAndCurves
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1D0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FColorParameterNameAndCurves is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B504D0 (end 0x01B50541, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B504D0 | File offset: 0x01B4FAD0
 // Recovery: confirmed (TEXT("ColorParameterNameAndCurves") and Z_Construct_UScriptStruct_FColorParameterNameAndCurves) | Matching: see analysis/functions-uht-staticstruct.json

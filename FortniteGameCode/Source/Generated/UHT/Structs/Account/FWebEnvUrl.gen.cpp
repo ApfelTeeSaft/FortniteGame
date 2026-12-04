@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FWebEnvUrl();
 	UPackage* Z_Construct_UPackage__Script_Account();  // RVA 0x0267BBB0
-struct alignas(8) FWebEnvUrl
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FWebEnvUrl is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0267BA10 (end 0x0267BA81, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014267BA10 | File offset: 0x0267B010
 // Recovery: confirmed (TEXT("WebEnvUrl") and Z_Construct_UScriptStruct_FWebEnvUrl) | Matching: see analysis/functions-uht-staticstruct.json

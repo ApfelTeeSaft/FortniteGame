@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02921F00 (end 0x02921F60)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetLocalToTrackingTransform); calls the native accessor UARPlaneGeometry::GetLocalToTrackingTransform | Matching: see analysis/functions-uht-exec.json
+void UARPlaneGeometry::execGetLocalToTrackingTransform(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FTransform*)Z_Param__Result=P_THIS->GetLocalToTrackingTransform();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UARPlaneGeometry, 3306592616u)
 // Original dynamic initializer: RVA 0x00267BF0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UARPlaneGeometry> AutoInitializeUARPlaneGeometry(TEXT("UARPlaneGeometry"), sizeof(UARPlaneGeometry), 3306592616u);

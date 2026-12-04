@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FHomebaseBannerIconData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FHomebaseBannerIconData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FHomebaseBannerIconData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010065A0 (end 0x010065F2, chained .pdata fragments)
 // Original VA: 0x00000001410065A0 | File offset: 0x01005BA0
 // Recovery: confirmed (TEXT("HomebaseBannerIconData") and Z_Construct_UScriptStruct_FHomebaseBannerIconData) | Matching: see analysis/functions-uht-staticstruct.json

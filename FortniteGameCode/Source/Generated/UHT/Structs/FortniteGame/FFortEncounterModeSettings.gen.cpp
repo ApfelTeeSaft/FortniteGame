@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortEncounterModeSettings();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(1) FFortEncounterModeSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortEncounterModeSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010E9380 (end 0x010E93D2, chained .pdata fragments)
 // Original VA: 0x00000001410E9380 | File offset: 0x010E8980
 // Recovery: confirmed (TEXT("FortEncounterModeSettings") and Z_Construct_UScriptStruct_FFortEncounterModeSettings) | Matching: see analysis/functions-uht-staticstruct.json

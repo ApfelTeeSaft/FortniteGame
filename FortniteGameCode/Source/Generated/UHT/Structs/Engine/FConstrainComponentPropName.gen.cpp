@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FConstrainComponentPropName();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FConstrainComponentPropName
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FConstrainComponentPropName is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240AC60 (end 0x0240ACD1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240AC60 | File offset: 0x0240A260
 // Recovery: confirmed (TEXT("ConstrainComponentPropName") and Z_Construct_UScriptStruct_FConstrainComponentPropName) | Matching: see analysis/functions-uht-staticstruct.json

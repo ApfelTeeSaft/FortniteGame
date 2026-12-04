@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FExternalAccountServiceConfig();
 	UPackage* Z_Construct_UPackage__Script_Account();  // RVA 0x0267BBB0
-struct alignas(8) FExternalAccountServiceConfig
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FExternalAccountServiceConfig is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0267B810 (end 0x0267B881, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014267B810 | File offset: 0x0267AE10
 // Recovery: confirmed (TEXT("ExternalAccountServiceConfig") and Z_Construct_UScriptStruct_FExternalAccountServiceConfig) | Matching: see analysis/functions-uht-staticstruct.json

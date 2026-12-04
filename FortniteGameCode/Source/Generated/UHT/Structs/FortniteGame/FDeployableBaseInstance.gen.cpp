@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FDeployableBaseInstance();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializerItem();  // RVA 0x02496340
-struct alignas(8) FDeployableBaseInstance
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDeployableBaseInstance is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FCFC90 (end 0x00FCFCE2, chained .pdata fragments)
 // Original VA: 0x0000000140FCFC90 | File offset: 0x00FCF290
 // Recovery: confirmed (TEXT("DeployableBaseInstance") and Z_Construct_UScriptStruct_FDeployableBaseInstance) | Matching: see analysis/functions-uht-staticstruct.json

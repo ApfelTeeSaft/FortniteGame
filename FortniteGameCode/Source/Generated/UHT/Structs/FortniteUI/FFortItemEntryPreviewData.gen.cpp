@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortItemEntryPreviewData();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(4) FFortItemEntryPreviewData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortItemEntryPreviewData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028CF360 (end 0x028CF3B2, chained .pdata fragments)
 // Original VA: 0x00000001428CF360 | File offset: 0x028CE960
 // Recovery: confirmed (TEXT("FortItemEntryPreviewData") and Z_Construct_UScriptStruct_FFortItemEntryPreviewData) | Matching: see analysis/functions-uht-staticstruct.json

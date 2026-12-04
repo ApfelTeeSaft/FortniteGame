@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00F89E50 (end 0x00F89EFA)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execTriggerEvent) | Matching: see analysis/functions-uht-exec.json
+void AFortAIDirectorDataManager::execTriggerEvent(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FFortAIDirectorEvent,Z_Param_Out_TriggeredEvent);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->TriggerEvent(Z_Param_Out_TriggeredEvent);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(AFortAIDirectorDataManager, 2863850448u)
 // Original dynamic initializer: RVA 0x000E0DE0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<AFortAIDirectorDataManager> AutoInitializeAFortAIDirectorDataManager(TEXT("AFortAIDirectorDataManager"), sizeof(AFortAIDirectorDataManager), 2863850448u);

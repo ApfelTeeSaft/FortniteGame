@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FNamedInterface();
 	UPackage* Z_Construct_UPackage__Script_OnlineSubsystem();  // RVA 0x002FC750
-struct alignas(8) FNamedInterface
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FNamedInterface is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x002FC520 (end 0x002FC591, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001402FC520 | File offset: 0x002FBB20
 // Recovery: confirmed (TEXT("NamedInterface") and Z_Construct_UScriptStruct_FNamedInterface) | Matching: see analysis/functions-uht-staticstruct.json

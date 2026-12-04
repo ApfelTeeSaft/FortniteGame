@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
-struct alignas(8) FSlateWidgetStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSlateWidgetStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145BE70 (end 0x0145BEE1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145BE70 | File offset: 0x0145B470
 // Recovery: confirmed (TEXT("SlateWidgetStyle") and Z_Construct_UScriptStruct_FSlateWidgetStyle) | Matching: see analysis/functions-uht-staticstruct.json

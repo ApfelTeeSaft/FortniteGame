@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortStatEvent();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortStatEvent
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortStatEvent is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010B3040 (end 0x010B3092, chained .pdata fragments)
 // Original VA: 0x00000001410B3040 | File offset: 0x010B2640
 // Recovery: confirmed (TEXT("FortStatEvent") and Z_Construct_UScriptStruct_FFortStatEvent) | Matching: see analysis/functions-uht-staticstruct.json

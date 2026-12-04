@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortItemTransformFilterTabLabelInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FFortItemTransformFilterTabLabelInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortItemTransformFilterTabLabelInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02904640 (end 0x02904692, chained .pdata fragments)
 // Original VA: 0x0000000142904640 | File offset: 0x02903C40
 // Recovery: confirmed (TEXT("FortItemTransformFilterTabLabelInfo") and Z_Construct_UScriptStruct_FFortItemTransformFilterTabLabelInfo) | Matching: see analysis/functions-uht-staticstruct.json

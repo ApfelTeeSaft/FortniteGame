@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FParameterGroupData();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FParameterGroupData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FParameterGroupData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02478A20 (end 0x02478A72, chained .pdata fragments)
 // Original VA: 0x0000000142478A20 | File offset: 0x02478020
 // Recovery: confirmed (TEXT("ParameterGroupData") and Z_Construct_UScriptStruct_FParameterGroupData) | Matching: see analysis/functions-uht-staticstruct.json

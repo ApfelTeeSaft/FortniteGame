@@ -4,6 +4,18 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028A9FC0 (end 0x028AA0E7)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execRefreshRewardsUI) | Matching: see analysis/functions-uht-exec.json
+void UFortExpeditionRewardsWidget::execRefreshRewardsUI(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_OBJECT(UFortExpeditionItem,Z_Param_Expedition);
+	P_GET_UBOOL(Z_Param_bExpeditionSucceeded);
+	P_GET_TARRAY_REF(FFortItemInstanceQuantityPair,Z_Param_Out_Rewards);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->RefreshRewardsUI_Implementation(Z_Param_Expedition,Z_Param_bExpeditionSucceeded,Z_Param_Out_Rewards);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortExpeditionRewardsWidget, 438855713u)
 // Original dynamic initializer: RVA 0x00244B60 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortExpeditionRewardsWidget> AutoInitializeUFortExpeditionRewardsWidget(TEXT("UFortExpeditionRewardsWidget"), sizeof(UFortExpeditionRewardsWidget), 438855713u);

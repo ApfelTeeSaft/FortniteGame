@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028EFE50 (end 0x028EFED0)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execInit); calls the native accessor UFortRewardNotificationSubWidget::Init | Matching: see analysis/functions-uht-exec.json
+void UFortRewardNotificationSubWidget::execInit(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_OBJECT(UFortRewardNotificationWidget,Z_Param_MainWidget);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Init(Z_Param_MainWidget);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortRewardNotificationSubWidget, 1895406262u)
 // Original dynamic initializer: RVA 0x002586A0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortRewardNotificationSubWidget> AutoInitializeUFortRewardNotificationSubWidget(TEXT("UFortRewardNotificationSubWidget"), sizeof(UFortRewardNotificationSubWidget), 1895406262u);

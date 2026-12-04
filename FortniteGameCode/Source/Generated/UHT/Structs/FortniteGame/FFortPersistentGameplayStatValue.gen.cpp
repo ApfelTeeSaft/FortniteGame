@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortPersistentGameplayStatValue();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortPersistentGameplayStatValue
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortPersistentGameplayStatValue is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01065200 (end 0x01065252, chained .pdata fragments)
 // Original VA: 0x0000000141065200 | File offset: 0x01064800
 // Recovery: confirmed (TEXT("FortPersistentGameplayStatValue") and Z_Construct_UScriptStruct_FFortPersistentGameplayStatValue) | Matching: see analysis/functions-uht-staticstruct.json

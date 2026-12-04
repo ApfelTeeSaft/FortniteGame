@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FRBFParams();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
-struct alignas(4) FRBFParams
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRBFParams is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0DFC0 (end 0x01B0E031, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0DFC0 | File offset: 0x01B0D5C0
 // Recovery: confirmed (TEXT("RBFParams") and Z_Construct_UScriptStruct_FRBFParams) | Matching: see analysis/functions-uht-staticstruct.json

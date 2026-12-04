@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAlterationSlots();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(1) FFortAlterationSlots
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x2];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAlterationSlots is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01065080 (end 0x010650D2, chained .pdata fragments)
 // Original VA: 0x0000000141065080 | File offset: 0x01064680
 // Recovery: confirmed (TEXT("FortAlterationSlots") and Z_Construct_UScriptStruct_FFortAlterationSlots) | Matching: see analysis/functions-uht-staticstruct.json

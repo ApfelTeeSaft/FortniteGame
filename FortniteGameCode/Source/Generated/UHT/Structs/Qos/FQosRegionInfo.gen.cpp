@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FQosRegionInfo();
 	UPackage* Z_Construct_UPackage__Script_Qos();  // RVA 0x005A2270
-struct alignas(8) FQosRegionInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x78];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FQosRegionInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x005A1FC0 (end 0x005A2031, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001405A1FC0 | File offset: 0x005A15C0
 // Recovery: confirmed (TEXT("QosRegionInfo") and Z_Construct_UScriptStruct_FQosRegionInfo) | Matching: see analysis/functions-uht-staticstruct.json

@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00FEF920 (end 0x00FEF9B7)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execClient_InitiateEndOfDayRecap) | Matching: see analysis/functions-uht-exec.json
+void AFortGameState::execClient_InitiateEndOfDayRecap(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FEndOfDayRecap,Z_Param_EndOfDayRecap);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->Client_InitiateEndOfDayRecap_Implementation(Z_Param_EndOfDayRecap);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FEFF20 (end 0x00FEFF3F), leaf (no .pdata)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execOnRep_CurrentWUID) | Matching: see analysis/functions-uht-exec.json
 void AFortGameState::execOnRep_CurrentWUID(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

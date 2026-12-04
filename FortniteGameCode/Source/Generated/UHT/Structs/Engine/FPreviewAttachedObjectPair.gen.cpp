@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPreviewAttachedObjectPair();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FPreviewAttachedObjectPair
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPreviewAttachedObjectPair is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024B7BD0 (end 0x024B7C22, chained .pdata fragments)
 // Original VA: 0x00000001424B7BD0 | File offset: 0x024B71D0
 // Recovery: confirmed (TEXT("PreviewAttachedObjectPair") and Z_Construct_UScriptStruct_FPreviewAttachedObjectPair) | Matching: see analysis/functions-uht-staticstruct.json

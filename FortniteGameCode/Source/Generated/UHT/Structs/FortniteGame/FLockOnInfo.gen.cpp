@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLockOnInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FLockOnInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLockOnInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0106AC30 (end 0x0106AC82, chained .pdata fragments)
 // Original VA: 0x000000014106AC30 | File offset: 0x0106A230
 // Recovery: confirmed (TEXT("LockOnInfo") and Z_Construct_UScriptStruct_FLockOnInfo) | Matching: see analysis/functions-uht-staticstruct.json
