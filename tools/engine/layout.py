@@ -894,6 +894,61 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         3862: ("ee1daaececa8", Blank(3918)),
         4061: ("e99d1c2c2aa7", Blank(4067)),                           # the handle-based actions' update
     },
+    # Skinned and skeletal mesh components are 4.19's. USkinnedMeshComponent has no socket
+    # overrides: its records agree to MasterPoseComponent (0x690), and from PhysicsAssetOverride
+    # (ours 0x788, the reference 0x738) everything is 0x50 lower, the size of 4.20's
+    # TMap<FName, FName> SocketOverrideLookup; GetSocketBoneName (0x01F3E280) and GetSocketByName
+    # (0x01F3E330) call FindSocket(InSocketName) directly, and the image holds neither of 4.20's
+    # override warnings. USkeletalMeshComponent has neither the six cloth stiffness floats nor the
+    # five cloth bools after ClothBlendWeight (none is reflected; BodySetup follows ClothBlendWeight
+    # at 0x910, ours 0x980), nor ClothCollisionSources (ParallelClothTask follows ClothingInteractor
+    # at 0xAA8, ours 0xB28), and UpdateClothTransformImp (0x0228FB50) copies no collision sources.
+    "Runtime/Engine/Classes/Components/SkinnedMeshComponent.h": {
+        255: ("777c9c99c5d3", ""),                                     # SocketOverrideLookup
+        961: ("ea167b23dc2a", ""),                                     # the override API
+        962: ("6a383961b4fb", ""),
+        963: ("46fbfc8fd689", ""),
+    },
+    "Runtime/Engine/Private/Components/SkinnedMeshComponent.cpp": {
+        1655: ("f66fac59dcb2", ""),                                    # GetSocketByName
+        1656: ("bdcd1036f655", ""),
+        1662: ("ddb53a2d81f6", "\t\tSocket = SkeletalMesh->FindSocket(InSocketName);"),
+        1666: ("a04aa53f5de1", "\t\tUE_LOG(LogSkinnedMeshComp, Warning, TEXT(\"GetSocketByName(%s): No SkeletalMesh for "
+                               "Component(%s) Actor(%s)\"), *InSocketName.ToString(), *GetName(), *GetNameSafe(GetOuter()));"),
+        1667: ("5061ed956850", Blank(1675)),
+        1681: ("a236148fa860", Blank(1706)),                           # Add/RemoveSocketOverride(s)
+        1720: ("f66fac59dcb2", ""),                                    # GetSocketBoneName
+        1721: ("bdcd1036f655", ""),
+        1724: ("23ddc58498a7", "\tUSkeletalMeshSocket const* TmpSocket = SkeletalMesh->FindSocket(InSocketName);"),
+        1731: ("ee30f1159d6f", "\tif( GetBoneIndex(InSocketName) != INDEX_NONE )"),
+        1733: ("ecee6029b8ac", "\t\treturn InSocketName;"),
+    },
+    "Runtime/Engine/Classes/Components/SkeletalMeshComponent.h": {
+        559: ("5fd61f671e41", Blank(590)),                             # the stiffness floats and cloth bools
+        1127: ("6e04b929d09d", ""),                                    # ClothCollisionSources
+        1769: ("178364a7a945", ""),                                    # and its functions
+        1772: ("62849ee81629", ""),
+        1775: ("7d57ae99b54a", ""),
+        1779: ("8b20b23de466", ""),
+        1796: ("cc2207347823", ""),
+        1797: ("118507de1e4b", ""),
+        1798: ("2fd4e43e70ce", ""),
+        1812: ("a85746cb2ed8", ""),
+    },
+    "Runtime/Engine/Private/Components/SkeletalMeshComponent.cpp": {
+        197: ("2098d1272479", Blank(207)),                             # their initializers
+    },
+    "Runtime/Engine/Private/SkeletalMeshComponentPhysics.cpp": {
+        2389: ("2cbb15276044", Blank(2460)),                           # ExtractCollisionsForCloth
+        2497: ("39c2e4d86052", Blank(2513)),                           # CopyClothCollisionSources
+        2761: ("3156a74ad203", Blank(2802)),                           # Add/RemoveClothCollisionSource
+        2859: ("1fa53f7a1cf4", Blank(2862)),                           # UpdateClothTransformImp's copy
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/SkeletalMeshComponent.gen.cpp": {
+        3608: ("f09a75dc101b", Blank(3656)),                           # the eleven cloth records
+        4101: ("5b7bf1d50308", Blank(4197)),
+        4690: ("a16277a11c2f", Blank(4700)),
+    },
     GENERATED + "Build/Win64/UE4/Inc/Engine/BodyInstance.gen.cpp": {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
         549: ("61019771839b", Blank(559)),

@@ -2154,6 +2154,63 @@ now fails on a file named twice, or a line patched twice, in `PATCHES`.
   constructor are among the earlier batches' neighbour-decision losses listed in STATUS; later
   changes had made them exact again.
 
+### Seventeenth batch: 4.19's skinned and skeletal mesh components (2026-12-04)
+
+**Choosing it.** A fresh survey grouped by class put `USkeletalMeshComponent` first among named
+classes (139 near misses) and `USkinnedMeshComponent` further down (39), with members `0x50`,
+`0x70` and `0x80` earlier in the reference.
+
+**Measuring it.** The property-record comparison of the sixteenth batch, down the component
+chain:
+- `UPrimitiveComponent` differs only by a byte inside its flags (`bHasCustomNavigableGeometry`
+  `0x2AF` → `0x2AE`, the known streaming flag) and realigns before `BodyInstance` (`0x310`).
+  `UMeshComponent` agrees.
+- **`USkinnedMeshComponent`** agrees up to `MasterPoseComponent` (`0x690`). From
+  `PhysicsAssetOverride` (`0x738`, ours `0x788`) everything is `0x50` lower. In between, 4.20 has
+  one member of that size: `TMap<FName, FName> SocketOverrideLookup`. The near misses agree:
+  `ActiveMorphTargets`, right after it, is read at `0x710` by the reference and `0x760` by ours.
+  `GetSocketBoneName` (`0x01F3E280`) and `GetSocketByName` (`0x01F3E330`, found from its
+  warning) call `SkeletalMesh->FindSocket(InSocketName)` directly. The image holds the plain
+  warning but neither of 4.20's override warnings.
+- **`USkeletalMeshComponent`** is `0x50` lower up to `ClothBlendWeight` (`0x90C`). Its
+  `BodySetup` follows directly at `0x910` (ours `0x980`), and the reference reflects none of
+  the six cloth stiffness floats and five cloth bools that 4.20 declares in between (`0x1D`
+  bytes, `0x20` with padding). From `ParallelClothTask` (`0xAA8`, ours `0xB28`) it is `0x80`
+  lower: 4.20's `ClothCollisionSources` array follows `ClothingInteractor`, which agrees at
+  `0xAA0`. `UpdateClothTransformImp` (`0x0228FB50`, the one caller of both
+  `CopyClothCollisionsToChildren` and `ProcessClothCollisionWithEnvironment`) copies no
+  collision sources between them.
+
+**Modelled** (ENGINE_DIFFERENCES #39), through `layout.py`:
+- `USkinnedMeshComponent` loses `SocketOverrideLookup` and its three functions;
+  `GetSocketByName` and `GetSocketBoneName` look the socket up by its own name.
+- `USkeletalMeshComponent` loses the eleven cloth properties (with their constructor
+  initializers and UHT's records) and `ClothCollisionSources` with its add, remove, copy and
+  extract functions. Nothing outside these files used them.
+
+Before the full cycle, Engine compiled, and 138 of its earlier near misses equal the reference
+at their addresses apart from relocations (`USkeletalMeshComponent` 99,
+`USkinnedMeshComponent` 16, `ACharacter` 4, `UPoseableMeshComponent` 4, the skinned mesh
+objects). The near misses left in the two classes differ elsewhere: in members of the
+objects they reach (`0x148` → `0x140` in 9, `0x140` → `0x138` in 5, others) and in a few virtual
+calls one slot lower. Those classes are not measured yet.
+
+**Results.**
+- 58,631 exact (58,501 before), 130 more: 134 new (Engine 131, AnimGraphRuntime, MediaAssets
+  and Renderer 1 each) less 4 lost.
+- **The 134:** `USkeletalMeshComponent` 86, `USkinnedMeshComponent` 15, `UPrimitiveComponent`
+  4, `UAnimInstance` 2, `FBodyInstance` 2, and the bone, socket and parallel cloth helpers that
+  read the components.
+- `map.py` places 31,986 engine functions (31,826 before).
+- **Lost:** 4 functions became relocation-equivalent with unchanged bytes, through data
+  placement decided by layout neighbours, as in the sixteenth batch.
+  - `FAudioAsyncBatcher::GetAsyncPrereq`: the global `GBatchAudioAsyncBatchSize`. Its left
+    neighbour predicts it, but a now longer run on the right wins. `FAudioCommandFence::
+    BeginFence` calls `GetAsyncPrereq` and lost with it.
+  - The `TRenderResourcePool` destructor for index buffers (`0x01FC6340`): its vtable, which
+    no neighbour now predicts.
+  - `UWorld::StripPIEPrefixFromPackageName`: a string literal.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is
