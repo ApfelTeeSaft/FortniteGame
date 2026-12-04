@@ -2211,6 +2211,95 @@ calls one slot lower. Those classes are not measured yet.
     no neighbour now predicts.
   - `UWorld::StripPIEPrefixFromPackageName`: a string literal.
 
+### Eighteenth batch: 4.19's UEngine members (2026-12-04)
+
+**Choosing it.** A fresh survey after the seventeenth batch put `UEngine` third among named
+classes (59 near misses). Its shifts (`0x18`, `0x68`, `0xE0`, `0xF0`) also appear in about 120
+near misses of other classes, which read `GEngine`'s members: `GameViewport`, `XRSystem`,
+`StereoRenderingDevice`, `AudioDeviceManager` and the world list.
+
+**Measuring it.** The property-record comparison, then the members between the records:
+- **Seven properties are missing.** The reference reflects none of them, and the image does not
+  name them:
+  - `NavigationSystemConfigClassName`: `AvoidanceManagerClassName`'s record is at `0x198` (ours
+    `0x1B0`);
+  - `MaxES3PixelShaderAdditiveComplexityCount`: `MinLightMapDensity` is at `0x5F0` (ours
+    `0x60C`);
+  - the five timestep and timecode members, `CustomTimeStep` to `DefaultTimecodeFrameRate`:
+    `NumPawnsAllowedToBeSpawnedInAFrame` is at `0x76C` (ours `0x7D4`).
+
+  `EngineCustomTimeStep`, `TimecodeProvider`, `STAT_Timecode`, `RenderStatFPS`'s four
+  synchronization strings and `NavigationSystemConfig` are not in the image either. The records
+  stay `0x68` lower up to `SelectionHighlightIntensityBillboards` (`0x8C8`).
+- **`PreRenderDelegate`** (`0x70` bytes): `TickWorldTravel` (`0x02374920`) broadcasts
+  `TravelFailureEvent` at `0x8E0`, ours `0x9C0`. That is `0x78` more than the records before it,
+  the delegate plus its alignment; the two streaming-pause pointers in between are all that
+  remains.
+- **`EyeTrackingDevice`** (`0x10`):
+  - `ShutdownHMD` reads `ViewExtensions` `0xE0` lower than ours, and
+    `AddPerformanceDataConsumer` reads `ActivePerformanceDataConsumers` `0xF0` lower. The eye
+    tracker is the one 4.20 member of that size in between.
+  - The image names no eye tracker, and `UEngine`'s vtable already had no
+    `InitializeEyeTrackingDevice` slot (ENGINE_DIFFERENCES #18).
+  - `NetDriverDefinitions` and `NextWorldContextHandle` are reflected `0xF0` lower.
+- **`IDynamicResolutionState` has no `IsSupported`.**
+  - `EmitDynamicResolutionEvent` calls `SetEnabled`, `IsEnabled` and `ProcessEvent` one slot
+    lower than ours.
+  - `FDefaultDynamicResolutionState`'s vtable (`0x0379FBE8`) has 8 slots, each identified by its
+    body: the destructor, `ResetHistory` (enqueues on the proxy), `SetupMainViewFamily` (tests
+    `bIsEnabled` at `+0x10`), the approximation and upper-bound getters, `SetEnabled` (a byte
+    store), `IsEnabled` (a byte load) and `ProcessEvent`.
+
+**Modelled** (ENGINE_DIFFERENCES #40), through `layout.py`:
+- **`UEngine` loses the nine members** and UHT's seven records.
+  - `CustomTimeStep`, `TimecodeProvider` and `EyeTrackingDevice` stay as static declarations
+    without storage. UHT's generated header, which `layout.py` does not patch, names the first
+    two in its private-offset accessors. The EyeTracker module, which the reference does not
+    have but UBT still compiles, reads the third.
+  - After the build no Engine object refers to any of the three.
+- **Functions that exist only for these members go:** the timestep and timecode setters,
+  getters and initializers, `UpdateTimecode`, `InitializeEyeTrackingDevice`, and
+  `RenderStatTimecode` with its stat registration.
+- **Functions the reference has lose their uses:** `Init`, `PreExit`,
+  `UpdateTimeAndHandleMaxTickRate`, `InitializeObjectReferences`, `RenderStatFPS`, UGameEngine's
+  constructor and the four renderer broadcasts.
+- `UNavigationSystemConfig`'s default class stays empty: the class is not in the reference.
+  `GetMaxShaderComplexityCount` loses its ES3_1 case.
+- **`IsSupported` is non-virtual.** `GetDynamicResolutionCurrentStateInfos` still calls it,
+  undefined. Its reference form is not measured.
+
+Before the full cycle, Engine compiled, and 86 of its earlier near misses equal the reference
+at their addresses apart from relocations:
+- `UEngine` 40 of 59, `UGameEngine` 7, `UGameViewportClient` 4, `UStereoLayerFunctionLibrary` 3,
+  and single functions of 20 other classes.
+- `UEngine`'s other 19 differ in other classes' members (`0x108` → `0xF0` in four
+  local-player lookups, `0x118` → `0x100` in five net-driver functions, others) or outside
+  displacements.
+
+**Results.**
+- 58,729 exact (58,631 before), 98 more: 100 new less 2 lost.
+- **The 100:**
+  - Engine 79: `UEngine` 33, `UStereoLayerFunctionLibrary` 4, `FEngineService` and
+    `UGameViewportClient` 3 each, `UGameEngine`, `UKismetSystemLibrary`, `FAutoShow` and
+    `AWorldSettings` 2 each, eight free functions, and single functions of 18 other classes.
+  - HeadMountedDisplay 9, 8 of them `UHeadMountedDisplayFunctionLibrary`'s, which reads
+    `GEngine->XRSystem`.
+  - MediaAssets and UMG 3 each, OpenGLDrv 2, and Core, MoviePlayer, MovieSceneCapture and
+    Renderer 1 each.
+- 34 more functions are relocation-equivalent, 29 of them in Engine.
+- `map.py` places 32,095 engine functions (31,986 before).
+- **Lost:** `TShadowDepthVS<2,0,0,1>::ShouldCompilePermutation` (`0x01963EE0`) became
+  relocation-equivalent with unchanged bytes, and `FOnePassPointShadowDepthGS::
+  ShouldCompilePermutation` (`0x019649E0`), which calls it, lost with it.
+  - The unresolved relocations are the function's static-initialization guard and its
+    `CVarSupportAllShaderPermutations` static in `.bss`. The previous cycle placed them from
+    their neighbours (the longer run, on the left). This cycle records no decision for them.
+  - The compare's bulk passes ended in a two-pass cycle this time. It left four entries that
+    were exact in only one pass at their other result. The log does not name them, so whether
+    these two are among them is not confirmed.
+  - None of the batch's Renderer patches is in their unity unit (`ShaderBaseClasses.cpp` and
+    `ShadowDepthRendering.cpp`).
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

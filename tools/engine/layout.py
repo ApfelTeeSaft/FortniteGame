@@ -290,15 +290,52 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     },
     # UEngine: two virtuals after ShouldThrottleCPUUsage (a function testing globals, then an
     # empty one; every following slot up to GetSpriteCategoryIndex then holds the same trivial
-    # body as ours), and InitializeEyeTrackingDevice, HandleServerTravelCommand and
-    # HandleSayCommand are not virtual (InitializeHMDDevice is followed by RecordHMDAnalytics,
-    # HandleStreamMapCommand by HandleDisconnectCommand).
+    # body as ours), and HandleServerTravelCommand and HandleSayCommand are not virtual
+    # (HandleStreamMapCommand is followed by HandleDisconnectCommand). InitializeEyeTrackingDevice
+    # is not there at all (InitializeHMDDevice is followed by RecordHMDAnalytics, and the image
+    # names no eye tracker): with UEngine's members, further down.
+    # UEngine's members are 4.19's (records and functions, ENGINE_DIFFERENCES #40). No
+    # NavigationSystemConfigClassName (AvoidanceManagerClassName's record 0x198, ours 0x1B0), no
+    # MaxES3PixelShaderAdditiveComplexityCount (MinLightMapDensity 0x5F0, ours 0x60C), none of the
+    # timestep and timecode members CustomTimeStep..DefaultTimecodeFrameRate (NumPawnsAllowed-
+    # ToBeSpawnedInAFrame 0x76C, ours 0x7D4); the image names none of these seven, nor
+    # EngineCustomTimeStep, TimecodeProvider or STAT_Timecode. No PreRenderDelegate:
+    # TravelFailureEvent, which TickWorldTravel broadcasts, is at 0x8E0 (ours 0x9C0), 0x78 more
+    # than the records before it. No EyeTrackingDevice: ViewExtensions (ShutdownHMD) is 0xE0 lower
+    # than ours, ActivePerformanceDataConsumers (AddPerformanceDataConsumer) 0xF0, and nothing else
+    # of 0x10 lies between. CustomTimeStep, TimecodeProvider and EyeTrackingDevice stay as static
+    # declarations without storage: UHT's generated header (not patched) names the first two in
+    # its private-offset accessors, and the EyeTracker module, which the reference does not have,
+    # reads the third.
     "Runtime/Engine/Classes/Engine/Engine.h": {
+        742: ("6140add5f1d5", ""),                                     # NavigationSystemConfigClassName
+        743: ("f28bf72cf816", ""),
+        1098: ("da0c352a3d18", ""),                                    # MaxES3PixelShaderAdditiveComplexityCount
+        1099: ("0b398e1e41a5", ""),
+        1286: ("dcafb1e33af9", ""),                                    # CustomTimeStep
+        1287: ("e896ca23d20f", "\tstatic UEngineCustomTimeStep* CustomTimeStep;"),
+        1295: ("c8aef10acafb", ""),                                    # CustomTimeStepClassName
+        1296: ("507a611524b1", ""),
+        1300: ("dcafb1e33af9", ""),                                    # TimecodeProvider
+        1301: ("4029d1b7a609", "\tstatic UTimecodeProvider* TimecodeProvider;"),
+        1305: ("f9f53f1eeeeb", ""),                                    # TimecodeFrameRateClassName
+        1306: ("659e3faf431d", ""),
+        1312: ("71cda99a9334", ""),                                    # DefaultTimecodeFrameRate
+        1313: ("1870b37a254b", ""),
+        1568: ("6596f74e8552", ""),                                    # PreRenderDelegate
+        1569: ("3fc0327c15b6", ""),
+        1752: ("12958a47f8b1", "\tstatic TSharedPtr< class IEyeTracker, ESPMode::ThreadSafe > EyeTrackingDevice;"),
+        2016: ("440edf01451a", ""),                                    # Set/GetCustomTimeStep
+        2019: ("afe9fe51d590", ""),
+        2040: ("a752ce406a21", ""),                                    # UpdateTimecode
+        2047: ("83e734217cbc", ""),                                    # Set/GetTimecodeProvider
+        2050: ("f95eecee1f7b", ""),
         2076: ("583dd3c7e3c9", (2076, "virtual void FNLayout_AfterShouldThrottleCPUUsage1() {} "
                                      "virtual void FNLayout_AfterShouldThrottleCPUUsage2() {}")),
-        2598: ("b61b5685a270", DEVIRTUALIZE),
+        2598: ("b61b5685a270", ""),                                    # InitializeEyeTrackingDevice
         2790: ("bb4de198c1f4", DEVIRTUALIZE),
         2793: ("aeadfb0317b3", DEVIRTUALIZE),
+        3294: ("94e4fe80d3a7", ""),                                    # RenderStatTimecode
     },
     # ANavigationData: ProjectPoint is a virtual of the class itself, after
     # GetRandomPointInNavigableRadius (the reference's slot holds ARecastNavMesh::ProjectPoint:
@@ -953,6 +990,75 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         243: ("b5a0926afffc", Blank(247)),                             # bInterpolateWhenSubStepping's record
         549: ("61019771839b", Blank(559)),
         883: ("a4ecf305a195", ""),
+    },
+    # UEngine's 4.19 members (Engine.h's entry above): the code of the members it lacks. The
+    # functions that exist only for them go (Set/GetCustomTimeStep, Set/GetTimecodeProvider,
+    # UpdateTimecode, InitializeTimecodeProvider/CustomTimeStep, InitializeEyeTrackingDevice and
+    # RenderStatTimecode with its STAT_Timecode registration); Init, PreExit,
+    # UpdateTimeAndHandleMaxTickRate, InitializeObjectReferences, RenderStatFPS and UGameEngine's
+    # constructor lose their uses (the image has none of RenderStatFPS's "%s : Synchronized"
+    # strings), and so do the four renderers' PreRender broadcasts. UNavigationSystemConfig, which
+    # read NavigationSystemConfigClassName, is not in the reference (its name is not in the
+    # image); its default class stays empty.
+    "Runtime/Engine/Private/UnrealEngine.cpp": {
+        1278: ("4d460d03e629", ""),                                    # InitializeEyeTrackingDevice();
+        1474: ("d5952fc4f9b2", ""),                                    # STAT_Timecode
+        1573: ("d12678d7cd6a", ""),                                    # PreExit's SetTimecodeProvider(nullptr)
+        1574: ("32c0a79b2c74", ""),                                    # and SetCustomTimeStep(nullptr)
+        1710: ("1080b121d785", Blank(1718)),                           # the CustomTimeStep update
+        1920: ("699fb812260f", ""),                                    # UpdateTimecode();
+        1923: ("e35f64dfd316", Blank(1992)),                           # Set*, UpdateTimecode
+        2097: ("9dc2d3ec2e22", Blank(2135)),                           # Initialize{TimecodeProvider,CustomTimeStep}
+        2321: ("e5de86d16fc5", ""),
+        2322: ("3efd437fa99d", ""),
+        2899: ("345d3f2a972c", Blank(2991)),                           # InitializeEyeTrackingDevice
+        13965: ("d55e719eb6a9", Blank(13989)),                         # RenderStatFPS's CustomTimeStep state
+        15711: ("9e9ff4685e85", Blank(15749)),                         # RenderStatTimecode
+    },
+    "Runtime/Engine/Private/GameEngine.cpp": {
+        698: ("a0eec35f7096", ""),                                     # DefaultTimecodeFrameRate
+    },
+    "Runtime/Engine/Private/AI/NavigationSystemConfig.cpp": {
+        21: ("38d05d86a776", Blank(25)),
+    },
+    "Runtime/Renderer/Private/PostProcess/PostProcessVisualizeComplexity.cpp": {
+        30: ("b1447f545edb", Blank(32)),                               # the ES3_1 count
+    },
+    "Runtime/Renderer/Private/DeferredShadingRenderer.cpp": {
+        725: ("424723eda9c6", ""),                                     # GetPreRenderDelegate().Broadcast()
+        761: ("424723eda9c6", ""),
+    },
+    "Runtime/Renderer/Private/MobileShadingRenderer.cpp": {
+        196: ("424723eda9c6", ""),
+    },
+    "Runtime/Renderer/Private/SceneHitProxyRendering.cpp": {
+        461: ("424723eda9c6", ""),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/Engine.gen.cpp": {
+        1972: ("c400365fba16", Blank(1991)),                           # the seven records
+        2182: ("e9156078dc50", Blank(2185)),
+        2561: ("9207c52a4709", Blank(2564)),
+        3135: ("514bdf8bd214", Blank(3176)),
+        3539: ("29e0bb7aa40c", Blank(3544)),
+        4206: ("56e7c304287e", Blank(4213)),
+        4463: ("e75d52ceea89", ""),
+        4464: ("33e94f23bcb1", ""),
+        4465: ("16a7c30085e7", ""),
+        4466: ("d7d282bc99b0", ""),
+        4467: ("6513c8f09e1a", ""),
+        4519: ("6de15b15452c", ""),
+        4622: ("889919d74414", ""),
+    },
+    # IDynamicResolutionState has no IsSupported: FDefaultDynamicResolutionState's vtable
+    # (0x0379FBE8) has 8 slots, the destructor, ResetHistory (enqueues on the proxy),
+    # SetupMainViewFamily (tests bIsEnabled at +0x10), the two fraction getters, SetEnabled,
+    # IsEnabled and ProcessEvent, and UEngine::EmitDynamicResolutionEvent calls the last three at
+    # 0x28, 0x30 and 0x38 (ours 0x30, 0x38 and 0x40).
+    "Runtime/Engine/Public/DynamicResolutionState.h": {
+        43: ("86a07f651dc3", NONVIRTUAL),
+    },
+    "Runtime/Engine/Private/DynamicResolution.cpp": {
+        789: ("0dc7561b4370", NONVIRTUAL),
     },
 }
 
