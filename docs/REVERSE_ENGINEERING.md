@@ -2300,6 +2300,101 @@ at their addresses apart from relocations:
   - None of the batch's Renderer patches is in their unity unit (`ShaderBaseClasses.cpp` and
     `ShadowDepthRendering.cpp`).
 
+### Nineteenth batch: 4.20's animation asset interfaces and root flag (2026-12-04)
+
+**Choosing it.** In a fresh survey after the eighteenth batch, the two animation-compression
+codecs `AEFConstantKeyLerp` and `AEFVariableKeyLerp` had 42 near misses each, all reading
+`UAnimSequence` members 8 lower than ours (`0x90` → `0x88`, `0xA8` → `0xA0`, `0x170` → `0x168`).
+The property-record comparison put the shift at the top of `UAnimationAsset`: `Skeleton` is at
+`0x30` in the reference, ours `0x38`. `UAnimationAsset` begins with two interface vtable
+pointers, `IInterface_AssetUserData` and 4.20's `IInterface_PreviewMeshProvider`.
+
+**Measuring it.**
+- **The image has no `Interface_PreviewMeshProvider` name.** `Interface_AssetUserData`,
+  `Interface_CollisionDataProvider` and `NodeMappingProviderInterface` are there.
+- **The reference's own class records list the interfaces.** Each class's exact
+  `Z_Construct_UClass_*` function loads its `FClassParams`, which ends with the implemented
+  interfaces and their vtable offsets:
+
+  | Class | Ours | Reference |
+  |---|---|---|
+  | `UPhysicsAsset`, `UAnimBlueprint` | preview mesh | none |
+  | `UAnimationAsset`, `USkeleton` | asset user data, preview mesh | asset user data at `0x28` |
+  | `USkeletalMesh` | collision provider, asset user data, node mapping | the first two, at `0x28` and `0x30` |
+  | `URig` | node mapping | none |
+
+  `USkeletalMesh`'s constructor stores two secondary vtables (`0x03857CD8` and `0x03857D08`,
+  six slots each, with destructor thunks 12 bytes apart). Ours add a third, of three slots.
+- **Every reflected member of the seven classes is 8 lower** from the first:
+  `UAnimationAsset::Skeleton` `0x30`, `USkeleton::BoneTree` `0x30`,
+  `UPhysicsAsset::BoundsBodies` `0x28`, `UAnimBlueprint::TargetSkeleton` `0x198`,
+  `USkeletalMesh::Skeleton` `0x40`, `URig::TransformBases` `0x28`. `UAnimSequenceBase` and
+  `UAnimSequence` follow `UAnimationAsset`.
+- **`FReferenceSkeleton` has no `bOnlyOneRootAllowed`.** `USkeleton`'s records are `0x10` lower
+  from `VirtualBoneGuid` (`0x160`), right after `ReferenceSkeleton`, and `USkeletalMesh`'s from
+  `ClothingAssets` (`0x278`), after `RefSkeleton`. The flag, added in 4.20 for ControlRig,
+  costs 8 bytes with its padding. Nothing else in the build constructs the struct with an
+  argument, and the two checks it guards compile to nothing in shipping.
+
+**Modelled** (ENGINE_DIFFERENCES #41), through `layout.py`:
+- **The five classes drop the interfaces**, and UHT's interface records go with them.
+- **The overrides become plain functions.** Their shipping bodies return `nullptr` or do
+  nothing, and only editor code calls them through the interfaces.
+- **Three classes are left with no interface:** `UPhysicsAsset`, `UAnimBlueprint` and `URig`.
+  - UHT's generated header gives each a `_getUObject() const override`, which no longer
+    overrides anything. `layout.py` does not patch generated headers.
+  - Instead, each header redefines the class's INCLASS macro without that line. The
+    `#undef` and `#define` go on blank lines between the generated header's include and the
+    class, so no line moves.
+- **`FReferenceSkeleton` loses the flag and its constructor.**
+- The interface class `UInterface_PreviewMeshProvider` itself is still compiled.
+
+Before the full cycle, Engine compiled, and no Engine object holds the removed secondary vtables
+or `_getUObject` overrides. 277 of Engine's earlier near misses equal the reference at their
+addresses apart from relocations:
+- `AEFConstantKeyLerp` and `AEFVariableKeyLerp` 42 each;
+- `USkeletalMeshComponent` 21, `USkeleton` 18, `USkinnedMeshComponent` 16, `UAnimSequence` 16,
+  `UAnimMontage` 15 and `USkeletalMesh` 13;
+- the rest in other animation, mesh and physics-asset classes and their helpers.
+
+**Results.**
+- 59,034 exact (58,729 before), 305 more: 308 new less 3 lost. 41 of the 308 were
+  relocation-equivalent before.
+- **The 308:**
+  - Engine 302:
+    - the codecs `AEFVariableKeyLerp` 40 and `AEFConstantKeyLerp` 38, their shared bases 6
+      each, and `AEFPerTrackCompressionCodec` 10;
+    - `USkinnedMeshComponent` 28, `USkeletalMeshComponent` 18, `USkeleton` 17,
+      `UAnimSequence` 16, `USkeletalMesh` 13, `UAnimMontage` 9, `UBlendSpaceBase` 8,
+      `FAnimMontageInstance` 7, `UPhysicsAsset` and `UPoseableMeshComponent` 5 each;
+    - 10 deleting destructors of the changed classes and their subclasses, 7 free functions
+      (`operator<<` for `FReferenceSkeleton` among them), and the rest in other animation,
+      mesh and physics classes.
+  - AnimGraphRuntime and Renderer 2 each, AnimationCore and ClothingSystemRuntime 1 each.
+- 90 more functions are relocation-equivalent, 86 of them in Engine.
+  `UAnimMontage::ExtractRootMotionFromTrackRange` is newly `partial`: its masked bytes match,
+  and one field resolves to an address the reference does not hold.
+- `map.py` places 32,453 engine functions (32,095 before).
+- **Lost:** three functions, each with unchanged bytes and one data relocation that its
+  neighbours now place wrongly.
+  - In each case the data order of the function's object changed around the symbol. All
+    three units include the batch's headers (`/showIncludes`).
+  - `FStaticallyLinkedModuleRegistrant<FMediaAssetsModule>::InitializeModule`
+    (`0x025DA000`):
+    - The module's vtables are placed from the `MEDIA` string after them. That string was
+      `0x50` bytes after the first vtable, and is now `0xD0` after.
+    - In between, our object now emits two delegate-instance vtables for
+      `IModuleInterface*()` (`0x80` bytes). Every module's registrant instantiates them, and
+      the reference does not have them there.
+  - `FSimpleElementColorChannelMaskPS`'s constructor (`0x022744E0`): its vtable was placed
+    from the `SRGB_INPUT_TEXTURE` string just before it. That string is now `0x98` bytes
+    after it, and the nearest neighbours before it are vtables shared with other objects.
+  - `TOpenGLTexture<FOpenGLBaseTexture2D>::CloneViaCopyImage` (`0x019FF870`):
+    - `FOpenGLBase::bAmdWorkaround` in `.bss` is now directly before
+      `FOpenGLProgramBinaryCache::CachePtr`.
+    - The reference has that pointer `0x3BC` bytes before the flag. The nearer-side rule
+      takes the pointer's prediction.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

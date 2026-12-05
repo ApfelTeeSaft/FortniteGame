@@ -1060,6 +1060,106 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     "Runtime/Engine/Private/DynamicResolution.cpp": {
         789: ("0dc7561b4370", NONVIRTUAL),
     },
+    # 4.20's IInterface_PreviewMeshProvider is not in the reference (no Interface_PreviewMeshProvider
+    # name), and no class implements INodeMappingProviderInterface. The reference's own UHT class
+    # records (exact Z_Construct_UClass_* functions, their FClassParams) list the interfaces:
+    # UPhysicsAsset, UAnimBlueprint and URig none, UAnimationAsset and USkeleton
+    # IInterface_AssetUserData at 0x28, USkeletalMesh the collision provider at 0x28 and
+    # IInterface_AssetUserData at 0x30. USkeletalMesh's constructor stores two secondary vtables
+    # (0x03857CD8 and 0x03857D08, six slots each). Every reflected member of the seven classes is
+    # 8 lower than ours. The overrides become plain functions (their shipping bodies are trivial;
+    # only editor code calls them through the interfaces). A class left with no interface would get
+    # UHT's `_getUObject() const override` from its generated header: its INCLASS macro is
+    # redefined without it, on blank lines between that header's include and the class.
+    "Runtime/Engine/Classes/Animation/AnimationAsset.h": {
+        765: ("a77b7dc7814f", "class UAnimationAsset : public UObject, public IInterface_AssetUserData"),
+        861: ("c32715642a16", DEVIRTUALIZE),                       # SetPreviewMesh
+        862: ("23c857753aaa", DEVIRTUALIZE),                       # GetPreviewMesh(bool)
+        863: ("9fe474ed3f2a", DEVIRTUALIZE),                       # GetPreviewMesh() const
+    },
+    "Runtime/Engine/Classes/Animation/Skeleton.h": {
+        275: ("7fe7eb6cddf2", "class USkeleton : public UObject, public IInterface_AssetUserData"),
+        538: ("23c857753aaa", DEVIRTUALIZE),
+        539: ("9fe474ed3f2a", DEVIRTUALIZE),
+        540: ("5daa9c8089a5", DEVIRTUALIZE),
+    },
+    "Runtime/Engine/Classes/PhysicsEngine/PhysicsAsset.h": {
+        14: ("da39a3ee5e6b", "#undef Engine_Source_Runtime_Engine_Classes_PhysicsEngine_PhysicsAsset_h_31_INCLASS"),
+        17: ("da39a3ee5e6b", "#define Engine_Source_Runtime_Engine_Classes_PhysicsEngine_PhysicsAsset_h_31_INCLASS "
+             "private: static void StaticRegisterNativesUPhysicsAsset(); "
+             "friend struct Z_Construct_UClass_UPhysicsAsset_Statics; public: "
+             "DECLARE_CLASS(UPhysicsAsset, UObject, COMPILED_IN_FLAGS(0), CASTCLASS_None, "
+             "TEXT(\"/Script/Engine\"), ENGINE_API) DECLARE_SERIALIZER(UPhysicsAsset) "
+             "Engine_Source_Runtime_Engine_Classes_PhysicsEngine_PhysicsAsset_h_31_ARCHIVESERIALIZER"),
+        29: ("5d4f8766821d", "class UPhysicsAsset : public UObject"),
+        197: ("3ab0d3cb548c", DEVIRTUALIZE),
+        198: ("cab4a96910f1", DEVIRTUALIZE),
+    },
+    "Runtime/Engine/Classes/Animation/AnimBlueprint.h": {
+        11: ("da39a3ee5e6b", "#undef Engine_Source_Runtime_Engine_Classes_Animation_AnimBlueprint_h_66_INCLASS"),
+        15: ("da39a3ee5e6b", "#define Engine_Source_Runtime_Engine_Classes_Animation_AnimBlueprint_h_66_INCLASS "
+             "private: static void StaticRegisterNativesUAnimBlueprint(); "
+             "friend struct Z_Construct_UClass_UAnimBlueprint_Statics; public: "
+             "DECLARE_CLASS(UAnimBlueprint, UBlueprint, COMPILED_IN_FLAGS(0 | CLASS_Config), CASTCLASS_None, "
+             "TEXT(\"/Script/Engine\"), NO_API) DECLARE_SERIALIZER(UAnimBlueprint) "
+             "Engine_Source_Runtime_Engine_Classes_Animation_AnimBlueprint_h_66_ARCHIVESERIALIZER"),
+        64: ("ca4004844583", "class ENGINE_API UAnimBlueprint : public UBlueprint"),
+        158: ("c32715642a16", DEVIRTUALIZE),
+        159: ("23c857753aaa", DEVIRTUALIZE),
+        160: ("9fe474ed3f2a", DEVIRTUALIZE),
+    },
+    "Runtime/Engine/Classes/Engine/SkeletalMesh.h": {
+        383: ("8ec863f34f81", "class ENGINE_API USkeletalMesh : public UObject, "
+              "public IInterface_CollisionDataProvider, public IInterface_AssetUserData"),
+        1047: ("e7ba11582ba1", DEVIRTUALIZE),                      # GetMappableNodeData
+    },
+    "Runtime/Engine/Classes/Animation/Rig.h": {
+        20: ("da39a3ee5e6b", "#undef Engine_Source_Runtime_Engine_Classes_Animation_Rig_h_148_INCLASS"),
+        23: ("da39a3ee5e6b", "#define Engine_Source_Runtime_Engine_Classes_Animation_Rig_h_148_INCLASS "
+             "private: static void StaticRegisterNativesURig(); "
+             "friend struct Z_Construct_UClass_URig_Statics; public: "
+             "DECLARE_CLASS(URig, UObject, COMPILED_IN_FLAGS(0), CASTCLASS_None, "
+             "TEXT(\"/Script/Engine\"), ENGINE_API) DECLARE_SERIALIZER(URig) "
+             "Engine_Source_Runtime_Engine_Classes_Animation_Rig_h_148_ARCHIVESERIALIZER"),
+        146: ("662f70384993", "class URig : public UObject"),
+        220: ("38001e8a4609", DEVIRTUALIZE),                       # GetMappableNodeData
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/AnimationAsset.gen.cpp": {
+        933: ("54e997d8f76d", ""),                                     # the preview-mesh interface
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/Skeleton.gen.cpp": {
+        1119: ("46e1162e316c", ""),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/SkeletalMesh.gen.cpp": {
+        2321: ("69b02b35b1a4", ""),                                    # the node-mapping interface
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/PhysicsAsset.gen.cpp": {
+        210: ("3632424c7ef7", ""),
+        383: ("d8857f0be223", Blank(385)),
+        397: ("fa72fa7e7b16", "\t\tnullptr, 0,"),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/AnimBlueprint.gen.cpp": {
+        258: ("3632424c7ef7", ""),
+        353: ("8adfdf3c2865", Blank(355)),
+        367: ("fa72fa7e7b16", "\t\tnullptr, 0,"),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/Rig.gen.cpp": {
+        566: ("3632424c7ef7", ""),
+        607: ("e59658f1c0bf", Blank(609)),
+        621: ("fa72fa7e7b16", "\t\tnullptr, 0,"),
+    },
+    # FReferenceSkeleton has no bOnlyOneRootAllowed (4.20, for ControlRig) or the constructor that
+    # sets it: USkeleton's VirtualBoneGuid and later records and USkeletalMesh's ClothingAssets and
+    # later are 8 lower again, after ReferenceSkeleton and RefSkeleton. The two checks it guarded
+    # compile to nothing in shipping.
+    "Runtime/Engine/Public/ReferenceSkeleton.h": {
+        99: ("bf55aa86faa8", ""),
+        100: ("573159baae9b", ""),
+        101: ("bf21a9e8fbc5", ""),
+        130: ("10302a3076e8", ""),
+        171: ("438cf9016e5c", "\t\tcheckSlow("),
+        201: ("305ae31190a6", "\t\tcheck("),
+    },
 }
 
 

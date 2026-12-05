@@ -9,31 +9,31 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
 | Decrypted reference | Owner-supplied PE dump, SHA-256 `c81fe58a…2f97370`, local only. After un-rebasing all 788,029 DIR64 sites it is byte-identical to the original over 23.5 MB of linker-produced plaintext. Prologues verify for 157,439 of 157,632 primary functions with unwind codes (99.88 %). See `analysis/decrypted-reference.json` |
 | Compiler evidence | Rich header: Utc1900 C/C++ build 24215, Linker 14.00.24215, no LTCG product ids. The local v140 `cl.exe` is 19.00.24215.1 and its objects carry `@comp.id` prodid 261, build 24215 |
 | VS2019 solution | `FortniteGameCode.sln` `ClientShipping\|x64` (toolset v140) builds with 0 errors and 0 warnings |
-| Exact functions | **58,729 / 157,719** primary `.pdata` functions (37.24 %, 7,875,790 bytes):
+| Exact functions | **59,034 / 157,719** primary `.pdata` functions (37.43 %, 8,035,275 bytes):
 - 2 matching on-disk plaintext (SEH filter funclets);
-- 188 hand-reconstructed functions matching the decrypted image;
+- 190 hand-reconstructed functions matching the decrypted image;
 - 53 generated GameplayAbilities attribute getters (`tools/codegen/attribute_getters.py`);
-- 21,485 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
+- 21,790 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
   `docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction", "Engine line numbers" and
   "Engine class layouts");
-- 36,992 generated UHT functions:
-  - classes: 11,095 UFunction creators, 3,283 `Z_Construct_UClass_*`, 2,796 `GetPrivateStaticClass`,
-    1,180 `StaticRegisterNatives*`, 3,277 `FCompiledInDefer` initializers and 1,322 exec thunks
-    (1,114 of virtual natives, 208 of native accessors);
+- 36,999 generated UHT functions:
+  - classes: 11,095 UFunction creators, 3,283 `Z_Construct_UClass_*`, 2,799 `GetPrivateStaticClass`,
+    1,180 `StaticRegisterNatives*`, 3,280 `FCompiledInDefer` initializers and 1,323 exec thunks
+    (1,115 of virtual natives, 208 of native accessors);
   - packages: 626 package-scope delegate creators and 71 `Z_Construct_UPackage_*`;
   - USTRUCTs: 2,104 `Z_Construct_UScriptStruct_*`, 2,058 `StaticStruct`, 1,782 `NewStructOps`,
     2,101 `StaticRegisterNatives` and 2,106 `FCompiledInDeferStruct` initializers;
   - UENUMs: 1,088 `Z_Construct_UEnum_*`, 1,016 `<Enum>_StaticEnum` and 1,087 `FCompiledInDeferEnum` initializers.
 
 Generated code is compiled in 224 unity units in the reference's recovered source order (`docs/REVERSE_ENGINEERING.md`, "Module layout model"). Every relocation is resolved from independent or leave-one-out evidence. Also exact, outside the denominator: 1,216 `StaticClass` thunks, 3,174 `AutoInitialize` initializers, 212 leaf exec thunks, 208 native accessors, 182 vector-constant initializers, `FCommandLine::IsInitialized`, 50 hand-written leaves without `.pdata` (Kismet math, Core date, colour and string helpers, `FmodReportError`) and 41 dynamic initializers of the Kismet and UnrealMath units |
-| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 70,034 reconstructed and compiled; 58,729 exact; 11,305 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
-| Relocation-equivalent | 11,014 in the denominator, mostly:
-- 10,325 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
+| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 70,392 reconstructed and compiled; 59,034 exact; 11,358 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
+| Relocation-equivalent | 11,066 in the denominator, mostly:
+- 10,377 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
 - 487 `GetPrivateStaticClass` bodies, 453 of them waiting only on `InternalConstructor<C>`;
 - 25 registrars and `StaticStruct`s waiting on string-literal copies;
 - statics next to items not modelled yet.
 
-278 are `partial`: 272 engine functions whose masked bytes match but one field resolves, by
+292 are `partial`: 286 engine functions whose masked bytes match but one field resolves, by
 evidence, to an address the reference does not hold; one enum registration initializer (shared literal copy), three exec thunks
 whose virtual natives were misidentified (inlined natives; see `docs/REVERSE_ENGINEERING.md`, "Exec
 thunk parameters"), `MinimumAreaRectangle` (8 bytes of protector-written alignment padding) and
@@ -70,7 +70,7 @@ Work follows `CLAUDE.md`'s adaptive workflow:
 - `tools/matching/regressions.py` gates each commit.
 
 Largest queue groups (2026-11-24):
-- Engine (bulk, `tools/engine/`): 10,325 relocation-equivalent engine functions; 32,701 compiled
+- Engine (bulk, `tools/engine/`): 10,377 relocation-equivalent engine functions; 32,701 compiled
   functions match several reference functions and 93,543 none (per-module symbol counts). Systematic
   fixes next (`docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction"): the internal fork's
   remaining class layouts. Modelled ("Engine class layouts"): the vtables of `UObject`,
@@ -85,7 +85,8 @@ Largest queue groups (2026-11-24):
   `USkinnedMeshComponent` without socket overrides and `USkeletalMeshComponent` without 4.20's
   cloth properties and collision sources; `UEngine` without 4.19's absent members (timestep,
   timecode, eye tracker, pre-render delegate) and `IDynamicResolutionState` without
-  `IsSupported`; seven post-process pass inputs; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
+  `IsSupported`; the animation assets without 4.20's preview mesh and node mapping
+  interfaces, and `FReferenceSkeleton` without `bOnlyOneRootAllowed`; seven post-process pass inputs; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
   28 shader platforms (no Lumin), and native delegates' inline storage (a target setting).
   Measured but not modelled: `UMaterialInterface`'s vtable,
   `UPrimitiveComponent`'s streaming flags (one bit fewer), `UPhysicsSettings` (4.19's
@@ -135,7 +136,7 @@ Largest queue groups (2026-11-24):
   - a lambda in `PrimitiveDrawingUtils.cpp` and its delegate's `ExecuteIfSafe`: a newly observed
     delegate vtable outvotes its string literal's neighbour.
 
-  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" to "Eighteenth batch". Identical-COMDAT
+  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" to "Nineteenth batch". Identical-COMDAT
   folding and discarded COMDAT copies are not in the layout model (a first-definer rule was tried; it cost
   more than it gave). Then the build root
   `D:\Build\++FN25\Sync\` for `__FILE__` literals (with a fix for what it does to data layout
@@ -171,6 +172,17 @@ Largest queue groups (2026-11-24):
   registration objects and header statics, in MSVC's own order.
 - 22 units hold several `TClassCompiledInDefer` runs while their literals interleave. These
   are single objects whose data comes in batches; that is not modelled.
+
+Done (2026-12-05):
+- 4.20's animation asset interfaces and root flag (`tools/engine/layout.py`; ENGINE_DIFFERENCES
+  #41): `UAnimationAsset`, `USkeleton`, `UPhysicsAsset` and `UAnimBlueprint` without
+  `IInterface_PreviewMeshProvider`, `USkeletalMesh` and `URig` without
+  `INodeMappingProviderInterface` (from the reference's class records), and
+  `FReferenceSkeleton` without `bOnlyOneRootAllowed`. 32,453 engine functions placed (32,095
+  before), 308 more exact (the two key-lerp codecs 78, `USkinnedMeshComponent` 28,
+  `USkeletalMeshComponent` 18, `USkeleton` 17, `UAnimSequence` 16). 3 lost with unchanged
+  bytes: one data relocation each, whose neighbours in our objects now lie in a different
+  order (REVERSE_ENGINEERING, "Nineteenth batch").
 
 Done (2026-12-04):
 - 4.19's `UEngine` members (`tools/engine/layout.py`; ENGINE_DIFFERENCES #40): no navigation
