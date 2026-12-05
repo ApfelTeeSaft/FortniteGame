@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFontRenderInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FFontRenderInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFontRenderInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240AFE0 (end 0x0240B051, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240AFE0 | File offset: 0x0240A5E0
 // Recovery: confirmed (TEXT("FontRenderInfo") and Z_Construct_UScriptStruct_FFontRenderInfo) | Matching: see analysis/functions-uht-staticstruct.json

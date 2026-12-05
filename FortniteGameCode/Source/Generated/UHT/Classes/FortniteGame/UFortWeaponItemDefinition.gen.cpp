@@ -49,6 +49,15 @@ void UFortWeaponItemDefinition::execGetTriggerType(UObject* Context, FFrame& Sta
 	*(TEnumAsByte<EFortWeaponTriggerType::Type>*)Z_Param__Result=P_THIS->GetTriggerType();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010DA070 (end 0x010DA0A4)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetWeaponStatHandle); calls the native accessor UFortWeaponItemDefinition::GetWeaponStatHandle | Matching: see analysis/functions-uht-exec.json
+void UFortWeaponItemDefinition::execGetWeaponStatHandle(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FDataTableRowHandle*)Z_Param__Result=P_THIS->GetWeaponStatHandle();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010DA2C0 (end 0x010DA2EB)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execShouldAllowTargetingDuringReload); calls the native accessor UFortWeaponItemDefinition::ShouldAllowTargetingDuringReload | Matching: see analysis/functions-uht-exec.json
 void UFortWeaponItemDefinition::execShouldAllowTargetingDuringReload(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

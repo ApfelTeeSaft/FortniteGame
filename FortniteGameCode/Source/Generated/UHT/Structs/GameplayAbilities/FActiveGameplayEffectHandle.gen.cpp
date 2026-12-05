@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FActiveGameplayEffectHandle();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(4) FActiveGameplayEffectHandle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FActiveGameplayEffectHandle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00563690 (end 0x005636E2, chained .pdata fragments)
 // Original VA: 0x0000000140563690 | File offset: 0x00562C90
 // Recovery: confirmed (TEXT("ActiveGameplayEffectHandle") and Z_Construct_UScriptStruct_FActiveGameplayEffectHandle) | Matching: see analysis/functions-uht-staticstruct.json

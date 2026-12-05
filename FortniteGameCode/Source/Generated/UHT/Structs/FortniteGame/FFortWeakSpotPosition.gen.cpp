@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortWeakSpotPosition();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FFortWeakSpotPosition
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1C];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortWeakSpotPosition is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F71C70 (end 0x00F71CC2, chained .pdata fragments)
 // Original VA: 0x0000000140F71C70 | File offset: 0x00F71270
 // Recovery: confirmed (TEXT("FortWeakSpotPosition") and Z_Construct_UScriptStruct_FFortWeakSpotPosition) | Matching: see analysis/functions-uht-staticstruct.json

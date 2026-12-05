@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAudioEQEffect();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FAudioEQEffect
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAudioEQEffect is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024DB590 (end 0x024DB5E2, chained .pdata fragments)
 // Original VA: 0x00000001424DB590 | File offset: 0x024DAB90
 // Recovery: confirmed (TEXT("AudioEQEffect") and Z_Construct_UScriptStruct_FAudioEQEffect) | Matching: see analysis/functions-uht-staticstruct.json

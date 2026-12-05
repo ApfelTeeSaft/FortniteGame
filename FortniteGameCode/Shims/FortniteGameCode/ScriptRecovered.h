@@ -130,6 +130,12 @@ public:
 #define P_GET_STRUCT_REF(StructType,ParamName) PARAM_PASSED_BY_REF(ParamName, UStructProperty, StructType)
 #define P_GET_ENUM(EnumType,ParamName) EnumType ParamName = (EnumType)0; Stack.StepCompiledIn<UEnumProperty>(&ParamName);
 #define P_GET_ENUM_REF(EnumType,ParamName) PARAM_PASSED_BY_REF_ZEROED(ParamName, UEnumProperty, EnumType)
+// HAL/PreprocessorHelpers.h: rejoins a type the comma in its template arguments split.
+#define PREPROCESSOR_COMMA_SEPARATED(first, second, ...) first, second, ##__VA_ARGS__
+#define P_GET_TMAP(KeyType,ValueType,ParamName) PARAM_PASSED_BY_VAL(ParamName, UMapProperty, PREPROCESSOR_COMMA_SEPARATED(TMap<KeyType, ValueType>))
+#define P_GET_TMAP_REF(KeyType,ValueType,ParamName) PARAM_PASSED_BY_REF(ParamName, UMapProperty, PREPROCESSOR_COMMA_SEPARATED(TMap<KeyType, ValueType>))
+#define P_GET_TSET(ElementType,ParamName) PARAM_PASSED_BY_VAL(ParamName, USetProperty, TSet<ElementType>)
+#define P_GET_TSET_REF(ElementType,ParamName) PARAM_PASSED_BY_REF(ParamName, USetProperty, TSet<ElementType>)
 
 // Containers/EnumAsByte.h (the enum-class check and GetTypeHash omitted).
 template<class TEnum>

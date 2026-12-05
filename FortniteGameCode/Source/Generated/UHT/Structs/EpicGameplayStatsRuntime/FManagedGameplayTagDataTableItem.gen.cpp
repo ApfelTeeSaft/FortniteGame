@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FManagedGameplayTagDataTableItem();
 	UPackage* Z_Construct_UPackage__Script_EpicGameplayStatsRuntime();  // RVA 0x00792910
-struct alignas(8) FManagedGameplayTagDataTableItem
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FManagedGameplayTagDataTableItem is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007926B0 (end 0x00792721, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407926B0 | File offset: 0x00791CB0
 // Recovery: confirmed (TEXT("ManagedGameplayTagDataTableItem") and Z_Construct_UScriptStruct_FManagedGameplayTagDataTableItem) | Matching: see analysis/functions-uht-staticstruct.json

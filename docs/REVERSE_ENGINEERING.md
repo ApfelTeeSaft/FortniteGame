@@ -824,11 +824,12 @@ The reference matches that:
   `TSparseArray::Empty` (`0x00295B40`).
 
 `SetRecovered.h` models the 4.20 layouts of `TBitArray`, `TSparseArray`, `TSet` and `TMap`, with
-their construction and destruction. `Emplace` and `Empty` are only declared: `Emplace` calls six
-more out-of-line set helpers. Their addresses are corroborated across the five natives.
-`EngineStructsRecovered.h` swaps its empty `TSet` stand-in for this header only in a unit that
-defines `FNGC_SET_RECOVERED` (`KismetMathLibrary.cpp`). The other units' objects are unchanged
-apart from string-literal names and positions; no match changed.
+their construction and destruction. `Emplace` is only declared: it calls six more out-of-line set
+helpers. `Empty` follows 4.20 (with the sparse array's iterator), so MSVC inlines it where the
+original did ("Unreflected members the code shows" below). Their addresses are corroborated across the five natives.
+It first replaced the empty `TSet` stand-in only in `KismetMathLibrary.cpp`. Every unit includes
+it now (`EngineStructsRecovered.h`), for the reflected maps and sets in `Classes.gen.h` ("Maps,
+sets and engine-declared members" below); no match changed.
 
 **The normal path is an older form.** The reference truncates `Days * TicksPerDay` with no
 `+ 0.5` and no rounding, as `FromMinutes` does (`docs/ENGINE_DIFFERENCES.md` #11 and #12).
@@ -2666,7 +2667,8 @@ parameter's type, name, flags and offset (`UE4CodeGen_Private`, no metadata in s
 `ConstructUProperties` builds them in array order and prepends each to the function's
 property chain, so the array lists parameters in reverse declaration order. Arrays and
 sets are followed by one inner record, maps by two, and enum properties by their
-underlying property. In all 969 parameterised virtual-native UFunctions, the `Offset` fields
+underlying property. Inner records nest: a map whose key is an enum class is the map, the
+enum, its underlying property and then the value, so the records are decoded recursively. In all 969 parameterised virtual-native UFunctions, the `Offset` fields
 decrease along the array, which confirms the order.
 
 The thunk text follows `ExportFunctionThunk`:
@@ -2869,8 +2871,8 @@ Limits:
   - The exec thunks inline its default constructor: the vtable, `FModifierKeysState`'s nine
     bitfields cleared one by one, the zeroed members, and `PressedButtons` bound to
     `FTouchKeySet::EmptySet`.
-  - `TSet` is an empty stand-in. The reference binding only takes `EmptySet`'s address, and
-    `FTouchKeySet` derives from `TSet<FKey>`.
+  - `FTouchKeySet` derives from `TSet<FKey>` (4.20's, `SetRecovered.h`). The reference binding
+    only takes `EmptySet`'s address.
   - The 3 `UDragDropOperation` events are exact. They corroborate each other's vtable and
     `EmptySet` addresses.
   - `FFortConversationSentence`'s constructor and destructor are out of line, as for
@@ -3063,7 +3065,8 @@ it (`AFortWeaponRanged::UseFirstPersonTargeting`).
 Reconstruction:
 - The 166 members and 35 bitfield members are declared at their reflected offsets in
   `Classes.gen.h`. A bitfield unit names its reflected bits and leaves the others unnamed
-  (`uint32 : 1;`). The rest of each class stays opaque.
+  (`uint32 : 1;`). The rest of each class stayed opaque until the reflected members were
+  declared (below, "Reflected members in `Classes.gen.h`").
 - The natives are defined out of line, one translation unit per package
   (`Source/Generated/Natives/<Package>.natives.cpp`). The reference compiles them in the
   class's own `.cpp`, apart from the generated code, so its thunks call them rather than
@@ -3085,6 +3088,234 @@ section-relative literal prediction. One class registrar in another unit gains o
 the known `.rdata` ripple (STATUS, "Known fragility"). `tools/matching/regressions.py`
 reports both. With the second accessor batch the numbering moved again, and both are exact
 once more.
+
+### Unreflected members (2026-12-02)
+
+The rule above is relaxed for scalar getters and setters, on two conditions that do not rest on
+the accessor itself:
+- the native is named and placed by its exec thunk (`analysis/native-implementations.json`), not
+  by its body;
+- no reflected property of the class chain covers the accessed bytes. Each property's extent is
+  its size by property class, a struct's `FStructParams` size or a bool's SetBit byte; a class
+  whose properties are not all located is left out (`unreflected_bytes`).
+
+The member's name is still the accessor's alone: `GetX`/`SetX` name `X`, a bool takes the `b`
+prefix, a getter's name wins over a setter's, and a setter without `Set` is named after its
+parameter (`Init(MainWidget)`, assigned through `this->`). The declaration marks it "not
+reflected; name inferred from <UFunction>, not recovered". Its owner is the class of the chain
+whose own bytes hold it. 37 natives qualify, 29 more are refused because a reflected property
+overlaps, 6 because the UFunction's type does not fit the access width, 3 because their
+signature is not recovered. Examples:
+`AFortSaveFileBuildingInstructionsHandler::AreBuildingsLoaded` (`bAreBuildingsLoaded` at +0x5A9)
+and `UFortHeroManagementContext::IsShowingStatsScreen` (`bIsShowingStatsScreen` at +0xC0,
+between the reflected `CurrentHero` and `HeroBeingDeleted`). All 37 and their thunks are exact.
+
+### Reflected members in `Classes.gen.h` (2026-12-02)
+
+`place_properties` (`tools/codegen/uht_exec.py`) declares every reflected property of a class at
+its offset in the class's own bytes, under its name, with the C++ type UHT's source gives it
+(`tools/codegen/uht_layouts.py`, `Layouts.ctype`) wherever the header can declare that type at the
+property's element size and the offset is aligned for it:
+
+- scalars, bool, object and class pointers, `TSubclassOf`;
+- enums, as `TEnumAsByte<E>` or the enum class. The header declares each enum a member needs
+  (form and underlying type, from its `FEnumParams`), except the 32 a shim or hand-written source
+  defines (`EAxis::Type` in `AxisRecovered.h` and others), whose members stay byte arrays;
+- `TArray<T>` of any of these, `FString`, `FText`, `FName`, `TWeakObjectPtr`, `TSoftObjectPtr`,
+  `TSoftClassPtr`, `TLazyObjectPtr` and `TScriptInterface<I...>` (`ObjectHandlesRecovered.h`);
+- static arrays as `Type Name[N]` (`ArrayDim`);
+- USTRUCTs and dynamic delegates (below), and the structs the shims define in every unit
+  (`FVector`, `FTransform`, `FQuat`, `FMatrix`, `FBox`, ...).
+
+A property whose type the header cannot declare is its name over a byte array of its size, its
+C++ type in the comment. With maps and sets (below) none is left: of the class members, 12,877 are
+typed and 1,836 are bitfields. Left opaque: a property whose name another declaration of the class
+takes (212) or that lies outside the class's own bytes (173). The attribute sets and the classes with
+`FNGC_EXTRA_MEMBERS_` hooks keep their opaque layout. A class body gives an access specifier only
+where the access changes.
+
+```cpp
+FPlayerDataChangedDelegate OnPlayerDataUpdated;  // +0x28, reflected property
+UFortHero* CurrentHero;  // +0xB8, reflected property
+TArray<ABuildingCapturePointActor*> CapturePoints;  // +0x12C0, reflected property
+USoundBase* ImpactPhysicalSurfaceSounds[63];  // +0x14F8, reflected property
+```
+
+**USTRUCTs.** Every struct the classes reach (by value, as an array element or as a base) and
+every struct with a registration fragment is defined once, before the classes. SizeOf, AlignOf,
+the base struct (`SuperFunc`) and the properties come from its `FStructParams`; the members follow
+the class rules. `alignas(AlignOf)` is written only where the typed members do not already give
+the struct that alignment. An empty base struct (sizeof 1, no data) takes no bytes in a derived
+struct, MSVC's empty base optimization: the first build of the structs assumed it took one, and
+only the compiler's C4324 padding warning showed it, since the checker shared the assumption. The
+struct fragments (`tools/codegen/uht_structs.py`) use these definitions instead of their opaque
+ones. A struct a shim or hand-written source defines is not redefined
+(`FFloatSpringState`, `FVectorSpringState`: `KismetMathLibrary.cpp`); `FDateTime` and `FVector4`,
+which `MathDecls.h` defines only under `FNGC_CORE_MATH_EXTRAS`, are generated inside
+`#if !FNGC_CORE_MATH_EXTRAS`. `TCppStructOps` in the shims passes only `sizeof` and `alignof`, so
+the registration code does not change with the members. 2,111 structs: 8,426 typed members, 631
+bitfields.
+
+**Delegates.** A delegate property's record names its signature function
+(`Z_Construct_UDelegateFunction_*`, whose `FFunctionParams` NameUTF8 is
+`<Name>__DelegateSignature`). Its type is `F<Name>`, as `DECLARE_DYNAMIC_[MULTICAST_]DELEGATE_*`
+declares it, derived from `TBaseDynamic[Multicast]Delegate<FWeakObjectPtr, Ret, Params...>`
+(`DelegateRecovered.h`: 4.20's `TScriptDelegate` and `TMulticastScriptDelegate` members, 0x10
+bytes). A signature whose outer is the package is declared at namespace scope, one whose outer is
+a class inside that class. A name several classes nest is declared in each. A name two packages
+declare at namespace scope with the same signature is declared once:
+`FMoveToLocationDelegate` (GameplayAbilities and FortniteGame, no parameters), which types the
+`OnTargetLocationReached` of `UAbilityTask_MoveToLocation` and `UFortAbilityTask_Sprint`. A
+shared name with different signatures would stay undeclared. 703 types.
+
+### Maps, sets and engine-declared members (2026-12-03)
+
+Every unit includes 4.20's set and map layouts (`SetRecovered.h`, 0x50 bytes, alignment 8), so
+reflected maps and sets are declared as `TMap<K, V>` and `TSet<E>` with element types the other
+rules give, and thunk parameters read them with `P_GET_TMAP[_REF]` and `P_GET_TSET[_REF]`
+(`ScriptRecovered.h`; `PREPROCESSOR_COMMA_SEPARATED` rejoins `TMap<K, V>`). A map's key record has
+`Offset` 0, its value `Offset` 1. A struct used as a key, value or element is defined before the
+structs that hold it: `TSparseArray` sizes its storage from the element (`TAlignedBytes`), so the
+first build with maps failed on 16 structs defined later in the header. No exec thunk gains:
+the functions with map or set parameters are direct natives.
+
+A struct's unreflected members are not in its `FStructParams`, but the thunks that take it build
+and destroy it inline. `FARFilter`'s `ARFilter.h` declaration has `TagsAndValues`
+(`TMultiMap<FName, TOptional<FString>>`, +0x40, between `ClassNames` and
+`RecursiveClassesExclusionSet`) and a constructor that clears its three flags. With them declared
+(`uht_layouts.py` `ENGINE_MEMBERS`, `ENGINE_CONSTRUCTORS`; `check_layouts.py` accepts such a member
+only where the table puts it), `execGetAssets` (494 bytes) and `execRunAssetsThroughFilter` (500)
+zero the multimap and clear the flags as the reference does, and call `FARFilter::~FARFilter`
+(`0x0098DED0`) out of line instead of inlining every member's destruction (568 and 566 bytes).
+Compiled on their own, both are byte-identical to the reference outside their relocation fields,
+and each relocation names the reference's callee. `TOptional` is in `OptionalRecovered.h`, which
+every unit includes; `TMultiMap` in `SetRecovered.h`.
+
+**How a struct is constructed.** An exec thunk that takes a USTRUCT by value declares a local of
+it, so the struct's default constructor is part of the thunk's code. The reference records that
+constructor: a struct's `FStructParams` (+0x10) names `NewStructOps`, whose `TCppStructOps<S>`
+vtable has `Construct` in slot 3, `new (Dest) S` (`UObject/Class.h`). `uht_struct_defaults.py`
+decodes its body after the placement-new null check:
+
+- only constant stores into Dest (`mov byte ptr [rdx], 0x17 / mov [rdx+8], rax`), or those plus
+  calls that construct a member out of line (`mov rbx, rdx / lea rcx, [rdx+8] / call` FText's
+  constructor). `uht_layouts.py` turns each store into a member initializer
+  (`int32 MenuIdentifier = 0;`, `float EventValue = 1.0f;`). It refuses the struct if a store
+  falls on a base struct, a bitfield, a static array, part of a member, or a member a call
+  constructs, or if it writes a non-zero value into a non-scalar member. A float equal to
+  FLT_MAX is written as MAX_flt's `3.402823466e+38f`: the shortest round-trip text,
+  `3.4028235e+38`, is above FLT_MAX and MSVC rejects it (C2177).
+- only `mov rcx, rdx / jmp S::S`: the constructor is out of line, never inlined there. The
+  header declares `S();` and leaves it undefined, so every local calls it as the reference does
+  (FGameplayTagQuery, whose constructor GameplayTagContainer.cpp defines). This is not done when
+  the jump is the constructor of the base struct or of a struct member at the struct's first
+  byte: there, the struct's own implicit constructor would be that call.
+
+Where the engine header shows the constructor, it is taken from the header instead
+(`ENGINE_CONSTRUCTORS`): FMinimalViewInfo's `CameraTypes.h` initializer list, without 4.20's
+`DesiredFOV`, which this build does not have (FOV is at +0x18, OrthoWidth at +0x1C). The thunk
+stores (0, 0, 90, 512), WORLD_MAX and 1.3333334 inline and calls FPostProcessSettings' constructor.
+`Construct` calls FMinimalViewInfo's constructor out of line, but the thunk inlines it, so a jump
+in `Construct` alone does not prove a constructor is out of line everywhere. The 406 declarations
+were checked by compiling every generated unit (below).
+
+**Padding.** Alignment padding between members is left to the compiler, as UHT's source does. A
+byte array there is a `/GS` buffer: every function with the struct as a local got a stack cookie
+the reference does not have. An `alignas` struct (a base with an unmodelled vtable, FPartyState)
+keeps its tail as bytes. Without them, MSVC lays a derived struct's first members into the padding
+that `alignas` adds: FFortPartyRepState became 0x90 bytes instead of 0x98, and its `StaticStruct`
+and `NewStructOps` stopped matching.
+
+**Returning a reference.** UHT accepts a `const T&` return (AActor::GetTransform), and the thunk
+text is the same either way. The call differs. A member function returns a class type by value
+through a hidden pointer in rdx; a reference comes back in rax with rdx untouched.
+`uht_exec.returns_reference` reads which form the reference's thunk uses for parameterless
+natives. Only `IFortAIRootAssignmentProviderInterface::GetRootAssignmentIdentifier` returns a
+reference.
+
+All 677 generated units (UHT unity units, natives, attribute getters) were compiled with the
+resulting header (`tools/matching/msvc.py`, the shipping flags) and every function diffed against
+the build objects. No exact function changes. 28 exec thunks and `FARFilter::~FARFilter` become
+byte-identical to the reference outside their relocation fields. The full compare records the 28
+thunks as 20 exact and 8 relocation-equivalent. The manifest's `FARFilter::~FARFilter` is the
+engine module's own copy, compiled from the engine tree, so it stays `partial`.
+
+**Unreflected members the code shows.** A struct's `TCppStructOps<S>` (Construct, Destruct and
+Copy) shows its whole layout, including the members its `FStructParams` leaves out. Four thunks
+differed because such a gap was a byte array (a `/GS` cookie) or had no destructor:
+
+- `FGameplayEffectSpecHandle`: 4.20 declares `TSharedPtr<FGameplayEffectSpec> Data` (0x10 bytes),
+  but this build's SizeOf is 0x18. Copy copies Data (copy and swap, as `TSharedPtr::operator=`
+  does), then one byte at +0x10. The out-of-line constructor zeroes only Data. Declared as `Data`
+  and `uint8 Unreflected_10`; the thunk now releases the reference as the original does.
+- `FInteractionType` +0xC: the constructor stores INDEX_NONE/0 there as it does for the two
+  reflected weak pointers: `TWeakObjectPtr<UObject> Unreflected_C` (the class is not known).
+- `FFortAbilityTargetSelectionList` +0x18: Copy copies 4 bytes and leaves +0x1C alone (tail
+  padding): `int32 Unreflected_18`.
+- `FGameplayAbilitySpec` +0x78: GameplayAbilitySpec.h's `TMap<FGameplayTag, float>
+  SetByCallerTagMagnitudes`; Destruct calls its destructor there.
+
+These are in `ENGINE_MEMBERS`, with the evidence in place of a header name. `check_layouts.py`
+accepts a member there only where the table puts it.
+
+`FServerAbilityRPCBatch` and `FGameplayAbilitySpec` take their constructors from the engine
+headers (`ENGINE_CONSTRUCTORS`). The decoder skips their `Construct` bodies because they also build
+members in ways it does not decode. In `FAthenaBatchedDamageGameplayCues`, `Construct` zeroes the
+`FVector_NetQuantize10`/`Normal` members. The decoder had taken those zeroes for the member type's
+own constructor, but `FVector_NetQuantize10() {}` writes nothing. Zeroed members of the shim math
+types (`FORCE_INIT_TYPES`) are now initialized with `(ForceInit)`.
+
+Two more functions differed for one reason: `SetRecovered.h` modelled only part of 4.20's
+`TSet`/`TSparseArray`. Its destructor always inlined, and `TSparseArray::Empty` was declared but
+not defined. The reference's inliner decides per instantiation:
+
+- `execGetTextForTokenFromAbilitySpecInternal` calls `TMap<FGameplayTag, float>`'s destructor out
+  of line, which `FGameplayAbilitySpec`'s Destruct also does.
+- `~FARFilter` inlines `Empty` for its `TSet<FName>` but calls it out of line for its
+  `TMultiMap`.
+
+The shim now defines `Empty` as 4.20 does. Non-trivially destructible elements are destroyed
+through the sparse array's `TIterator`, which needs 4.20's `TConstSetBitIterator` and
+`FRelativeBitReference`. With those, MSVC makes the same inlining choices, and both functions are
+byte-identical to the reference outside relocations. All 677 units were compiled again with no exact
+changes, and so were `KismetMathLibrary.cpp` and `GameplayStatics.cpp` (the hand-written units that
+include the shim). `KismetMathLibrary.cpp` now emits
+`TSparseArray<TSetElement<TTuple<FString, FFormatArgumentValue>>>::Empty` itself, and the copy is
+the reference's at `0x00295B40` outside relocations; that address is already exact from AIModule.
+`TSet::Emplace` is still declared only.
+
+**FTransform.** Its default constructor reads `GlobalVectorConstants::FloatOne` and `XYZMask`,
+which only the units that use them define (this MSVC keeps every constant a unit defines). The
+class definition is in `TransformTypeRecovered.h`, which every unit includes through
+`UHTRecovered.h`; the constructor is defined out of line in `TransformRecovered.h`, after the
+unit's constants, as before. A unit without the constants can declare `FTransform` members but
+not construct one, which the reference's units do not either. Moving `KismetMathLibrary.cpp`'s
+`UHTRecovered.h` after its constants instead swapped its `.rdata` and `.bss` sections.
+
+Each type's size and alignment were checked by compiling it against the reference's
+(`FStructParams` SizeOf/AlignOf, property sizes) in a generated unit, and the header was compiled
+on its own with and without `FNGC_CORE_MATH_EXTRAS`. A larger header renumbers MSVC's `$SG`
+literals and can reorder statics in the units (same code). No exact match is lost against `HEAD`.
+
+`StructInfo` (`tools/codegen/uht_exec.py`) found the call after `lea rdx, FStructParams` by
+searching for an E8 byte, which a displacement can contain: 32 structs were not resolved. It
+decodes `lea rcx` and the call by position now.
+
+`tools/matching/check_layouts.py` reads the emitted header back and checks it against the
+reference: each class `sizeof` against `GetPrivateStaticClass` and the AutoInitialize record,
+each struct's `sizeof`, alignment and base against its `FStructParams`, each reflected member
+against its property record (a bool against its SetBit function, a struct member against its
+property's struct, a delegate member against its signature function), each unreflected member
+against the accessor that addresses it, and that the fields tile each class and struct. It passes
+for all 3,333 classes and 2,111 structs.
+
+The struct definitions also complete signatures the exec model refused before: a virtual native
+taking or returning a USTRUCT the header did not define had no thunk. 93 such thunks are new
+(55 exact, 2 relocation-equivalent, 29 partial, 7 unmatched; the non-exact ones are not
+investigated yet, most pass a struct by value), and 9 native accessors that copy a struct member
+are new, all exact. A thunk whose start another manifest already records is not generated: 16 engine-class thunks (`AAIController`,
+`UAnimInstance`, `APlayerController` and `UCanvasPanelSlot` among them)
+are compiled from the engine sources and listed in the engine manifests.
 
 ## Third family: UHT UFunction creators (generated, `tools/codegen/uht_creators.py`)
 

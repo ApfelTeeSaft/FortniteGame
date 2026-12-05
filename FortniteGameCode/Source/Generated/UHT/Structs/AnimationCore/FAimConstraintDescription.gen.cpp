@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAimConstraintDescription();
 	UPackage* Z_Construct_UPackage__Script_AnimationCore();  // RVA 0x01AD02A0
 UScriptStruct* Z_Construct_UScriptStruct_FConstraintDescriptionEx();  // RVA 0x01AD0390
-struct alignas(8) FAimConstraintDescription
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAimConstraintDescription is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01ACFB40 (end 0x01ACFBB1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141ACFB40 | File offset: 0x01ACF140
 // Recovery: confirmed (TEXT("AimConstraintDescription") and Z_Construct_UScriptStruct_FAimConstraintDescription) | Matching: see analysis/functions-uht-staticstruct.json

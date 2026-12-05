@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAINoiseEvent();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(8) FAINoiseEvent
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAINoiseEvent is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D1B670 (end 0x01D1B6E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D1B670 | File offset: 0x01D1AC70
 // Recovery: confirmed (TEXT("AINoiseEvent") and Z_Construct_UScriptStruct_FAINoiseEvent) | Matching: see analysis/functions-uht-staticstruct.json

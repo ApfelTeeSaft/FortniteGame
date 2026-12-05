@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEnvQueryInstanceCache();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(16) FEnvQueryInstanceCache
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1C0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEnvQueryInstanceCache is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D2F2D0 (end 0x01D2F322, chained .pdata fragments)
 // Original VA: 0x0000000141D2F2D0 | File offset: 0x01D2E8D0
 // Recovery: confirmed (TEXT("EnvQueryInstanceCache") and Z_Construct_UScriptStruct_FEnvQueryInstanceCache) | Matching: see analysis/functions-uht-staticstruct.json

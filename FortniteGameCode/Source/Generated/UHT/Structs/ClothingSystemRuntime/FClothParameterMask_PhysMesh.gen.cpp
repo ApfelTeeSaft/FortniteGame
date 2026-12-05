@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FClothParameterMask_PhysMesh();
 	UPackage* Z_Construct_UPackage__Script_ClothingSystemRuntime();  // RVA 0x02524A80
-struct alignas(8) FClothParameterMask_PhysMesh
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FClothParameterMask_PhysMesh is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02524720 (end 0x02524791, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000142524720 | File offset: 0x02523D20
 // Recovery: confirmed (TEXT("ClothParameterMask_PhysMesh") and Z_Construct_UScriptStruct_FClothParameterMask_PhysMesh) | Matching: see analysis/functions-uht-staticstruct.json

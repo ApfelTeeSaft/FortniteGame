@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0101FFC0 (end 0x0101FFEB)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execIsConnectedToGame); calls the native accessor UFortMatchmakingContext::IsConnectedToGame | Matching: see analysis/functions-uht-exec.json
+void UFortMatchmakingContext::execIsConnectedToGame(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsConnectedToGame();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortMatchmakingContext, 3755945936u)
 // Original dynamic initializer: RVA 0x000FD170 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortMatchmakingContext> AutoInitializeUFortMatchmakingContext(TEXT("UFortMatchmakingContext"), sizeof(UFortMatchmakingContext), 3755945936u);

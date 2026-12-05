@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FIntensityContribution();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FIntensityContribution
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x48];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FIntensityContribution is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F87A20 (end 0x00F87A72, chained .pdata fragments)
 // Original VA: 0x0000000140F87A20 | File offset: 0x00F87020
 // Recovery: confirmed (TEXT("IntensityContribution") and Z_Construct_UScriptStruct_FIntensityContribution) | Matching: see analysis/functions-uht-staticstruct.json

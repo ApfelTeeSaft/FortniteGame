@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FParticleSystemLOD();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(1) FParticleSystemLOD
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FParticleSystemLOD is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0249E320 (end 0x0249E372, chained .pdata fragments)
 // Original VA: 0x000000014249E320 | File offset: 0x0249D920
 // Recovery: confirmed (TEXT("ParticleSystemLOD") and Z_Construct_UScriptStruct_FParticleSystemLOD) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortCameraModeOverride();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortCameraModeOverride
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortCameraModeOverride is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0106AB10 (end 0x0106AB62, chained .pdata fragments)
 // Original VA: 0x000000014106AB10 | File offset: 0x0106A110
 // Recovery: confirmed (TEXT("FortCameraModeOverride") and Z_Construct_UScriptStruct_FFortCameraModeOverride) | Matching: see analysis/functions-uht-staticstruct.json

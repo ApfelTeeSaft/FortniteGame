@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMissionPerDifficultyProperties();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FMissionPerDifficultyProperties
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMissionPerDifficultyProperties is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01041310 (end 0x01041362, chained .pdata fragments)
 // Original VA: 0x0000000141041310 | File offset: 0x01040910
 // Recovery: confirmed (TEXT("MissionPerDifficultyProperties") and Z_Construct_UScriptStruct_FMissionPerDifficultyProperties) | Matching: see analysis/functions-uht-staticstruct.json

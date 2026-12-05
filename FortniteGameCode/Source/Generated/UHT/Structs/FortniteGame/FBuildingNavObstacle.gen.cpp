@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBuildingNavObstacle();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FBuildingNavObstacle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBuildingNavObstacle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F71AF0 (end 0x00F71B42, chained .pdata fragments)
 // Original VA: 0x0000000140F71AF0 | File offset: 0x00F710F0
 // Recovery: confirmed (TEXT("BuildingNavObstacle") and Z_Construct_UScriptStruct_FBuildingNavObstacle) | Matching: see analysis/functions-uht-staticstruct.json

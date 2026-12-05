@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPurchaseFlowItem();
 	UPackage* Z_Construct_UPackage__Script_PurchaseFlow();  // RVA 0x006A80F0
-struct alignas(8) FPurchaseFlowItem
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPurchaseFlowItem is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x006A7EE0 (end 0x006A7F51, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001406A7EE0 | File offset: 0x006A74E0
 // Recovery: confirmed (TEXT("PurchaseFlowItem") and Z_Construct_UScriptStruct_FPurchaseFlowItem) | Matching: see analysis/functions-uht-staticstruct.json

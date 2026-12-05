@@ -10,6 +10,13 @@
 | Python | 3.10+ with `capstone` 5 (`pefile` optional) | Matching and report tools |
 | Reference EXE | SHA-256 `9731a6b5…eb449102` at `2.5/2.5/FortniteGame/Binaries/Win64/` (repository-relative) | Local only, never committed |
 
+Other installations: `FNGC_MSBUILD` names the MSBuild to use instead of the default path. MSBuild 15
+also builds the solution with v140. The v140 component of later Visual Studio installers is
+`cl.exe` 19.00.24247.2, which is not a substitute for matching: with the engine built,
+`compare.py --check` gives 63,135 exact against the 63,291 recorded with 24215.1 (measured
+2026-12-01 with SDK 10.0.10586.212). Every non-engine manifest equals its record; the 156 lost are
+engine functions whose bytes or inlining differ. Do not rewrite manifests from such a build.
+
 ## Build
 
 ```
@@ -155,6 +162,7 @@ python tools/progress/generate.py           # regenerate docs/images/byte-match-
 python tools/progress/generate.py --verify  # fail if the SVG is stale or the manifest inconsistent
 python tools/matching/selftest.py           # all of the above plus synthetic unwind tests
 python tools/matching/regressions.py        # match-state changes against HEAD; exit 1 if an exact match was lost
+python tools/matching/check_layouts.py      # Classes.gen.h class and struct sizes, member offsets and tiling against the reference
 python tools/matching/match_queue.py        # analysis/match-queue.json: non-exact functions grouped by cause
 ```
 

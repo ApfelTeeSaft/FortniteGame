@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortClaimedDifficultyIncreaseRewardNotification();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortClaimedDifficultyIncreaseRewardNotification
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortClaimedDifficultyIncreaseRewardNotification is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0102F7D0 (end 0x0102F822, chained .pdata fragments)
 // Original VA: 0x000000014102F7D0 | File offset: 0x0102EDD0
 // Recovery: confirmed (TEXT("FortClaimedDifficultyIncreaseRewardNotification") and Z_Construct_UScriptStruct_FFortClaimedDifficultyIncreaseRewardNotification) | Matching: see analysis/functions-uht-staticstruct.json

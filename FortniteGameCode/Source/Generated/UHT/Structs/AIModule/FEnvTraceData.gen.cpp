@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEnvTraceData();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(8) FEnvTraceData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEnvTraceData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D2F3F0 (end 0x01D2F442, chained .pdata fragments)
 // Original VA: 0x0000000141D2F3F0 | File offset: 0x01D2E9F0
 // Recovery: confirmed (TEXT("EnvTraceData") and Z_Construct_UScriptStruct_FEnvTraceData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FScoreMultiplierRow();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FScoreMultiplierRow
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x88];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FScoreMultiplierRow is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FE0EB0 (end 0x00FE0F02, chained .pdata fragments)
 // Original VA: 0x0000000140FE0EB0 | File offset: 0x00FE04B0
 // Recovery: confirmed (TEXT("ScoreMultiplierRow") and Z_Construct_UScriptStruct_FScoreMultiplierRow) | Matching: see analysis/functions-uht-staticstruct.json

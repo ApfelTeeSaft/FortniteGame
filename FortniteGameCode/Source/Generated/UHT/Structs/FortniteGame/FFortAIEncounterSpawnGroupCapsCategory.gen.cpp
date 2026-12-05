@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAIEncounterSpawnGroupCapsCategory();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAIEncounterSpawnGroupCapsCategory
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x140];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAIEncounterSpawnGroupCapsCategory is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F87660 (end 0x00F876B2, chained .pdata fragments)
 // Original VA: 0x0000000140F87660 | File offset: 0x00F86C60
 // Recovery: confirmed (TEXT("FortAIEncounterSpawnGroupCapsCategory") and Z_Construct_UScriptStruct_FFortAIEncounterSpawnGroupCapsCategory) | Matching: see analysis/functions-uht-staticstruct.json

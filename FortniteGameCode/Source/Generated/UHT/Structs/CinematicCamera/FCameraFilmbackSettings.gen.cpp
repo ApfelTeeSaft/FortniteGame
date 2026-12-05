@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCameraFilmbackSettings();
 	UPackage* Z_Construct_UPackage__Script_CinematicCamera();  // RVA 0x01C0B210
-struct alignas(4) FCameraFilmbackSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCameraFilmbackSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C0AC50 (end 0x01C0ACC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C0AC50 | File offset: 0x01C0A250
 // Recovery: confirmed (TEXT("CameraFilmbackSettings") and Z_Construct_UScriptStruct_FCameraFilmbackSettings) | Matching: see analysis/functions-uht-staticstruct.json

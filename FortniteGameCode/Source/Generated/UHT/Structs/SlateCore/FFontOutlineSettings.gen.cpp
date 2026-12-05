@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFontOutlineSettings();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
-struct alignas(8) FFontOutlineSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFontOutlineSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B3F0 (end 0x0145B461, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B3F0 | File offset: 0x0145A9F0
 // Recovery: confirmed (TEXT("FontOutlineSettings") and Z_Construct_UScriptStruct_FFontOutlineSettings) | Matching: see analysis/functions-uht-staticstruct.json

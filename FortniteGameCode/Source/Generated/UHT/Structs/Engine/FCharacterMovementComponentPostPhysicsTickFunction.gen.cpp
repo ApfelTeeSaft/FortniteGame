@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FCharacterMovementComponentPostPhysicsTickFunction();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FTickFunction();  // RVA 0x0240D700
-struct alignas(8) FCharacterMovementComponentPostPhysicsTickFunction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCharacterMovementComponentPostPhysicsTickFunction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023EDDF0 (end 0x023EDE42, chained .pdata fragments)
 // Original VA: 0x00000001423EDDF0 | File offset: 0x023ED3F0
 // Recovery: confirmed (TEXT("CharacterMovementComponentPostPhysicsTickFunction") and Z_Construct_UScriptStruct_FCharacterMovementComponentPostPhysicsTickFunction) | Matching: see analysis/functions-uht-staticstruct.json

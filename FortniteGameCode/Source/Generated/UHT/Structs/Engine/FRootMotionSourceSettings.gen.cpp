@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FRootMotionSourceSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(1) FRootMotionSourceSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRootMotionSourceSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024C27E0 (end 0x024C2832, chained .pdata fragments)
 // Original VA: 0x00000001424C27E0 | File offset: 0x024C1DE0
 // Recovery: confirmed (TEXT("RootMotionSourceSettings") and Z_Construct_UScriptStruct_FRootMotionSourceSettings) | Matching: see analysis/functions-uht-staticstruct.json

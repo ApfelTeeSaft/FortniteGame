@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FTestMovieSceneEvalTemplate();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneEvalTemplate();  // RVA 0x01AC5D80
-struct alignas(8) FTestMovieSceneEvalTemplate
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTestMovieSceneEvalTemplate is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC51E0 (end 0x01AC5251, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC51E0 | File offset: 0x01AC47E0
 // Recovery: confirmed (TEXT("TestMovieSceneEvalTemplate") and Z_Construct_UScriptStruct_FTestMovieSceneEvalTemplate) | Matching: see analysis/functions-uht-staticstruct.json

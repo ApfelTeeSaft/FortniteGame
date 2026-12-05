@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAttributeMetaData();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FAttributeMetaData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAttributeMetaData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0054D1C0 (end 0x0054D231, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014054D1C0 | File offset: 0x0054C7C0
 // Recovery: confirmed (TEXT("AttributeMetaData") and Z_Construct_UScriptStruct_FAttributeMetaData) | Matching: see analysis/functions-uht-staticstruct.json

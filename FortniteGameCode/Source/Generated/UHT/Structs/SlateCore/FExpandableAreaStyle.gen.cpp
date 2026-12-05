@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FExpandableAreaStyle();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();  // RVA 0x0145D1D0
-struct alignas(8) FExpandableAreaStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x100];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FExpandableAreaStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B270 (end 0x0145B2E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B270 | File offset: 0x0145A870
 // Recovery: confirmed (TEXT("ExpandableAreaStyle") and Z_Construct_UScriptStruct_FExpandableAreaStyle) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortDamageNumberInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortDamageNumberInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortDamageNumberInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FCB620 (end 0x00FCB672, chained .pdata fragments)
 // Original VA: 0x0000000140FCB620 | File offset: 0x00FCAC20
 // Recovery: confirmed (TEXT("FortDamageNumberInfo") and Z_Construct_UScriptStruct_FFortDamageNumberInfo) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FEmoteOptionData();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
 UScriptStruct* Z_Construct_UScriptStruct_FRadialOptionData();  // RVA 0x028E8530
-struct alignas(8) FEmoteOptionData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x98];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEmoteOptionData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028E6740 (end 0x028E6792, chained .pdata fragments)
 // Original VA: 0x00000001428E6740 | File offset: 0x028E5D40
 // Recovery: confirmed (TEXT("EmoteOptionData") and Z_Construct_UScriptStruct_FEmoteOptionData) | Matching: see analysis/functions-uht-staticstruct.json

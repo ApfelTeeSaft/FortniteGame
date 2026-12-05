@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayTagMessage();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FGameplayTagMessage
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayTagMessage is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F59630 (end 0x00F59682, chained .pdata fragments)
 // Original VA: 0x0000000140F59630 | File offset: 0x00F58C30
 // Recovery: confirmed (TEXT("GameplayTagMessage") and Z_Construct_UScriptStruct_FGameplayTagMessage) | Matching: see analysis/functions-uht-staticstruct.json

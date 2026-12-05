@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPassiveSoundMixModifier();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FPassiveSoundMixModifier
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPassiveSoundMixModifier is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024DB770 (end 0x024DB7C2, chained .pdata fragments)
 // Original VA: 0x00000001424DB770 | File offset: 0x024DAD70
 // Recovery: confirmed (TEXT("PassiveSoundMixModifier") and Z_Construct_UScriptStruct_FPassiveSoundMixModifier) | Matching: see analysis/functions-uht-staticstruct.json

@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00F7E870 (end 0x00F7E904)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetSpawnParameters); calls the native accessor AFortAbilityDecoTool::GetSpawnParameters | Matching: see analysis/functions-uht-exec.json
+void AFortAbilityDecoTool::execGetSpawnParameters(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FAbilityToolSpawnParameters,Z_Param_Out_OutSpawnParamters);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->GetSpawnParameters(Z_Param_Out_OutSpawnParamters);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(AFortAbilityDecoTool, 4227163455u)
 // Original dynamic initializer: RVA 0x000DE780 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<AFortAbilityDecoTool> AutoInitializeAFortAbilityDecoTool(TEXT("AFortAbilityDecoTool"), sizeof(AFortAbilityDecoTool), 4227163455u);

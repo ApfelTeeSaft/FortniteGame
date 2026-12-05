@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFloatCurve();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FAnimCurveBase();  // RVA 0x023C90C0
-struct alignas(8) FFloatCurve
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFloatCurve is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023C7FE0 (end 0x023C8032, chained .pdata fragments)
 // Original VA: 0x00000001423C7FE0 | File offset: 0x023C75E0
 // Recovery: confirmed (TEXT("FloatCurve") and Z_Construct_UScriptStruct_FFloatCurve) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEdGraphSchemaAction();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FEdGraphSchemaAction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x100];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEdGraphSchemaAction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024046C0 (end 0x02404712, chained .pdata fragments)
 // Original VA: 0x00000001424046C0 | File offset: 0x02403CC0
 // Recovery: confirmed (TEXT("EdGraphSchemaAction") and Z_Construct_UScriptStruct_FEdGraphSchemaAction) | Matching: see analysis/functions-uht-staticstruct.json

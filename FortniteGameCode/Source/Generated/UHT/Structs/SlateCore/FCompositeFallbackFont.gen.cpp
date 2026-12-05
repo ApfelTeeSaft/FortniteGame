@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCompositeFallbackFont();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
-struct alignas(8) FCompositeFallbackFont
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCompositeFallbackFont is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145AF70 (end 0x0145AFE1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145AF70 | File offset: 0x0145A570
 // Recovery: confirmed (TEXT("CompositeFallbackFont") and Z_Construct_UScriptStruct_FCompositeFallbackFont) | Matching: see analysis/functions-uht-staticstruct.json

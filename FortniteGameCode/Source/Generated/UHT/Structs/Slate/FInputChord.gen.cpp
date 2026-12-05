@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInputChord();
 	UPackage* Z_Construct_UPackage__Script_Slate();  // RVA 0x015A2B40
-struct alignas(8) FInputChord
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInputChord is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x015A2640 (end 0x015A26B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001415A2640 | File offset: 0x015A1C40
 // Recovery: confirmed (TEXT("InputChord") and Z_Construct_UScriptStruct_FInputChord) | Matching: see analysis/functions-uht-staticstruct.json

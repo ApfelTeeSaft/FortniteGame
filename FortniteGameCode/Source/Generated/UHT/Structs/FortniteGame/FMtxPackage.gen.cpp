@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMtxPackage();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FMtxPackage
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMtxPackage is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010239A0 (end 0x010239F2, chained .pdata fragments)
 // Original VA: 0x00000001410239A0 | File offset: 0x01022FA0
 // Recovery: confirmed (TEXT("MtxPackage") and Z_Construct_UScriptStruct_FMtxPackage) | Matching: see analysis/functions-uht-staticstruct.json

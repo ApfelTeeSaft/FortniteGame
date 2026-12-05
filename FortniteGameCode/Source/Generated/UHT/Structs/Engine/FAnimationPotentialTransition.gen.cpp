@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimationPotentialTransition();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FAnimationPotentialTransition
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimationPotentialTransition is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023CE060 (end 0x023CE0B2, chained .pdata fragments)
 // Original VA: 0x00000001423CE060 | File offset: 0x023CD660
 // Recovery: confirmed (TEXT("AnimationPotentialTransition") and Z_Construct_UScriptStruct_FAnimationPotentialTransition) | Matching: see analysis/functions-uht-staticstruct.json

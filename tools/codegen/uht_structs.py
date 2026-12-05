@@ -63,6 +63,7 @@ from pe import PEImage  # noqa: E402
 from unwind import UNW_FLAG_CHAININFO, parse_unwind  # noqa: E402
 from uht_creators import CREATOR_SIZE, MASK, TEMPLATE  # noqa: E402
 from uht_props import MODELLED_STRUCTS  # noqa: E402
+from uht_layouts import NOT_IN_EVERY_UNIT, blocked_names  # noqa: E402
 
 GEN_DIR = ROOT / "FortniteGameCode" / "Source" / "Generated" / "UHT" / "Structs"
 CTOR_MANIFEST = ROOT / "analysis" / "functions-uht-structs.json"
@@ -372,6 +373,10 @@ def main() -> int:
         symbols[f"?Z_Construct_UPackage_{pname.replace('/', '_')}@@YAPEAVUPackage@@XZ"] = [
             f"0x{pkg_rva:08X}", "package-params"]
     located = package_init_located()   # packages whose init.gen.cpp position is recovered
+    # Classes.gen.h defines every struct of a unique name that no shim defines, with its reflected
+    # members (tools/codegen/uht_layouts.py); the fragment then uses that definition.
+    name_count = Counter(r["cpp"] for r in rows)
+    shim_names = blocked_names()
     for r in sorted(rows, key=lambda r: r["ctor"]):
         short = r["pkg_name"].rsplit("/", 1)[1]
         pkg_fn = f"Z_Construct_UPackage_{r['pkg_name'].replace('/', '_')}"
@@ -411,6 +416,8 @@ def main() -> int:
             f"{super_decl}"
             + (f"// {cpp} is defined in FortniteGameCode/ScriptRecovered.h (UE4.20 members; exec thunks pass it).\n"
                if MODELLED_STRUCTS.get(cpp[1:]) == (r["size"], r["align"]) else
+               f"// {cpp} is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).\n"
+               if name_count[cpp] == 1 and cpp not in shim_names and cpp not in NOT_IN_EVERY_UNIT else
                f"struct alignas({r['align']}) {cpp}\n{{\n\tstatic class UScriptStruct* StaticStruct();\n"
                f"\tunsigned char Opaque[0x{r['size']:X}];  // layout not reconstructed; sizeof/alignof from FStructParams\n}};\n")
             + f"// Original FortniteClient-Win64-Shipping.exe: RVA 0x{ss:08X} (end 0x{ss_end:08X}, chained .pdata fragments"

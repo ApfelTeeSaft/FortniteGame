@@ -52,6 +52,26 @@ void AFortPlayerControllerAthena::execClientReceiveSquadQuickChatMessage(UObject
 	P_THIS->ClientReceiveSquadQuickChatMessage_Implementation(Z_Param_ChatEntry,Z_Param_SenderPC);
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01079D70 (end 0x01079E37)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execClientSendMatchStatsForPlayer) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerControllerAthena::execClientSendMatchStatsForPlayer(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FAthenaMatchStats,Z_Param_Stats);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->ClientSendMatchStatsForPlayer_Implementation(Z_Param_Stats);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01079E40 (end 0x01079EC4)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execClientSendTeamStatsForPlayer) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerControllerAthena::execClientSendTeamStatsForPlayer(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FAthenaMatchTeamStats,Z_Param_TeamStats);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->ClientSendTeamStatsForPlayer_Implementation(Z_Param_TeamStats);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0107A000 (end 0x0107A0B5)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execClientUnreliableSendMessage) | Matching: see analysis/functions-uht-exec.json
 void AFortPlayerControllerAthena::execClientUnreliableSendMessage(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -113,6 +133,15 @@ void AFortPlayerControllerAthena::execGetRevertPlayerListenerChangeFlag(UObject*
 	P_FINISH;
 	P_NATIVE_BEGIN;
 	*(bool*)Z_Param__Result=P_THIS->GetRevertPlayerListenerChangeFlag();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0107B0A0 (end 0x0107B0CB)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execIsInAircraft); calls the native accessor AFortPlayerControllerAthena::IsInAircraft | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerControllerAthena::execIsInAircraft(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsInAircraft();
 	P_NATIVE_END;
 }
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0107B910 (end 0x0107B9D9)

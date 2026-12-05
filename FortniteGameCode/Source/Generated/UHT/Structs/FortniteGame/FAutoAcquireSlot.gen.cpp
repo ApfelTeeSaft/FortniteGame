@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAutoAcquireSlot();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FAIHotSpotSlotInfo();  // RVA 0x00F5AB80
-struct alignas(8) FAutoAcquireSlot
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAutoAcquireSlot is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F90D80 (end 0x00F90DD2, chained .pdata fragments)
 // Original VA: 0x0000000140F90D80 | File offset: 0x00F90380
 // Recovery: confirmed (TEXT("AutoAcquireSlot") and Z_Construct_UScriptStruct_FAutoAcquireSlot) | Matching: see analysis/functions-uht-staticstruct.json

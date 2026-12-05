@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FColorGradingSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(16) FColorGradingSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x150];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FColorGradingSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024C53A0 (end 0x024C53F2, chained .pdata fragments)
 // Original VA: 0x00000001424C53A0 | File offset: 0x024C49A0
 // Recovery: confirmed (TEXT("ColorGradingSettings") and Z_Construct_UScriptStruct_FColorGradingSettings) | Matching: see analysis/functions-uht-staticstruct.json

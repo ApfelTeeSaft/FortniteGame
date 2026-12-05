@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCommonNumberFormattingOptions();
 	UPackage* Z_Construct_UPackage__Script_CommonUI();  // RVA 0x002CBDF0
-struct alignas(4) FCommonNumberFormattingOptions
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x14];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCommonNumberFormattingOptions is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x002CA280 (end 0x002CA2F1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001402CA280 | File offset: 0x002C9880
 // Recovery: confirmed (TEXT("CommonNumberFormattingOptions") and Z_Construct_UScriptStruct_FCommonNumberFormattingOptions) | Matching: see analysis/functions-uht-staticstruct.json

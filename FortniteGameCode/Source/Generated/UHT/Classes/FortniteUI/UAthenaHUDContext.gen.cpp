@@ -13,6 +13,15 @@ void UAthenaHUDContext::execIsInSelectWidgetToMoveMode(UObject* Context, FFrame&
 	*(bool*)Z_Param__Result=P_THIS->IsInSelectWidgetToMoveMode();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028825C0 (end 0x028825EB)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execIsSwapping); calls the native accessor UAthenaHUDContext::IsSwapping | Matching: see analysis/functions-uht-exec.json
+void UAthenaHUDContext::execIsSwapping(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsSwapping();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02882A10 (end 0x02882A90)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execSelectWidgetToMove); calls the native accessor UAthenaHUDContext::SelectWidgetToMove | Matching: see analysis/functions-uht-exec.json
 void UAthenaHUDContext::execSelectWidgetToMove(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

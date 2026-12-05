@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FHyperlinkStyle();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();  // RVA 0x0145D1D0
-struct alignas(8) FHyperlinkStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x418];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FHyperlinkStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B570 (end 0x0145B5E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B570 | File offset: 0x0145AB70
 // Recovery: confirmed (TEXT("HyperlinkStyle") and Z_Construct_UScriptStruct_FHyperlinkStyle) | Matching: see analysis/functions-uht-staticstruct.json

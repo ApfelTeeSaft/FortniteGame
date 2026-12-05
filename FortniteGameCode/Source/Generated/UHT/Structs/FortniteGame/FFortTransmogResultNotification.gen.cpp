@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortTransmogResultNotification();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortTransmogResultNotification
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortTransmogResultNotification is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01030010 (end 0x01030062, chained .pdata fragments)
 // Original VA: 0x0000000141030010 | File offset: 0x0102F610
 // Recovery: confirmed (TEXT("FortTransmogResultNotification") and Z_Construct_UScriptStruct_FFortTransmogResultNotification) | Matching: see analysis/functions-uht-staticstruct.json

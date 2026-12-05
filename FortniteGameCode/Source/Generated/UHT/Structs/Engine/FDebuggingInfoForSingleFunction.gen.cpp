@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDebuggingInfoForSingleFunction();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FDebuggingInfoForSingleFunction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x190];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDebuggingInfoForSingleFunction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023E3170 (end 0x023E31C2, chained .pdata fragments)
 // Original VA: 0x00000001423E3170 | File offset: 0x023E2770
 // Recovery: confirmed (TEXT("DebuggingInfoForSingleFunction") and Z_Construct_UScriptStruct_FDebuggingInfoForSingleFunction) | Matching: see analysis/functions-uht-staticstruct.json

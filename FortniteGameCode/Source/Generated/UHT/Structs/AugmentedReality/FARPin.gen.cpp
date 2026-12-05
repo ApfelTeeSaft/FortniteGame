@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FARPin();
 	UPackage* Z_Construct_UPackage__Script_AugmentedReality();  // RVA 0x02921AF0
-struct alignas(8) FARPin
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FARPin is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02921690 (end 0x02921701, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000142921690 | File offset: 0x02920C90
 // Recovery: confirmed (TEXT("ARPin") and Z_Construct_UScriptStruct_FARPin) | Matching: see analysis/functions-uht-staticstruct.json

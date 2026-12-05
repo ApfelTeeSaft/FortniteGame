@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayResourceSet();
 	UPackage* Z_Construct_UPackage__Script_GameplayTasks();  // RVA 0x01C9B000
-struct alignas(2) FGameplayResourceSet
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x2];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayResourceSet is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C9AA60 (end 0x01C9AAD1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C9AA60 | File offset: 0x01C9A060
 // Recovery: confirmed (TEXT("GameplayResourceSet") and Z_Construct_UScriptStruct_FGameplayResourceSet) | Matching: see analysis/functions-uht-staticstruct.json

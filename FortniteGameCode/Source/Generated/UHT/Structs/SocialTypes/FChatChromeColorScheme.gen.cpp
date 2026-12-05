@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FChatChromeColorScheme();
 	UPackage* Z_Construct_UPackage__Script_SocialTypes();  // RVA 0x0077FD40
-struct alignas(4) FChatChromeColorScheme
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FChatChromeColorScheme is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0077F740 (end 0x0077F7B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014077F740 | File offset: 0x0077ED40
 // Recovery: confirmed (TEXT("ChatChromeColorScheme") and Z_Construct_UScriptStruct_FChatChromeColorScheme) | Matching: see analysis/functions-uht-staticstruct.json

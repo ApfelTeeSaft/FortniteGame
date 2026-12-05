@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortSafeZoneDefinition();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortSafeZoneDefinition
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x188];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortSafeZoneDefinition is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0109D630 (end 0x0109D682, chained .pdata fragments)
 // Original VA: 0x000000014109D630 | File offset: 0x0109CC30
 // Recovery: confirmed (TEXT("FortSafeZoneDefinition") and Z_Construct_UScriptStruct_FFortSafeZoneDefinition) | Matching: see analysis/functions-uht-staticstruct.json

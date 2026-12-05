@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0288F330 (end 0x0288F3B2)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetBangVisibility); calls the native accessor UFortBangWrapper::SetBangVisibility | Matching: see analysis/functions-uht-exec.json
+void UFortBangWrapper::execSetBangVisibility(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_UBOOL(Z_Param_InVisible);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetBangVisibility(Z_Param_InVisible);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortBangWrapper, 2291471942u)
 // Original dynamic initializer: RVA 0x0023E380 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortBangWrapper> AutoInitializeUFortBangWrapper(TEXT("UFortBangWrapper"), sizeof(UFortBangWrapper), 2291471942u);

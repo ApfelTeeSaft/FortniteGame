@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FCompositeSection();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FAnimLinkableElement();  // RVA 0x023CF4D0
-struct alignas(8) FCompositeSection
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCompositeSection is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023CE1E0 (end 0x023CE232, chained .pdata fragments)
 // Original VA: 0x00000001423CE1E0 | File offset: 0x023CD7E0
 // Recovery: confirmed (TEXT("CompositeSection") and Z_Construct_UScriptStruct_FCompositeSection) | Matching: see analysis/functions-uht-staticstruct.json

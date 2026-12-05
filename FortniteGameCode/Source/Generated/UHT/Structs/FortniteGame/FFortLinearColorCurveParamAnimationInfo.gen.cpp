@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortLinearColorCurveParamAnimationInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFortLinearColorCurveAnimationInfo();  // RVA 0x00FDC3D0
-struct alignas(8) FFortLinearColorCurveParamAnimationInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortLinearColorCurveParamAnimationInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FDB1B0 (end 0x00FDB202, chained .pdata fragments)
 // Original VA: 0x0000000140FDB1B0 | File offset: 0x00FDA7B0
 // Recovery: confirmed (TEXT("FortLinearColorCurveParamAnimationInfo") and Z_Construct_UScriptStruct_FFortLinearColorCurveParamAnimationInfo) | Matching: see analysis/functions-uht-staticstruct.json

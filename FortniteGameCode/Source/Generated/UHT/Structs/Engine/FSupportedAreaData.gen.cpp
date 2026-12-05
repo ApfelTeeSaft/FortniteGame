@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSupportedAreaData();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FSupportedAreaData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSupportedAreaData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0248B390 (end 0x0248B3E2, chained .pdata fragments)
 // Original VA: 0x000000014248B390 | File offset: 0x0248A990
 // Recovery: confirmed (TEXT("SupportedAreaData") and Z_Construct_UScriptStruct_FSupportedAreaData) | Matching: see analysis/functions-uht-staticstruct.json

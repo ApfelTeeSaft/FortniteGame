@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010A6C50 (end 0x010A6C7B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execAreBuildingsLoaded); calls the native accessor AFortSaveFileBuildingInstructionsHandler::AreBuildingsLoaded | Matching: see analysis/functions-uht-exec.json
+void AFortSaveFileBuildingInstructionsHandler::execAreBuildingsLoaded(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->AreBuildingsLoaded();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(AFortSaveFileBuildingInstructionsHandler, 3222933262u)
 // Original dynamic initializer: RVA 0x00112AB0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<AFortSaveFileBuildingInstructionsHandler> AutoInitializeAFortSaveFileBuildingInstructionsHandler(TEXT("AFortSaveFileBuildingInstructionsHandler"), sizeof(AFortSaveFileBuildingInstructionsHandler), 3222933262u);

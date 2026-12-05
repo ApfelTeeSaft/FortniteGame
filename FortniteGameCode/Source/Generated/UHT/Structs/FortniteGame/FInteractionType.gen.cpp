@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInteractionType();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FInteractionType
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInteractionType is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01006660 (end 0x010066B2, chained .pdata fragments)
 // Original VA: 0x0000000141006660 | File offset: 0x01005C60
 // Recovery: confirmed (TEXT("InteractionType") and Z_Construct_UScriptStruct_FInteractionType) | Matching: see analysis/functions-uht-staticstruct.json

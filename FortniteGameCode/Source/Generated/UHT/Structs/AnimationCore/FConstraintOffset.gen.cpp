@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FConstraintOffset();
 	UPackage* Z_Construct_UPackage__Script_AnimationCore();  // RVA 0x01AD02A0
-struct alignas(16) FConstraintOffset
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FConstraintOffset is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01ACFE40 (end 0x01ACFEB1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141ACFE40 | File offset: 0x01ACF440
 // Recovery: confirmed (TEXT("ConstraintOffset") and Z_Construct_UScriptStruct_FConstraintOffset) | Matching: see analysis/functions-uht-staticstruct.json

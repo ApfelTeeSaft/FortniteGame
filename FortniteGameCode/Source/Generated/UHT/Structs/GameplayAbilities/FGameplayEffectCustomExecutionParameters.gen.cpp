@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayEffectCustomExecutionParameters();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FGameplayEffectCustomExecutionParameters
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayEffectCustomExecutionParameters is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00563DB0 (end 0x00563E02, chained .pdata fragments)
 // Original VA: 0x0000000140563DB0 | File offset: 0x005633B0
 // Recovery: confirmed (TEXT("GameplayEffectCustomExecutionParameters") and Z_Construct_UScriptStruct_FGameplayEffectCustomExecutionParameters) | Matching: see analysis/functions-uht-staticstruct.json

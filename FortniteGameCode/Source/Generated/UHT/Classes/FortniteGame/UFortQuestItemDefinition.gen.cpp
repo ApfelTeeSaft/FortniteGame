@@ -13,6 +13,24 @@ void UFortQuestItemDefinition::execExpandsStormShield(UObject* Context, FFrame& 
 	*(bool*)Z_Param__Result=P_THIS->ExpandsStormShield();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01097FF0 (end 0x01098024)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetCategory); calls the native accessor UFortQuestItemDefinition::GetCategory | Matching: see analysis/functions-uht-exec.json
+void UFortQuestItemDefinition::execGetCategory(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FDataTableRowHandle*)Z_Param__Result=P_THIS->GetCategory();
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010986F0 (end 0x01098724)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetPrerequisiteObjective); calls the native accessor UFortQuestItemDefinition::GetPrerequisiteObjective | Matching: see analysis/functions-uht-exec.json
+void UFortQuestItemDefinition::execGetPrerequisiteObjective(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FDataTableRowHandle*)Z_Param__Result=P_THIS->GetPrerequisiteObjective();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01098D40 (end 0x01098D6B)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execGetRewardType); calls the native accessor UFortQuestItemDefinition::GetRewardType | Matching: see analysis/functions-uht-exec.json
 void UFortQuestItemDefinition::execGetRewardType(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

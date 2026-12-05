@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayAbilityTargetData_SingleTargetHit();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
 UScriptStruct* Z_Construct_UScriptStruct_FGameplayAbilityTargetData();  // RVA 0x0055C9E0
-struct alignas(8) FGameplayAbilityTargetData_SingleTargetHit
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayAbilityTargetData_SingleTargetHit is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0055B800 (end 0x0055B852, chained .pdata fragments)
 // Original VA: 0x000000014055B800 | File offset: 0x0055AE00
 // Recovery: confirmed (TEXT("GameplayAbilityTargetData_SingleTargetHit") and Z_Construct_UScriptStruct_FGameplayAbilityTargetData_SingleTargetHit) | Matching: see analysis/functions-uht-staticstruct.json

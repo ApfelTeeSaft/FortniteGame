@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FStaticSwitchParameter();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FStaticSwitchParameter
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FStaticSwitchParameter is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024E7550 (end 0x024E75A2, chained .pdata fragments)
 // Original VA: 0x00000001424E7550 | File offset: 0x024E6B50
 // Recovery: confirmed (TEXT("StaticSwitchParameter") and Z_Construct_UScriptStruct_FStaticSwitchParameter) | Matching: see analysis/functions-uht-staticstruct.json

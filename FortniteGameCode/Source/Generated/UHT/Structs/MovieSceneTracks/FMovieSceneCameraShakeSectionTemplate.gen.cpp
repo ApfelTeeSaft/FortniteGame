@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneCameraShakeSectionTemplate();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneAdditiveCameraAnimationTemplate();  // RVA 0x01B52CF0
-struct alignas(8) FMovieSceneCameraShakeSectionTemplate
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x48];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneCameraShakeSectionTemplate is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B50E50 (end 0x01B50EC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B50E50 | File offset: 0x01B50450
 // Recovery: confirmed (TEXT("MovieSceneCameraShakeSectionTemplate") and Z_Construct_UScriptStruct_FMovieSceneCameraShakeSectionTemplate) | Matching: see analysis/functions-uht-staticstruct.json

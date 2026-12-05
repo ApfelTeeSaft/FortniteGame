@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneColorKeyStruct();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneKeyStruct();  // RVA 0x01AC6050
-struct alignas(8) FMovieSceneColorKeyStruct
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneColorKeyStruct is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B50ED0 (end 0x01B50F41, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B50ED0 | File offset: 0x01B504D0
 // Recovery: confirmed (TEXT("MovieSceneColorKeyStruct") and Z_Construct_UScriptStruct_FMovieSceneColorKeyStruct) | Matching: see analysis/functions-uht-staticstruct.json

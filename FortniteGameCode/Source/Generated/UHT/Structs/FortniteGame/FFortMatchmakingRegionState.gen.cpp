@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMatchmakingRegionState();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortMatchmakingRegionState
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMatchmakingRegionState is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010A5400 (end 0x010A5452, chained .pdata fragments)
 // Original VA: 0x00000001410A5400 | File offset: 0x010A4A00
 // Recovery: confirmed (TEXT("FortMatchmakingRegionState") and Z_Construct_UScriptStruct_FFortMatchmakingRegionState) | Matching: see analysis/functions-uht-staticstruct.json

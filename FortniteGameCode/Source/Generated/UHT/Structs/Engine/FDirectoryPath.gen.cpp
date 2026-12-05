@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDirectoryPath();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FDirectoryPath
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDirectoryPath is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240AE60 (end 0x0240AED1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240AE60 | File offset: 0x0240A460
 // Recovery: confirmed (TEXT("DirectoryPath") and Z_Construct_UScriptStruct_FDirectoryPath) | Matching: see analysis/functions-uht-staticstruct.json

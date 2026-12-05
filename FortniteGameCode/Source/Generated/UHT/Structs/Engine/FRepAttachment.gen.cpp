@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FRepAttachment();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FRepAttachment
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRepAttachment is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240B9E0 (end 0x0240BA51, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240B9E0 | File offset: 0x0240AFE0
 // Recovery: confirmed (TEXT("RepAttachment") and Z_Construct_UScriptStruct_FRepAttachment) | Matching: see analysis/functions-uht-staticstruct.json

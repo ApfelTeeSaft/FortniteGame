@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCaptureProtocolID();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneCapture();  // RVA 0x01D5A550
-struct alignas(8) FCaptureProtocolID
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCaptureProtocolID is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D5A0A0 (end 0x01D5A111, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D5A0A0 | File offset: 0x01D596A0
 // Recovery: confirmed (TEXT("CaptureProtocolID") and Z_Construct_UScriptStruct_FCaptureProtocolID) | Matching: see analysis/functions-uht-staticstruct.json

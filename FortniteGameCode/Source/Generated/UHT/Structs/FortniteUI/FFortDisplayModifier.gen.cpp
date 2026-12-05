@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortDisplayModifier();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FFortDisplayModifier
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortDisplayModifier is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02911940 (end 0x02911992, chained .pdata fragments)
 // Original VA: 0x0000000142911940 | File offset: 0x02910F40
 // Recovery: confirmed (TEXT("FortDisplayModifier") and Z_Construct_UScriptStruct_FFortDisplayModifier) | Matching: see analysis/functions-uht-staticstruct.json

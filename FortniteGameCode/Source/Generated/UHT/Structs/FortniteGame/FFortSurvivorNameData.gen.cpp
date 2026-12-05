@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortSurvivorNameData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortSurvivorNameData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortSurvivorNameData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010B3100 (end 0x010B3152, chained .pdata fragments)
 // Original VA: 0x00000001410B3100 | File offset: 0x010B2700
 // Recovery: confirmed (TEXT("FortSurvivorNameData") and Z_Construct_UScriptStruct_FFortSurvivorNameData) | Matching: see analysis/functions-uht-staticstruct.json

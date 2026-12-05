@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortPlayerScoreReport();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortPlayerScoreReport
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x298];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortPlayerScoreReport is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01065320 (end 0x01065372, chained .pdata fragments)
 // Original VA: 0x0000000141065320 | File offset: 0x01064920
 // Recovery: confirmed (TEXT("FortPlayerScoreReport") and Z_Construct_UScriptStruct_FFortPlayerScoreReport) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAttributeClamp();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FAttributeClamp
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAttributeClamp is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FE40B0 (end 0x00FE4102, chained .pdata fragments)
 // Original VA: 0x0000000140FE40B0 | File offset: 0x00FE36B0
 // Recovery: confirmed (TEXT("AttributeClamp") and Z_Construct_UScriptStruct_FAttributeClamp) | Matching: see analysis/functions-uht-staticstruct.json

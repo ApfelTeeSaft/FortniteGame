@@ -13,6 +13,16 @@ void UBacchusButton::execOnClicked(UObject* Context, FFrame& Stack, void* const 
 	P_THIS->OnClicked_Implementation();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02889BB0 (end 0x02889C4D)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execOnHUDStateUpdate) | Matching: see analysis/functions-uht-exec.json
+void UBacchusButton::execOnHUDStateUpdate(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FFortHUDState,Z_Param_Out_NewState);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnHUDStateUpdate_Implementation(Z_Param_Out_NewState);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0288A290 (end 0x0288A314)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execSetButtonSprite) | Matching: see analysis/functions-uht-exec.json
 void UBacchusButton::execSetButtonSprite(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

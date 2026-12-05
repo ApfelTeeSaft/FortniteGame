@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FLobbyPlayerStateInfoArray();
 	UPackage* Z_Construct_UPackage__Script_Lobby();  // RVA 0x005C25F0
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializer();  // RVA 0x02496310
-struct alignas(8) FLobbyPlayerStateInfoArray
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLobbyPlayerStateInfoArray is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x005C2140 (end 0x005C21B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001405C2140 | File offset: 0x005C1740
 // Recovery: confirmed (TEXT("LobbyPlayerStateInfoArray") and Z_Construct_UScriptStruct_FLobbyPlayerStateInfoArray) | Matching: see analysis/functions-uht-staticstruct.json

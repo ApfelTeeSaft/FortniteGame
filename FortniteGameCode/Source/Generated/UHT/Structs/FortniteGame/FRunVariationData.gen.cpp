@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FRunVariationData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FRunVariationData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRunVariationData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F91200 (end 0x00F91252, chained .pdata fragments)
 // Original VA: 0x0000000140F91200 | File offset: 0x00F90800
 // Recovery: confirmed (TEXT("RunVariationData") and Z_Construct_UScriptStruct_FRunVariationData) | Matching: see analysis/functions-uht-staticstruct.json

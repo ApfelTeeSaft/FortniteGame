@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTileGroupMapInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FTileGroupMapInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTileGroupMapInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010F1760 (end 0x010F17B2, chained .pdata fragments)
 // Original VA: 0x00000001410F1760 | File offset: 0x010F0D60
 // Recovery: confirmed (TEXT("TileGroupMapInfo") and Z_Construct_UScriptStruct_FTileGroupMapInfo) | Matching: see analysis/functions-uht-staticstruct.json

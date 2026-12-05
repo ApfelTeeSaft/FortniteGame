@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FExpeditionSlot();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FExpeditionSlot
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FExpeditionSlot is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FFA530 (end 0x00FFA582, chained .pdata fragments)
 // Original VA: 0x0000000140FFA530 | File offset: 0x00FF9B30
 // Recovery: confirmed (TEXT("ExpeditionSlot") and Z_Construct_UScriptStruct_FExpeditionSlot) | Matching: see analysis/functions-uht-staticstruct.json

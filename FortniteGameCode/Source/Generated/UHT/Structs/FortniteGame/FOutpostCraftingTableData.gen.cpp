@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FOutpostCraftingTableData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FOutpostCraftingTableData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOutpostCraftingTableData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010504B0 (end 0x01050521, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001410504B0 | File offset: 0x0104FAB0
 // Recovery: confirmed (TEXT("OutpostCraftingTableData") and Z_Construct_UScriptStruct_FOutpostCraftingTableData) | Matching: see analysis/functions-uht-staticstruct.json

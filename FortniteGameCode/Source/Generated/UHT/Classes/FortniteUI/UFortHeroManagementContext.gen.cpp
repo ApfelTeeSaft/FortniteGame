@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028B8310 (end 0x028B833B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execIsShowingStatsScreen); calls the native accessor UFortHeroManagementContext::IsShowingStatsScreen | Matching: see analysis/functions-uht-exec.json
+void UFortHeroManagementContext::execIsShowingStatsScreen(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsShowingStatsScreen();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortHeroManagementContext, 3448517921u)
 // Original dynamic initializer: RVA 0x00247780 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortHeroManagementContext> AutoInitializeUFortHeroManagementContext(TEXT("UFortHeroManagementContext"), sizeof(UFortHeroManagementContext), 3448517921u);

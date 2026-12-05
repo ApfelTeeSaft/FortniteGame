@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayTagTableRow();
 	UPackage* Z_Construct_UPackage__Script_GameplayTags();  // RVA 0x01C94090
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FGameplayTagTableRow
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayTagTableRow is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C93670 (end 0x01C936E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C93670 | File offset: 0x01C92C70
 // Recovery: confirmed (TEXT("GameplayTagTableRow") and Z_Construct_UScriptStruct_FGameplayTagTableRow) | Matching: see analysis/functions-uht-staticstruct.json

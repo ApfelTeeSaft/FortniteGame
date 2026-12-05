@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPaintContext();
 	UPackage* Z_Construct_UPackage__Script_UMG();  // RVA 0x01BFD110
-struct alignas(8) FPaintContext
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPaintContext is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01BFAFF0 (end 0x01BFB061, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141BFAFF0 | File offset: 0x01BFA5F0
 // Recovery: confirmed (TEXT("PaintContext") and Z_Construct_UScriptStruct_FPaintContext) | Matching: see analysis/functions-uht-staticstruct.json

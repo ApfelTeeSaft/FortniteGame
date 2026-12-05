@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBTDecoratorLogic();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(2) FBTDecoratorLogic
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBTDecoratorLogic is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D22B60 (end 0x01D22BB2, chained .pdata fragments)
 // Original VA: 0x0000000141D22B60 | File offset: 0x01D22160
 // Recovery: confirmed (TEXT("BTDecoratorLogic") and Z_Construct_UScriptStruct_FBTDecoratorLogic) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLayerActorStats();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FLayerActorStats
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLayerActorStats is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02470070 (end 0x024700C2, chained .pdata fragments)
 // Original VA: 0x0000000142470070 | File offset: 0x0246F670
 // Recovery: confirmed (TEXT("LayerActorStats") and Z_Construct_UScriptStruct_FLayerActorStats) | Matching: see analysis/functions-uht-staticstruct.json

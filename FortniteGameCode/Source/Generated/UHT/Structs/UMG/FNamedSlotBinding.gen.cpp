@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FNamedSlotBinding();
 	UPackage* Z_Construct_UPackage__Script_UMG();  // RVA 0x01BFD110
-struct alignas(8) FNamedSlotBinding
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FNamedSlotBinding is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01BFAF70 (end 0x01BFAFE1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141BFAF70 | File offset: 0x01BFA570
 // Recovery: confirmed (TEXT("NamedSlotBinding") and Z_Construct_UScriptStruct_FNamedSlotBinding) | Matching: see analysis/functions-uht-staticstruct.json

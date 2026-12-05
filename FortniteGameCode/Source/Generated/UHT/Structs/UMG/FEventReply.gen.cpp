@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEventReply();
 	UPackage* Z_Construct_UPackage__Script_UMG();  // RVA 0x01BFD110
-struct alignas(8) FEventReply
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEventReply is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01BF2CA0 (end 0x01BF2CF2, chained .pdata fragments)
 // Original VA: 0x0000000141BF2CA0 | File offset: 0x01BF22A0
 // Recovery: confirmed (TEXT("EventReply") and Z_Construct_UScriptStruct_FEventReply) | Matching: see analysis/functions-uht-staticstruct.json

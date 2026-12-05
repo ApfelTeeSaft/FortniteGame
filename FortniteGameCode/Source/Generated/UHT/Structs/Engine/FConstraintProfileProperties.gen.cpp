@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FConstraintProfileProperties();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FConstraintProfileProperties
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x104];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FConstraintProfileProperties is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023F7480 (end 0x023F74D2, chained .pdata fragments)
 // Original VA: 0x00000001423F7480 | File offset: 0x023F6A80
 // Recovery: confirmed (TEXT("ConstraintProfileProperties") and Z_Construct_UScriptStruct_FConstraintProfileProperties) | Matching: see analysis/functions-uht-staticstruct.json

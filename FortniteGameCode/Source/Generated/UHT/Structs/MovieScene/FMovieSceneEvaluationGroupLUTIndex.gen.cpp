@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneEvaluationGroupLUTIndex();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
-struct alignas(4) FMovieSceneEvaluationGroupLUTIndex
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneEvaluationGroupLUTIndex is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC3E60 (end 0x01AC3ED1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC3E60 | File offset: 0x01AC3460
 // Recovery: confirmed (TEXT("MovieSceneEvaluationGroupLUTIndex") and Z_Construct_UScriptStruct_FMovieSceneEvaluationGroupLUTIndex) | Matching: see analysis/functions-uht-staticstruct.json

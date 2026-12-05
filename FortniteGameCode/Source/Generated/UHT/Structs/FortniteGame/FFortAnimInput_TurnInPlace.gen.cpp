@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAnimInput_TurnInPlace();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAnimInput_TurnInPlace
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAnimInput_TurnInPlace is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F98C90 (end 0x00F98CE2, chained .pdata fragments)
 // Original VA: 0x0000000140F98C90 | File offset: 0x00F98290
 // Recovery: confirmed (TEXT("FortAnimInput_TurnInPlace") and Z_Construct_UScriptStruct_FFortAnimInput_TurnInPlace) | Matching: see analysis/functions-uht-staticstruct.json

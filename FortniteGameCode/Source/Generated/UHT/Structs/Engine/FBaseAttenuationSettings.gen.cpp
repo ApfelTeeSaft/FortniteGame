@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBaseAttenuationSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FBaseAttenuationSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBaseAttenuationSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023DA890 (end 0x023DA8E2, chained .pdata fragments)
 // Original VA: 0x00000001423DA890 | File offset: 0x023D9E90
 // Recovery: confirmed (TEXT("BaseAttenuationSettings") and Z_Construct_UScriptStruct_FBaseAttenuationSettings) | Matching: see analysis/functions-uht-staticstruct.json

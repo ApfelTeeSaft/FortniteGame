@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTrackMovement();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FTrackMovement
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTrackMovement is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010CA790 (end 0x010CA7E2, chained .pdata fragments)
 // Original VA: 0x00000001410CA790 | File offset: 0x010C9D90
 // Recovery: confirmed (TEXT("TrackMovement") and Z_Construct_UScriptStruct_FTrackMovement) | Matching: see analysis/functions-uht-staticstruct.json

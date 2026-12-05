@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAppleARKitCamera();
 	UPackage* Z_Construct_UPackage__Script_AppleARKit();  // RVA 0x00806610
-struct alignas(16) FAppleARKitCamera
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x80];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAppleARKitCamera is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00806190 (end 0x00806201, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140806190 | File offset: 0x00805790
 // Recovery: confirmed (TEXT("AppleARKitCamera") and Z_Construct_UScriptStruct_FAppleARKitCamera) | Matching: see analysis/functions-uht-staticstruct.json

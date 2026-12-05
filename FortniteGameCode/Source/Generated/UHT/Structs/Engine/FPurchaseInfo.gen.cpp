@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPurchaseInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FPurchaseInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPurchaseInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0248B330 (end 0x0248B382, chained .pdata fragments)
 // Original VA: 0x000000014248B330 | File offset: 0x0248A930
 // Recovery: confirmed (TEXT("PurchaseInfo") and Z_Construct_UScriptStruct_FPurchaseInfo) | Matching: see analysis/functions-uht-staticstruct.json

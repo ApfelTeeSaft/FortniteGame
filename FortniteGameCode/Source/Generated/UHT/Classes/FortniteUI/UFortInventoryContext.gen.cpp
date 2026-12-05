@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028C4730 (end 0x028C475B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetCountOfVaultLimitedItems); calls the native accessor UFortInventoryContext::GetCountOfVaultLimitedItems | Matching: see analysis/functions-uht-exec.json
+void UFortInventoryContext::execGetCountOfVaultLimitedItems(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetCountOfVaultLimitedItems();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortInventoryContext, 2065307808u)
 // Original dynamic initializer: RVA 0x0024A0F0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortInventoryContext> AutoInitializeUFortInventoryContext(TEXT("UFortInventoryContext"), sizeof(UFortInventoryContext), 2065307808u);

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FComboButtonStyle();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();  // RVA 0x0145D1D0
-struct alignas(8) FComboButtonStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x340];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FComboButtonStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145AEF0 (end 0x0145AF61, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145AEF0 | File offset: 0x0145A4F0
 // Recovery: confirmed (TEXT("ComboButtonStyle") and Z_Construct_UScriptStruct_FComboButtonStyle) | Matching: see analysis/functions-uht-staticstruct.json

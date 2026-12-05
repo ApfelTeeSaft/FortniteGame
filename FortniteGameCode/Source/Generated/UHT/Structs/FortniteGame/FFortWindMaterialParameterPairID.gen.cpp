@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortWindMaterialParameterPairID();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortWindMaterialParameterPairID
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortWindMaterialParameterPairID is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010DC670 (end 0x010DC6C2, chained .pdata fragments)
 // Original VA: 0x00000001410DC670 | File offset: 0x010DBC70
 // Recovery: confirmed (TEXT("FortWindMaterialParameterPairID") and Z_Construct_UScriptStruct_FFortWindMaterialParameterPairID) | Matching: see analysis/functions-uht-staticstruct.json

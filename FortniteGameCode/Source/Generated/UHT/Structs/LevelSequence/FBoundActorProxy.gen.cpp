@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBoundActorProxy();
 	UPackage* Z_Construct_UPackage__Script_LevelSequence();  // RVA 0x01D4F0E0
-struct alignas(1) FBoundActorProxy
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBoundActorProxy is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D4E8C0 (end 0x01D4E931, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D4E8C0 | File offset: 0x01D4DEC0
 // Recovery: confirmed (TEXT("BoundActorProxy") and Z_Construct_UScriptStruct_FBoundActorProxy) | Matching: see analysis/functions-uht-staticstruct.json

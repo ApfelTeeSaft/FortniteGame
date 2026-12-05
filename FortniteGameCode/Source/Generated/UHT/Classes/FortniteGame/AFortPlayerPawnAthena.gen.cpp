@@ -13,6 +13,16 @@ void AFortPlayerPawnAthena::execIsInVehicle(UObject* Context, FFrame& Stack, voi
 	*(bool*)Z_Param__Result=P_THIS->IsInVehicle();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01082B70 (end 0x01082C65)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execNetMulticast_Athena_BatchedDamageCues) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerPawnAthena::execNetMulticast_Athena_BatchedDamageCues(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FAthenaBatchedDamageGameplayCues,Z_Param_BatchData);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->NetMulticast_Athena_BatchedDamageCues_Implementation(Z_Param_BatchData);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01082C70 (end 0x01082DF8)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execNetMulticast_InvokeGameplayCueAdded) | Matching: see analysis/functions-uht-exec.json
 void AFortPlayerPawnAthena::execNetMulticast_InvokeGameplayCueAdded(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

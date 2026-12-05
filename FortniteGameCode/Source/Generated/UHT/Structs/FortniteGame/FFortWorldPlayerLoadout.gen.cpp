@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortWorldPlayerLoadout();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortWorldPlayerLoadout
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x140];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortWorldPlayerLoadout is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01037C90 (end 0x01037CE2, chained .pdata fragments)
 // Original VA: 0x0000000141037C90 | File offset: 0x01037290
 // Recovery: confirmed (TEXT("FortWorldPlayerLoadout") and Z_Construct_UScriptStruct_FFortWorldPlayerLoadout) | Matching: see analysis/functions-uht-staticstruct.json

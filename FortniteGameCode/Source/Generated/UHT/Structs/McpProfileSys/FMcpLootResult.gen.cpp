@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMcpLootResult();
 	UPackage* Z_Construct_UPackage__Script_McpProfileSys();  // RVA 0x007AFA20
-struct alignas(8) FMcpLootResult
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMcpLootResult is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007AF190 (end 0x007AF201, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407AF190 | File offset: 0x007AE790
 // Recovery: confirmed (TEXT("McpLootResult") and Z_Construct_UScriptStruct_FMcpLootResult) | Matching: see analysis/functions-uht-staticstruct.json

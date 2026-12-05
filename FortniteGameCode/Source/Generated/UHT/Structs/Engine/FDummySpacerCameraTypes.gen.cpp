@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDummySpacerCameraTypes();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(1) FDummySpacerCameraTypes
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDummySpacerCameraTypes is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023EA390 (end 0x023EA3E2, chained .pdata fragments)
 // Original VA: 0x00000001423EA390 | File offset: 0x023E9990
 // Recovery: confirmed (TEXT("DummySpacerCameraTypes") and Z_Construct_UScriptStruct_FDummySpacerCameraTypes) | Matching: see analysis/functions-uht-staticstruct.json

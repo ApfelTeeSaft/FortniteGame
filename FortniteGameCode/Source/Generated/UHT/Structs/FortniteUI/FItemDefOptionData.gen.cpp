@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FItemDefOptionData();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
 UScriptStruct* Z_Construct_UScriptStruct_FRadialOptionData();  // RVA 0x028E8530
-struct alignas(8) FItemDefOptionData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x98];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FItemDefOptionData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028E68C0 (end 0x028E6912, chained .pdata fragments)
 // Original VA: 0x00000001428E68C0 | File offset: 0x028E5EC0
 // Recovery: confirmed (TEXT("ItemDefOptionData") and Z_Construct_UScriptStruct_FItemDefOptionData) | Matching: see analysis/functions-uht-staticstruct.json

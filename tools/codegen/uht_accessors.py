@@ -25,6 +25,16 @@ Such natives are defined out of line, one translation unit per package
 .cpp, apart from the exec thunks, which therefore call them. Their members are declared at their
 offsets in Classes.gen.h. A thunk's call then resolves through the accessor's exact match.
 
+A scalar getter or setter whose offset no reflected property of the class chain covers is
+accepted too, when every property's extent and every bool's location is known (so the bytes are
+known to be free) and the UFunction's type fits the access width. Its member is declared with
+the UFunction's type and a name inferred from the UFunction's in UE's conventions (GetX and
+SetX name X, a bool takes the b prefix; a getter's name wins over a setter's). That is a
+descriptive alias, not the original name, and the declaration says so. A setter without the
+Set prefix names it after its parameter. An accessor whose member no such name fits, or whose
+name a declared name already takes, is left out. The owner is the class of the chain whose own bytes hold it
+(tools/codegen/uht_exec.py).
+
 Only types with a plain MSVC decoration are accepted: bool, the sized integers, float, double,
 pointers to reflected classes, enums, and structs the shims define with `struct`.
 TEnumAsByte signatures are left out.
@@ -85,15 +95,19 @@ _KEYWORDS: dict[str, str] | None = None
 
 
 def record_keyword(name: str) -> str | None:
-    """'U' for a type the shims define with `struct`, 'V' with `class`, None if not defined."""
+    """'U' for a type the shims define with `struct`, 'V' with `class`, None if not defined.
+    The structs Classes.gen.h defines (GENERATED_STRUCTS, set by uht_exec.build) are `struct`."""
     global _KEYWORDS
     if _KEYWORDS is None:
         _KEYWORDS = {}
         for h in SHIMS.glob("*.h"):
-            for kw, n in re.findall(r"^(struct|class)\s+(?:alignas\(\d+\)\s+)?(F\w+)\b[^;]*$",
+            for kw, n in re.findall(r"^(?:__declspec\(align\(\d+\)\)\s+)?(struct|class)\s+(?:alignas\(\d+\)\s+)?(F\w+)\b[^;]*$",
                                     h.read_text(encoding="utf-8"), re.M):
                 _KEYWORDS.setdefault(n, "U" if kw == "struct" else "V")
-    return _KEYWORDS.get(name)
+    return _KEYWORDS.get(name) or ("U" if name in GENERATED_STRUCTS else None)
+
+
+GENERATED_STRUCTS: set[str] = set()
 
 
 def width_class(ctype: str, enums: dict[str, int]) -> str | None:
@@ -196,6 +210,82 @@ def bitfield_bit(dimg, base: int, md, p: dict) -> tuple[int, int] | None:
     if mask & (mask - 1):
         return None
     return int(m.group(2) or "0", 0) * 8 + mask.bit_length() - 1, WIDTH[m.group(1)]
+
+
+# Bytes a reflected property occupies (ElementSize), by property class, in UE4.20 Win64. Structs
+# take FStructParams.SizeOf; enums their underlying property's size.
+PROP_BYTES = {"Byte": 1, "Int8": 1, "Int16": 2, "UInt16": 2, "Int": 4, "UInt32": 4, "Float": 4,
+              "Int64": 8, "UInt64": 8, "Double": 8, "Name": 8, "Object": 8, "Class": 8, "WeakObject": 8,
+              "LazyObject": 0x1C, "SoftObject": 0x28, "SoftClass": 0x28, "Interface": 0x10, "Str": 0x10,
+              "Array": 0x10, "Text": 0x18, "Map": 0x50, "Set": 0x50, "Delegate": 0x10,
+              "MulticastDelegate": 0x10}
+
+
+def member_alias(ufunction: str, kind: str, ctype: str, param: str | None = None) -> str | None:
+    """A descriptive name for an unreflected member, from its accessor's UFunction name in UE's
+    conventions: GetX / SetX -> X, and a bool takes the b prefix (IsLoading -> bIsLoading,
+    AreBuildingsLoaded -> bAreBuildingsLoaded). A setter without the Set prefix names it after its
+    parameter (Init(MainWidget) -> MainWidget). An alias, not the original name. None when no
+    such name differs from the function's own."""
+    if kind == "set" and not ufunction.startswith("Set") and param:
+        n = param if ctype != "bool" or re.match(r"b[A-Z]", param) else "b" + param[0].upper() + param[1:]
+        return n if n != ufunction and re.fullmatch(r"[A-Za-z_]\w*", n) else None
+    n = ufunction
+    for p in ("Get",) if kind == "get" else ("Set",):
+        if n.startswith(p) and len(n) > len(p) and (n[len(p)].isupper() or n[len(p)] == "b"):
+            n = n[len(p):]
+    if ctype == "bool" and not re.match(r"b[A-Z]", n):
+        n = "b" + n[0].upper() + n[1:]
+    return n if n != ufunction and re.fullmatch(r"[A-Za-z_]\w*", n) else None
+
+
+def rename_member(a: dict, m: dict, name: str) -> None:
+    """Give an accessor's unreflected member another name, in its body too."""
+    m["name"] = name
+    a["member"] = name
+    if a["kind"] == "set":
+        param = a["body"].split(" = ", 1)[1].rstrip(";")
+        # A member named after the parameter is reached through this, as UE source writes it.
+        a["body"] = f"\t{'this->' if param == name else ''}{name} = {param};"
+    else:
+        a["body"] = f"\treturn {name};"
+
+
+def unreflected_bytes(dimg, base: int, md, chain_props, names, lo: int, hi: int) -> str | None:
+    """Why [lo, hi) may hold a reflected property of the class chain, or None when it cannot.
+
+    chain_props: the reflected properties of the class and every superclass. Each occupies
+    [offset, offset + ElementSize * ArrayDim); a bool, the byte (or storage unit) its SetBit
+    function writes. A property whose extent is not known, or a bool whose location is not,
+    could cover the range: the range is then not known to be free."""
+    for p in chain_props:
+        t = p["type"]
+        if t == "Bool":
+            off = bool_offset(dimg, base, p)
+            if off is not None:
+                start, size = off, 1
+            else:
+                bit = bitfield_bit(dimg, base, md, p)
+                if bit is None:
+                    return "a bool of the class chain not located"
+                start, size = (bit[0] // 8) // bit[1] * bit[1], bit[1]
+        else:
+            start = p["offset"]
+            if t == "Struct":
+                info = names.structs.get(p["func"] - base) if p["func"] else None
+                size = info[1] if info else None
+            elif t == "Enum":
+                size = PROP_BYTES.get(p["inner"][0]["type"]) if p.get("inner") else None
+            else:
+                size = PROP_BYTES.get(t)
+            if size is None:
+                if start < hi:
+                    return f"extent of {p['name']} ({t}) not known"
+                continue
+            size *= max(p["dim"], 1)
+        if start < hi and lo < start + size:
+            return f"overlaps reflected {p['name']}"
+    return None
 
 
 def copy_shape(ins) -> dict | None:
@@ -418,12 +508,39 @@ def find(dimg, base: int, md, natives: list[dict], class_props, sup, names, uht_
                 examples["other shape"].append((n["name"], "; ".join(f"{i.mnemonic} {i.op_str}" for i in ins)))
                 continue
             hit = member_at(cls, off)
+            sig = signature(cls, uf, int(n["exec_rva"], 16)) if hit is None else None
             if hit is None:
-                rejected["no reflected member at the offset"] += 1
-                examples["no reflected member at the offset"].append((n["name"], "; ".join(f"{i.mnemonic} {i.op_str}" for i in ins)))
-                continue
+                # A member no reflected property covers: named by member_alias from the UFunction
+                # and typed by it (its return or only parameter type, at the access width).
+                why = "signature not recovered"
+                if sig is not None:
+                    ptypes = [d.rsplit(" ", 1)[0] for d, _, _ in sig["params"]]
+                    vtype = (sig["ret"] if kind == "get" and not ptypes
+                             else ptypes[0] if kind == "set" and sig["ret"] is None and len(ptypes) == 1 else None)
+                    why = None
+                    if vtype is None or vtype.startswith("TEnumAsByte<") or width_class(vtype, enum_sizes) != wc:
+                        why = "signature disagrees with the access"
+                    else:
+                        chain, c = [], cls
+                        while c:
+                            chain += class_props(c)
+                            c = sup(c)
+                        why = unreflected_bytes(dimg, base, md, chain, names, off, off + SIZE[wc][0])
+                if why is not None:
+                    rejected["no reflected member at the offset"] += 1
+                    rejected[f"unreflected member refused: {why.split(' ')[0] if why.startswith('overlaps') else why}"] += 1
+                    examples["no reflected member at the offset"].append((n["name"], "; ".join(f"{i.mnemonic} {i.op_str}" for i in ins)))
+                    continue
+                alias = member_alias(uf, kind, vtype,
+                                     sig["params"][0][0].rsplit(" ", 1)[1] if kind == "set" else None)
+                if alias is None:
+                    rejected["no reflected member at the offset"] += 1
+                    rejected["unreflected member refused: no name inferable from the UFunction"] += 1
+                    continue
+                hit = (cls, {"name": alias, "unreflected": True}, vtype)
             owner, prop, mtype = hit
-            sig = signature(cls, uf, int(n["exec_rva"], 16))
+            if sig is None:
+                sig = signature(cls, uf, int(n["exec_rva"], 16))
             if sig is None:
                 rejected["signature not recovered"] += 1
                 continue
@@ -443,6 +560,9 @@ def find(dimg, base: int, md, natives: list[dict], class_props, sup, names, uht_
                 continue
             size, align = SIZE[width_class(mtype if not mtype.startswith("TEnumAsByte<") else "uint8", enum_sizes) or wc]
             member = {"kind": "plain", "offset": off, "ctype": mtype, "name": prop["name"], "size": size, "align": align}
+            if prop.get("unreflected"):
+                member["unreflected"] = True
+                member["alias_of"] = uf
             if kind == "get":
                 decl, body = f"{sig['ret']} {name}(){const_of(sig)}", f"\treturn {prop['name']};"
             else:
@@ -600,5 +720,19 @@ def find(dimg, base: int, md, natives: list[dict], class_props, sup, names, uht_
                     "exec_rva": n["exec_rva"], "kind": kind, "member": first["name"], "owner": first["owner"],
                     "offset": first["offset"], "size": first["size"], "mspecs": members,
                     "decl": decl, "head": decl.replace(f"{name}(", f"{cls}::{name}(", 1), "body": body,
-                    "symbol": symbol, "pdata": bool(n.get("pdata"))})
+                    "symbol": symbol, "pdata": bool(n.get("pdata")),
+                    "unreflected": bool(first.get("unreflected"))})
+    # A getter and a setter of the same unreflected bytes must agree on the member's name: the
+    # getter's alias names it (a getter says what the member holds), else the first setter's.
+    chosen: dict[tuple[str, int], tuple[str, str]] = {}
+    for a in sorted(out, key=lambda a: (a["kind"] != "get", a["name"])):
+        for m in a["mspecs"]:
+            if m.get("unreflected"):
+                chosen.setdefault((a["class"], m["offset"]), (m["name"], m["alias_of"]))
+    for a in out:
+        for m in a["mspecs"]:
+            if m.get("unreflected"):
+                name, m["alias_of"] = chosen[(a["class"], m["offset"])]
+                rename_member(a, m, name)
+                a["alias_of"] = m["alias_of"]
     return {"natives": out, "rejected": dict(rejected), "enum_sizes": enum_sizes, "examples": examples}

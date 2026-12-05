@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBlendSampleData();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FBlendSampleData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBlendSampleData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023C7F20 (end 0x023C7F72, chained .pdata fragments)
 // Original VA: 0x00000001423C7F20 | File offset: 0x023C7520
 // Recovery: confirmed (TEXT("BlendSampleData") and Z_Construct_UScriptStruct_FBlendSampleData) | Matching: see analysis/functions-uht-staticstruct.json

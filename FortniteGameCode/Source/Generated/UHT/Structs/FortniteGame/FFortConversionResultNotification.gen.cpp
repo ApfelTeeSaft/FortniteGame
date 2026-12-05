@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortConversionResultNotification();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortConversionResultNotification
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortConversionResultNotification is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0102F950 (end 0x0102F9A2, chained .pdata fragments)
 // Original VA: 0x000000014102F950 | File offset: 0x0102EF50
 // Recovery: confirmed (TEXT("FortConversionResultNotification") and Z_Construct_UScriptStruct_FFortConversionResultNotification) | Matching: see analysis/functions-uht-staticstruct.json

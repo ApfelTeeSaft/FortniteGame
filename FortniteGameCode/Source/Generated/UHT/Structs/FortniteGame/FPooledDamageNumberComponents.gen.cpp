@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPooledDamageNumberComponents();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FPooledDamageNumberComponents
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPooledDamageNumberComponents is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FCB740 (end 0x00FCB792, chained .pdata fragments)
 // Original VA: 0x0000000140FCB740 | File offset: 0x00FCAD40
 // Recovery: confirmed (TEXT("PooledDamageNumberComponents") and Z_Construct_UScriptStruct_FPooledDamageNumberComponents) | Matching: see analysis/functions-uht-staticstruct.json

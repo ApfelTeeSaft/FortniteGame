@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FReplicatedVehicleState();
 	UPackage* Z_Construct_UPackage__Script_PhysXVehicles();  // RVA 0x0067C4F0
-struct alignas(4) FReplicatedVehicleState
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x14];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FReplicatedVehicleState is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0067B8F0 (end 0x0067B961, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014067B8F0 | File offset: 0x0067AEF0
 // Recovery: confirmed (TEXT("ReplicatedVehicleState") and Z_Construct_UScriptStruct_FReplicatedVehicleState) | Matching: see analysis/functions-uht-staticstruct.json

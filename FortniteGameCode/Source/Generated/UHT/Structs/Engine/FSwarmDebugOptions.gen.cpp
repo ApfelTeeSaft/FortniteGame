@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSwarmDebugOptions();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FSwarmDebugOptions
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSwarmDebugOptions is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240BD60 (end 0x0240BDD1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240BD60 | File offset: 0x0240B360
 // Recovery: confirmed (TEXT("SwarmDebugOptions") and Z_Construct_UScriptStruct_FSwarmDebugOptions) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInterpLookupTrack();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FInterpLookupTrack
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInterpLookupTrack is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0242F1A0 (end 0x0242F1F2, chained .pdata fragments)
 // Original VA: 0x000000014242F1A0 | File offset: 0x0242E7A0
 // Recovery: confirmed (TEXT("InterpLookupTrack") and Z_Construct_UScriptStruct_FInterpLookupTrack) | Matching: see analysis/functions-uht-staticstruct.json

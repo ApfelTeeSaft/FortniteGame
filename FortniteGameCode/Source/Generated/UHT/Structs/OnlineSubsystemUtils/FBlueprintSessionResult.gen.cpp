@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBlueprintSessionResult();
 	UPackage* Z_Construct_UPackage__Script_OnlineSubsystemUtils();  // RVA 0x0032F8A0
-struct alignas(8) FBlueprintSessionResult
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBlueprintSessionResult is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0032E520 (end 0x0032E591, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014032E520 | File offset: 0x0032DB20
 // Recovery: confirmed (TEXT("BlueprintSessionResult") and Z_Construct_UScriptStruct_FBlueprintSessionResult) | Matching: see analysis/functions-uht-staticstruct.json

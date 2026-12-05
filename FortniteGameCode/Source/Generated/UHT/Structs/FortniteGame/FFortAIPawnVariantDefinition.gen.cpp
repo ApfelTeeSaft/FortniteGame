@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAIPawnVariantDefinition();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAIPawnVariantDefinition
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x68];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAIPawnVariantDefinition is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F989F0 (end 0x00F98A42, chained .pdata fragments)
 // Original VA: 0x0000000140F989F0 | File offset: 0x00F97FF0
 // Recovery: confirmed (TEXT("FortAIPawnVariantDefinition") and Z_Construct_UScriptStruct_FFortAIPawnVariantDefinition) | Matching: see analysis/functions-uht-staticstruct.json

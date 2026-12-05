@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_PoseDriver();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
 UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_PoseHandler();  // RVA 0x01B0EFB0
-struct alignas(8) FAnimNode_PoseDriver
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x178];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNode_PoseDriver is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0D040 (end 0x01B0D0B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0D040 | File offset: 0x01B0C640
 // Recovery: confirmed (TEXT("AnimNode_PoseDriver") and Z_Construct_UScriptStruct_FAnimNode_PoseDriver) | Matching: see analysis/functions-uht-staticstruct.json

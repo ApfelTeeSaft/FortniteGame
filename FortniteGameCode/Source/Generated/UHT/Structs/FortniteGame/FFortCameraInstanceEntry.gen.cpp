@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortCameraInstanceEntry();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortCameraInstanceEntry
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortCameraInstanceEntry is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0106AAB0 (end 0x0106AB02, chained .pdata fragments)
 // Original VA: 0x000000014106AAB0 | File offset: 0x0106A0B0
 // Recovery: confirmed (TEXT("FortCameraInstanceEntry") and Z_Construct_UScriptStruct_FFortCameraInstanceEntry) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FBlueprintInputAxisDelegateBinding();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FBlueprintInputDelegateBinding();  // RVA 0x02428CA0
-struct alignas(8) FBlueprintInputAxisDelegateBinding
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBlueprintInputAxisDelegateBinding is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02427620 (end 0x02427672, chained .pdata fragments)
 // Original VA: 0x0000000142427620 | File offset: 0x02426C20
 // Recovery: confirmed (TEXT("BlueprintInputAxisDelegateBinding") and Z_Construct_UScriptStruct_FBlueprintInputAxisDelegateBinding) | Matching: see analysis/functions-uht-staticstruct.json

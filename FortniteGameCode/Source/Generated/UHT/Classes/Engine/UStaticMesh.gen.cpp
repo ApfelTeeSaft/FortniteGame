@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x024E8AB0 (end 0x024E8AF4)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetBounds); calls the native accessor UStaticMesh::GetBounds | Matching: see analysis/functions-uht-exec.json
+void UStaticMesh::execGetBounds(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FBoxSphereBounds*)Z_Param__Result=P_THIS->GetBounds();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UStaticMesh, 272731953u)
 // Original dynamic initializer: RVA 0x0021E750 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UStaticMesh> AutoInitializeUStaticMesh(TEXT("UStaticMesh"), sizeof(UStaticMesh), 272731953u);

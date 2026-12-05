@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortDeliveryInfoRequirementsFilter();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortDeliveryInfoRequirementsFilter
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x98];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortDeliveryInfoRequirementsFilter is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F81A80 (end 0x00F81AD2, chained .pdata fragments)
 // Original VA: 0x0000000140F81A80 | File offset: 0x00F81080
 // Recovery: confirmed (TEXT("FortDeliveryInfoRequirementsFilter") and Z_Construct_UScriptStruct_FFortDeliveryInfoRequirementsFilter) | Matching: see analysis/functions-uht-staticstruct.json

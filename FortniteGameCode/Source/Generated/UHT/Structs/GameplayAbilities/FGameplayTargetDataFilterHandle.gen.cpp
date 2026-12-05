@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayTargetDataFilterHandle();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FGameplayTargetDataFilterHandle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayTargetDataFilterHandle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0055BAA0 (end 0x0055BAF2, chained .pdata fragments)
 // Original VA: 0x000000014055BAA0 | File offset: 0x0055B0A0
 // Recovery: confirmed (TEXT("GameplayTargetDataFilterHandle") and Z_Construct_UScriptStruct_FGameplayTargetDataFilterHandle) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FVirtualBone();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FVirtualBone
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FVirtualBone is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024D5010 (end 0x024D5062, chained .pdata fragments)
 // Original VA: 0x00000001424D5010 | File offset: 0x024D4610
 // Recovery: confirmed (TEXT("VirtualBone") and Z_Construct_UScriptStruct_FVirtualBone) | Matching: see analysis/functions-uht-staticstruct.json

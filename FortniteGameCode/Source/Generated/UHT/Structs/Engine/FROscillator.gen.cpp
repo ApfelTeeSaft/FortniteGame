@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FROscillator();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FROscillator
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x24];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FROscillator is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023EA5D0 (end 0x023EA622, chained .pdata fragments)
 // Original VA: 0x00000001423EA5D0 | File offset: 0x023E9BD0
 // Recovery: confirmed (TEXT("ROscillator") and Z_Construct_UScriptStruct_FROscillator) | Matching: see analysis/functions-uht-staticstruct.json

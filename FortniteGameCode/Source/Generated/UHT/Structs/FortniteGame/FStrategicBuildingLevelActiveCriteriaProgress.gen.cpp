@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FStrategicBuildingLevelActiveCriteriaProgress();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FStrategicBuildingLevelActiveCriteriaProgress
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FStrategicBuildingLevelActiveCriteriaProgress is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010F1520 (end 0x010F1572, chained .pdata fragments)
 // Original VA: 0x00000001410F1520 | File offset: 0x010F0B20
 // Recovery: confirmed (TEXT("StrategicBuildingLevelActiveCriteriaProgress") and Z_Construct_UScriptStruct_FStrategicBuildingLevelActiveCriteriaProgress) | Matching: see analysis/functions-uht-staticstruct.json

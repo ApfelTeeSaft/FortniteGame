@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCustomPartMaterialOverrideData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FCustomPartMaterialOverrideData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCustomPartMaterialOverrideData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F781F0 (end 0x00F78242, chained .pdata fragments)
 // Original VA: 0x0000000140F781F0 | File offset: 0x00F777F0
 // Recovery: confirmed (TEXT("CustomPartMaterialOverrideData") and Z_Construct_UScriptStruct_FCustomPartMaterialOverrideData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FRadialDamageEvent();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FDamageEvent();  // RVA 0x0240D0A0
-struct alignas(8) FRadialDamageEvent
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRadialDamageEvent is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240B860 (end 0x0240B8D1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240B860 | File offset: 0x0240AE60
 // Recovery: confirmed (TEXT("RadialDamageEvent") and Z_Construct_UScriptStruct_FRadialDamageEvent) | Matching: see analysis/functions-uht-staticstruct.json

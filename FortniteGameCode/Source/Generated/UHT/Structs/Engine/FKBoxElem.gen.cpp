@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FKBoxElem();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FKShapeElem();  // RVA 0x024C7E80
-struct alignas(16) FKBoxElem
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FKBoxElem is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023EA510 (end 0x023EA562, chained .pdata fragments)
 // Original VA: 0x00000001423EA510 | File offset: 0x023E9B10
 // Recovery: confirmed (TEXT("KBoxElem") and Z_Construct_UScriptStruct_FKBoxElem) | Matching: see analysis/functions-uht-staticstruct.json

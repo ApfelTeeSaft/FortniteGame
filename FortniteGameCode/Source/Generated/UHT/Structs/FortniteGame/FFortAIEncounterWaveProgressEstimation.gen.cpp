@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAIEncounterWaveProgressEstimation();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FFortAIEncounterWaveProgressEstimation
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1C];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAIEncounterWaveProgressEstimation is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F8C010 (end 0x00F8C062, chained .pdata fragments)
 // Original VA: 0x0000000140F8C010 | File offset: 0x00F8B610
 // Recovery: confirmed (TEXT("FortAIEncounterWaveProgressEstimation") and Z_Construct_UScriptStruct_FFortAIEncounterWaveProgressEstimation) | Matching: see analysis/functions-uht-staticstruct.json

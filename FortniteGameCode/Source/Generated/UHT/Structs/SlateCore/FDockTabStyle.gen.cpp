@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FDockTabStyle();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();  // RVA 0x0145D1D0
-struct alignas(8) FDockTabStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x640];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDockTabStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B0F0 (end 0x0145B161, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B0F0 | File offset: 0x0145A6F0
 // Recovery: confirmed (TEXT("DockTabStyle") and Z_Construct_UScriptStruct_FDockTabStyle) | Matching: see analysis/functions-uht-staticstruct.json

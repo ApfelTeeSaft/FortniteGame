@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_WheelHandler();
 	UPackage* Z_Construct_UPackage__Script_PhysXVehicles();  // RVA 0x0067C4F0
 UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_SkeletalControlBase();  // RVA 0x01B0F190
-struct alignas(8) FAnimNode_WheelHandler
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x88];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNode_WheelHandler is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0067B870 (end 0x0067B8E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014067B870 | File offset: 0x0067AE70
 // Recovery: confirmed (TEXT("AnimNode_WheelHandler") and Z_Construct_UScriptStruct_FAnimNode_WheelHandler) | Matching: see analysis/functions-uht-staticstruct.json

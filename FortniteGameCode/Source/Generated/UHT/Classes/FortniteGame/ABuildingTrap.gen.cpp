@@ -106,6 +106,16 @@ void ABuildingTrap::execGetMaxDurability(UObject* Context, FFrame& Stack, void* 
 	*(float*)Z_Param__Result=P_THIS->GetMaxDurability();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00F744C0 (end 0x00F745B8)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetTouchingDamageTargets) | Matching: see analysis/functions-uht-exec.json
+void ABuildingTrap::execGetTouchingDamageTargets(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FFortTargetFilter,Z_Param_Out_Filter);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(TArray<AActor*>*)Z_Param__Result=P_THIS->GetTouchingDamageTargets(Z_Param_Out_Filter);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F745C0 (end 0x00F745EF)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execGetTrapLevel) | Matching: see analysis/functions-uht-exec.json
 void ABuildingTrap::execGetTrapLevel(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00FAE880 (end 0x00FAE948)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execOnRep_HolderInfo) | Matching: see analysis/functions-uht-exec.json
+void AFortCarriedObject::execOnRep_HolderInfo(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FCarriedObjectAttachmentInfo,Z_Param_Out_PreviousInfo);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->OnRep_HolderInfo(Z_Param_Out_PreviousInfo);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(AFortCarriedObject, 3882494349u)
 // Original dynamic initializer: RVA 0x000E8FF0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<AFortCarriedObject> AutoInitializeAFortCarriedObject(TEXT("AFortCarriedObject"), sizeof(AFortCarriedObject), 3882494349u);

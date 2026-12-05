@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFilmStockSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FFilmStockSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x14];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFilmStockSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024C5460 (end 0x024C54B2, chained .pdata fragments)
 // Original VA: 0x00000001424C5460 | File offset: 0x024C4A60
 // Recovery: confirmed (TEXT("FilmStockSettings") and Z_Construct_UScriptStruct_FFilmStockSettings) | Matching: see analysis/functions-uht-staticstruct.json

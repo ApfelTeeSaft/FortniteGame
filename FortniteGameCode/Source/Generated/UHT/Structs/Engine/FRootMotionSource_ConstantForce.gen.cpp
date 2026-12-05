@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FRootMotionSource_ConstantForce();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FRootMotionSource();  // RVA 0x024C35D0
-struct alignas(16) FRootMotionSource_ConstantForce
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRootMotionSource_ConstantForce is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024C28A0 (end 0x024C28F2, chained .pdata fragments)
 // Original VA: 0x00000001424C28A0 | File offset: 0x024C1EA0
 // Recovery: confirmed (TEXT("RootMotionSource_ConstantForce") and Z_Construct_UScriptStruct_FRootMotionSource_ConstantForce) | Matching: see analysis/functions-uht-staticstruct.json

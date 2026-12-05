@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FTTEventTrack();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FTTTrackBase();  // RVA 0x024EDAC0
-struct alignas(8) FTTEventTrack
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTTEventTrack is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024EC560 (end 0x024EC5B2, chained .pdata fragments)
 // Original VA: 0x00000001424EC560 | File offset: 0x024EBB60
 // Recovery: confirmed (TEXT("TTEventTrack") and Z_Construct_UScriptStruct_FTTEventTrack) | Matching: see analysis/functions-uht-staticstruct.json

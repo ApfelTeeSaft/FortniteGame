@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCatalogDynamicBundle();
 	UPackage* Z_Construct_UPackage__Script_GameSubCatalog();  // RVA 0x007C2C20
-struct alignas(8) FCatalogDynamicBundle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCatalogDynamicBundle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007C23B0 (end 0x007C2421, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407C23B0 | File offset: 0x007C19B0
 // Recovery: confirmed (TEXT("CatalogDynamicBundle") and Z_Construct_UScriptStruct_FCatalogDynamicBundle) | Matching: see analysis/functions-uht-staticstruct.json

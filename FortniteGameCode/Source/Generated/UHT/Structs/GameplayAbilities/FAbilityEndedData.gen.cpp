@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAbilityEndedData();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FAbilityEndedData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAbilityEndedData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0055B0E0 (end 0x0055B132, chained .pdata fragments)
 // Original VA: 0x000000014055B0E0 | File offset: 0x0055A6E0
 // Recovery: confirmed (TEXT("AbilityEndedData") and Z_Construct_UScriptStruct_FAbilityEndedData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimationTransitionBetweenStates();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FAnimationStateBase();  // RVA 0x023D70D0
-struct alignas(8) FAnimationTransitionBetweenStates
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimationTransitionBetweenStates is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023D5DC0 (end 0x023D5E12, chained .pdata fragments)
 // Original VA: 0x00000001423D5DC0 | File offset: 0x023D53C0
 // Recovery: confirmed (TEXT("AnimationTransitionBetweenStates") and Z_Construct_UScriptStruct_FAnimationTransitionBetweenStates) | Matching: see analysis/functions-uht-staticstruct.json

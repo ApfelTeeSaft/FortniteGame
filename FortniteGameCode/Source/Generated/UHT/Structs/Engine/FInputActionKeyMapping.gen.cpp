@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInputActionKeyMapping();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FInputActionKeyMapping
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInputActionKeyMapping is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024B7810 (end 0x024B7862, chained .pdata fragments)
 // Original VA: 0x00000001424B7810 | File offset: 0x024B6E10
 // Recovery: confirmed (TEXT("InputActionKeyMapping") and Z_Construct_UScriptStruct_FInputActionKeyMapping) | Matching: see analysis/functions-uht-staticstruct.json

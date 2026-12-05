@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFontCharacter();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FFontCharacter
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFontCharacter is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240FAC0 (end 0x0240FB12, chained .pdata fragments)
 // Original VA: 0x000000014240FAC0 | File offset: 0x0240F0C0
 // Recovery: confirmed (TEXT("FontCharacter") and Z_Construct_UScriptStruct_FFontCharacter) | Matching: see analysis/functions-uht-staticstruct.json

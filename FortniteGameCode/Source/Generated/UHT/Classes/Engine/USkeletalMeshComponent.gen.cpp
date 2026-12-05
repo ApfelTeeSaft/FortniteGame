@@ -48,6 +48,15 @@ void USkeletalMeshComponent::execGetAnimationMode(UObject* Context, FFrame& Stac
 	*(TEnumAsByte<EAnimationMode::Type>*)Z_Param__Result=P_THIS->GetAnimationMode();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x024CE720 (end 0x024CE74D)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetClothMaxDistanceScale); calls the native accessor USkeletalMeshComponent::GetClothMaxDistanceScale | Matching: see analysis/functions-uht-exec.json
+void USkeletalMeshComponent::execGetClothMaxDistanceScale(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(float*)Z_Param__Result=P_THIS->GetClothMaxDistanceScale();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024CE750 (end 0x024CE77C)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execGetClothingSimulationInteractor); calls the native accessor USkeletalMeshComponent::GetClothingSimulationInteractor | Matching: see analysis/functions-uht-exec.json
 void USkeletalMeshComponent::execGetClothingSimulationInteractor(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
@@ -84,6 +93,16 @@ void USkeletalMeshComponent::execSetBodyNotifyRigidBodyCollision(UObject* Contex
 	P_FINISH;
 	P_NATIVE_BEGIN;
 	P_THIS->SetBodyNotifyRigidBodyCollision(Z_Param_bNewNotifyRigidBodyCollision,Z_Param_BoneName);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x024D00B0 (end 0x024D012B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetClothMaxDistanceScale); calls the native accessor USkeletalMeshComponent::SetClothMaxDistanceScale | Matching: see analysis/functions-uht-exec.json
+void USkeletalMeshComponent::execSetClothMaxDistanceScale(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UFloatProperty,Z_Param_Scale);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetClothMaxDistanceScale(Z_Param_Scale);
 	P_NATIVE_END;
 }
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024D0600 (end 0x024D0682)

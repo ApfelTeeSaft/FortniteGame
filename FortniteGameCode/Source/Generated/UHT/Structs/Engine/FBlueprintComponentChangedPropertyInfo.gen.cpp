@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBlueprintComponentChangedPropertyInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FBlueprintComponentChangedPropertyInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBlueprintComponentChangedPropertyInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023E2F90 (end 0x023E2FE2, chained .pdata fragments)
 // Original VA: 0x00000001423E2F90 | File offset: 0x023E2590
 // Recovery: confirmed (TEXT("BlueprintComponentChangedPropertyInfo") and Z_Construct_UScriptStruct_FBlueprintComponentChangedPropertyInfo) | Matching: see analysis/functions-uht-staticstruct.json

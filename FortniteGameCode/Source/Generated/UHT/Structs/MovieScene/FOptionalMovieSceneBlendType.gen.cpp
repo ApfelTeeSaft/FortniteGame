@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FOptionalMovieSceneBlendType();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
-struct alignas(1) FOptionalMovieSceneBlendType
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x2];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOptionalMovieSceneBlendType is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC5060 (end 0x01AC50D1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC5060 | File offset: 0x01AC4660
 // Recovery: confirmed (TEXT("OptionalMovieSceneBlendType") and Z_Construct_UScriptStruct_FOptionalMovieSceneBlendType) | Matching: see analysis/functions-uht-staticstruct.json

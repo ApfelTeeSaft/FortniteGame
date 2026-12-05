@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FXRDeviceId();
 	UPackage* Z_Construct_UPackage__Script_HeadMountedDisplay();  // RVA 0x0199DFB0
-struct alignas(8) FXRDeviceId
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FXRDeviceId is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0199D2A0 (end 0x0199D311, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014199D2A0 | File offset: 0x0199C8A0
 // Recovery: confirmed (TEXT("XRDeviceId") and Z_Construct_UScriptStruct_FXRDeviceId) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FJsonObjectWrapper();
 	UPackage* Z_Construct_UPackage__Script_JsonUtilities();  // RVA 0x01D45D70
-struct alignas(8) FJsonObjectWrapper
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FJsonObjectWrapper is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D45CC0 (end 0x01D45D31, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D45CC0 | File offset: 0x01D452C0
 // Recovery: confirmed (TEXT("JsonObjectWrapper") and Z_Construct_UScriptStruct_FJsonObjectWrapper) | Matching: see analysis/functions-uht-staticstruct.json

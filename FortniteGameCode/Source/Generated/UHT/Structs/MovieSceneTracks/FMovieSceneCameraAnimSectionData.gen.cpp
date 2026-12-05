@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneCameraAnimSectionData();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
-struct alignas(8) FMovieSceneCameraAnimSectionData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneCameraAnimSectionData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B50C50 (end 0x01B50CC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B50C50 | File offset: 0x01B50250
 // Recovery: confirmed (TEXT("MovieSceneCameraAnimSectionData") and Z_Construct_UScriptStruct_FMovieSceneCameraAnimSectionData) | Matching: see analysis/functions-uht-staticstruct.json

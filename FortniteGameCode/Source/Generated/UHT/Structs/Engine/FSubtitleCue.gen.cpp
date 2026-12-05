@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSubtitleCue();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FSubtitleCue
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSubtitleCue is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240BCE0 (end 0x0240BD51, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240BCE0 | File offset: 0x0240B2E0
 // Recovery: confirmed (TEXT("SubtitleCue") and Z_Construct_UScriptStruct_FSubtitleCue) | Matching: see analysis/functions-uht-staticstruct.json

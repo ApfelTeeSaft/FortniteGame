@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FActorPerceptionBlueprintInfo();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(8) FActorPerceptionBlueprintInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FActorPerceptionBlueprintInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D1B9F0 (end 0x01D1BA61, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D1B9F0 | File offset: 0x01D1AFF0
 // Recovery: confirmed (TEXT("ActorPerceptionBlueprintInfo") and Z_Construct_UScriptStruct_FActorPerceptionBlueprintInfo) | Matching: see analysis/functions-uht-staticstruct.json

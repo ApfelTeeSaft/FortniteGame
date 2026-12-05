@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCompressedTrack();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FCompressedTrack
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCompressedTrack is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023D6000 (end 0x023D6052, chained .pdata fragments)
 // Original VA: 0x00000001423D6000 | File offset: 0x023D5600
 // Recovery: confirmed (TEXT("CompressedTrack") and Z_Construct_UScriptStruct_FCompressedTrack) | Matching: see analysis/functions-uht-staticstruct.json

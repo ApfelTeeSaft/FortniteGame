@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAIDataProviderTypedValue();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
 UScriptStruct* Z_Construct_UScriptStruct_FAIDataProviderValue();  // RVA 0x01D1CD90
-struct alignas(8) FAIDataProviderTypedValue
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAIDataProviderTypedValue is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D1B570 (end 0x01D1B5E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D1B570 | File offset: 0x01D1AB70
 // Recovery: confirmed (TEXT("AIDataProviderTypedValue") and Z_Construct_UScriptStruct_FAIDataProviderTypedValue) | Matching: see analysis/functions-uht-staticstruct.json

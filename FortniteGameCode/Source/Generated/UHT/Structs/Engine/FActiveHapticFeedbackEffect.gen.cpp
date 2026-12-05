@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FActiveHapticFeedbackEffect();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FActiveHapticFeedbackEffect
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FActiveHapticFeedbackEffect is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0241EDA0 (end 0x0241EDF2, chained .pdata fragments)
 // Original VA: 0x000000014241EDA0 | File offset: 0x0241E3A0
 // Recovery: confirmed (TEXT("ActiveHapticFeedbackEffect") and Z_Construct_UScriptStruct_FActiveHapticFeedbackEffect) | Matching: see analysis/functions-uht-staticstruct.json

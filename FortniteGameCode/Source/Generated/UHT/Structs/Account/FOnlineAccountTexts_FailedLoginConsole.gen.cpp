@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FOnlineAccountTexts_FailedLoginConsole();
 	UPackage* Z_Construct_UPackage__Script_Account();  // RVA 0x0267BBB0
-struct alignas(8) FOnlineAccountTexts_FailedLoginConsole
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x138];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOnlineAccountTexts_FailedLoginConsole is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0267B990 (end 0x0267BA01, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014267B990 | File offset: 0x0267AF90
 // Recovery: confirmed (TEXT("OnlineAccountTexts_FailedLoginConsole") and Z_Construct_UScriptStruct_FOnlineAccountTexts_FailedLoginConsole) | Matching: see analysis/functions-uht-staticstruct.json

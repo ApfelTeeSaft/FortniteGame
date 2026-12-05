@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLandscapeSplineInterpPoint();
 	UPackage* Z_Construct_UPackage__Script_Landscape();  // RVA 0x01A763B0
-struct alignas(4) FLandscapeSplineInterpPoint
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLandscapeSplineInterpPoint is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01A75700 (end 0x01A75771, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141A75700 | File offset: 0x01A74D00
 // Recovery: confirmed (TEXT("LandscapeSplineInterpPoint") and Z_Construct_UScriptStruct_FLandscapeSplineInterpPoint) | Matching: see analysis/functions-uht-staticstruct.json

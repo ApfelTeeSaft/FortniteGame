@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInterpOffset();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FInterpOffset
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInterpOffset is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FACF00 (end 0x00FACF52, chained .pdata fragments)
 // Original VA: 0x0000000140FACF00 | File offset: 0x00FAC500
 // Recovery: confirmed (TEXT("InterpOffset") and Z_Construct_UScriptStruct_FInterpOffset) | Matching: see analysis/functions-uht-staticstruct.json

@@ -4,6 +4,18 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00565230 (end 0x0056537A)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execCanApplyGameplayEffect) | Matching: see analysis/functions-uht-exec.json
+void UGameplayEffectCustomApplicationRequirement::execCanApplyGameplayEffect(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_OBJECT(UGameplayEffect,Z_Param_GameplayEffect);
+	P_GET_STRUCT_REF(FGameplayEffectSpec,Z_Param_Out_Spec);
+	P_GET_OBJECT(UAbilitySystemComponent,Z_Param_ASC);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->CanApplyGameplayEffect_Implementation(Z_Param_GameplayEffect,Z_Param_Out_Spec,Z_Param_ASC);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UGameplayEffectCustomApplicationRequirement, 1992690809u)
 // Original dynamic initializer: RVA 0x000A0CE0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UGameplayEffectCustomApplicationRequirement> AutoInitializeUGameplayEffectCustomApplicationRequirement(TEXT("UGameplayEffectCustomApplicationRequirement"), sizeof(UGameplayEffectCustomApplicationRequirement), 1992690809u);

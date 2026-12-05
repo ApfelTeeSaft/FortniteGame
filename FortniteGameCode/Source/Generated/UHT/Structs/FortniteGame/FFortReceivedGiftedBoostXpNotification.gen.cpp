@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortReceivedGiftedBoostXpNotification();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortReceivedGiftedBoostXpNotification
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortReceivedGiftedBoostXpNotification is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0102FFB0 (end 0x01030002, chained .pdata fragments)
 // Original VA: 0x000000014102FFB0 | File offset: 0x0102F5B0
 // Recovery: confirmed (TEXT("FortReceivedGiftedBoostXpNotification") and Z_Construct_UScriptStruct_FFortReceivedGiftedBoostXpNotification) | Matching: see analysis/functions-uht-staticstruct.json

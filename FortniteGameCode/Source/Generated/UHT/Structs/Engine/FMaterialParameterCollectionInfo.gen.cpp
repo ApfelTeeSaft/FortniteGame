@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMaterialParameterCollectionInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FMaterialParameterCollectionInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMaterialParameterCollectionInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02478900 (end 0x02478952, chained .pdata fragments)
 // Original VA: 0x0000000142478900 | File offset: 0x02477F00
 // Recovery: confirmed (TEXT("MaterialParameterCollectionInfo") and Z_Construct_UScriptStruct_FMaterialParameterCollectionInfo) | Matching: see analysis/functions-uht-staticstruct.json

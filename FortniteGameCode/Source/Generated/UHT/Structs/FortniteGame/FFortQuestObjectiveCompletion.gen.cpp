@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortQuestObjectiveCompletion();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortQuestObjectiveCompletion
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortQuestObjectiveCompletion is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0109D4B0 (end 0x0109D502, chained .pdata fragments)
 // Original VA: 0x000000014109D4B0 | File offset: 0x0109CAB0
 // Recovery: confirmed (TEXT("FortQuestObjectiveCompletion") and Z_Construct_UScriptStruct_FFortQuestObjectiveCompletion) | Matching: see analysis/functions-uht-staticstruct.json

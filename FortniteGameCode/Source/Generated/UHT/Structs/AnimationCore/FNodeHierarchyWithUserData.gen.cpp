@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FNodeHierarchyWithUserData();
 	UPackage* Z_Construct_UPackage__Script_AnimationCore();  // RVA 0x01AD02A0
-struct alignas(8) FNodeHierarchyWithUserData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x78];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FNodeHierarchyWithUserData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AD0040 (end 0x01AD00B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AD0040 | File offset: 0x01ACF640
 // Recovery: confirmed (TEXT("NodeHierarchyWithUserData") and Z_Construct_UScriptStruct_FNodeHierarchyWithUserData) | Matching: see analysis/functions-uht-staticstruct.json

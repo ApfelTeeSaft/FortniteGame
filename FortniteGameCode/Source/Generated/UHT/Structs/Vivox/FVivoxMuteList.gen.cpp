@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FVivoxMuteList();
 	UPackage* Z_Construct_UPackage__Script_Vivox();  // RVA 0x007DD4F0
-struct alignas(8) FVivoxMuteList
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x50];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FVivoxMuteList is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007DD470 (end 0x007DD4E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407DD470 | File offset: 0x007DCA70
 // Recovery: confirmed (TEXT("VivoxMuteList") and Z_Construct_UScriptStruct_FVivoxMuteList) | Matching: see analysis/functions-uht-staticstruct.json

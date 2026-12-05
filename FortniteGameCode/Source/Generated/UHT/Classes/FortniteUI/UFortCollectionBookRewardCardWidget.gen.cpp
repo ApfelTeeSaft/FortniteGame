@@ -22,6 +22,16 @@ void UFortCollectionBookRewardCardWidget::execHasRewards(UObject* Context, FFram
 	*(bool*)Z_Param__Result=P_THIS->HasRewards();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0289FB20 (end 0x0289FC14)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execSetRewards) | Matching: see analysis/functions-uht-exec.json
+void UFortCollectionBookRewardCardWidget::execSetRewards(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FFortRewardInfo,Z_Param_Out_Rewards);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->SetRewards(Z_Param_Out_Rewards);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortCollectionBookRewardCardWidget, 510317059u)
 // Original dynamic initializer: RVA 0x00242550 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortCollectionBookRewardCardWidget> AutoInitializeUFortCollectionBookRewardCardWidget(TEXT("UFortCollectionBookRewardCardWidget"), sizeof(UFortCollectionBookRewardCardWidget), 510317059u);

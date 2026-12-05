@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FEditableTextStyle();
 	UPackage* Z_Construct_UPackage__Script_SlateCore();  // RVA 0x0145CAE0
 UScriptStruct* Z_Construct_UScriptStruct_FSlateWidgetStyle();  // RVA 0x0145D1D0
-struct alignas(8) FEditableTextStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1F0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEditableTextStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0145B1F0 (end 0x0145B261, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014145B1F0 | File offset: 0x0145A7F0
 // Recovery: confirmed (TEXT("EditableTextStyle") and Z_Construct_UScriptStruct_FEditableTextStyle) | Matching: see analysis/functions-uht-staticstruct.json

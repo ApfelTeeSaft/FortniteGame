@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortExperienceDelta();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FFortExperienceDelta
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x24];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortExperienceDelta is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010650E0 (end 0x01065132, chained .pdata fragments)
 // Original VA: 0x00000001410650E0 | File offset: 0x010646E0
 // Recovery: confirmed (TEXT("FortExperienceDelta") and Z_Construct_UScriptStruct_FFortExperienceDelta) | Matching: see analysis/functions-uht-staticstruct.json

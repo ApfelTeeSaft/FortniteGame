@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortIntensityCurve();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortIntensityCurve
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortIntensityCurve is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F8C1F0 (end 0x00F8C242, chained .pdata fragments)
 // Original VA: 0x0000000140F8C1F0 | File offset: 0x00F8B7F0
 // Recovery: confirmed (TEXT("FortIntensityCurve") and Z_Construct_UScriptStruct_FFortIntensityCurve) | Matching: see analysis/functions-uht-staticstruct.json

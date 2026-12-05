@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FDeathInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FDeathInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FDeathInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0108AF80 (end 0x0108AFD2, chained .pdata fragments)
 // Original VA: 0x000000014108AF80 | File offset: 0x0108A580
 // Recovery: confirmed (TEXT("DeathInfo") and Z_Construct_UScriptStruct_FDeathInfo) | Matching: see analysis/functions-uht-staticstruct.json

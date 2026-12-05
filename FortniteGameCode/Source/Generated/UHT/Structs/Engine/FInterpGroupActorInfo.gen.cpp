@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInterpGroupActorInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FInterpGroupActorInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInterpGroupActorInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02486180 (end 0x024861D2, chained .pdata fragments)
 // Original VA: 0x0000000142486180 | File offset: 0x02485780
 // Recovery: confirmed (TEXT("InterpGroupActorInfo") and Z_Construct_UScriptStruct_FInterpGroupActorInfo) | Matching: see analysis/functions-uht-staticstruct.json

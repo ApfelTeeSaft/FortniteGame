@@ -13,6 +13,14 @@ bool UCommonButton::GetShouldSelectUponReceivingFocus() const
 	return bShouldSelectUponReceivingFocus;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0029AB90 (end 0x0029AB97), leaf (no .pdata)
+// Original VA: 0x000000014029AB90 | File offset: 0x0029A190
+// Recovery: high-confidence inferred (called by execGetSelectedButtonIndex at RVA 0x002C6000; UCommonButtonGroup +0x90 not reflected; SelectedButtonIndex is a name inferred from GetSelectedButtonIndex, not recovered) | Matching: see analysis/functions-native-accessors.json
+int32 UCommonButtonGroup::GetSelectedButtonIndex() const
+{
+	return SelectedButtonIndex;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00299AB0 (end 0x00299ABB), leaf (no .pdata)
 // Original VA: 0x0000000140299AB0 | File offset: 0x002990B0
 // Recovery: high-confidence inferred (called by execGetButtonPadding at RVA 0x002C51C0; UCommonButtonStyle::ButtonPadding reflected at +0x3F0) | Matching: see analysis/functions-native-accessors.json

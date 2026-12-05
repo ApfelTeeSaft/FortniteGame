@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FActiveGameplayModifier();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializerItem();  // RVA 0x02496340
-struct alignas(8) FActiveGameplayModifier
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xD8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FActiveGameplayModifier is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FF3050 (end 0x00FF30A2, chained .pdata fragments)
 // Original VA: 0x0000000140FF3050 | File offset: 0x00FF2650
 // Recovery: confirmed (TEXT("ActiveGameplayModifier") and Z_Construct_UScriptStruct_FActiveGameplayModifier) | Matching: see analysis/functions-uht-staticstruct.json

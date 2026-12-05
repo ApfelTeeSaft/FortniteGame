@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FCommonInputActionData();
 	UPackage* Z_Construct_UPackage__Script_CommonUI();  // RVA 0x002CBDF0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FCommonInputActionData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x270];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCommonInputActionData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x002D0330 (end 0x002D0382, chained .pdata fragments)
 // Original VA: 0x00000001402D0330 | File offset: 0x002CF930
 // Recovery: confirmed (TEXT("CommonInputActionData") and Z_Construct_UScriptStruct_FCommonInputActionData) | Matching: see analysis/functions-uht-staticstruct.json

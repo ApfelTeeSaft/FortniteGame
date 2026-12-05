@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneBindingOverrideData();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
-struct alignas(4) FMovieSceneBindingOverrideData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x24];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneBindingOverrideData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC38E0 (end 0x01AC3951, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC38E0 | File offset: 0x01AC2EE0
 // Recovery: confirmed (TEXT("MovieSceneBindingOverrideData") and Z_Construct_UScriptStruct_FMovieSceneBindingOverrideData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimInstanceProxy();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(16) FAnimInstanceProxy
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x580];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimInstanceProxy is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023CDAC0 (end 0x023CDB12, chained .pdata fragments)
 // Original VA: 0x00000001423CDAC0 | File offset: 0x023CD0C0
 // Recovery: confirmed (TEXT("AnimInstanceProxy") and Z_Construct_UScriptStruct_FAnimInstanceProxy) | Matching: see analysis/functions-uht-staticstruct.json

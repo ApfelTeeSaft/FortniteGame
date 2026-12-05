@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCatalogPurchaseInfo();
 	UPackage* Z_Construct_UPackage__Script_GameSubCatalog();  // RVA 0x007C2C20
-struct alignas(8) FCatalogPurchaseInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCatalogPurchaseInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007C2830 (end 0x007C28A1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407C2830 | File offset: 0x007C1E30
 // Recovery: confirmed (TEXT("CatalogPurchaseInfo") and Z_Construct_UScriptStruct_FCatalogPurchaseInfo) | Matching: see analysis/functions-uht-staticstruct.json

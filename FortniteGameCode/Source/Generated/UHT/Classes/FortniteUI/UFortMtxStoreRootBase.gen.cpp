@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028E0270 (end 0x028E029B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execAreOffersLoaded); calls the native accessor UFortMtxStoreRootBase::AreOffersLoaded | Matching: see analysis/functions-uht-exec.json
+void UFortMtxStoreRootBase::execAreOffersLoaded(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->AreOffersLoaded();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortMtxStoreRootBase, 645471015u)
 // Original dynamic initializer: RVA 0x00253AB0 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortMtxStoreRootBase> AutoInitializeUFortMtxStoreRootBase(TEXT("UFortMtxStoreRootBase"), sizeof(UFortMtxStoreRootBase), 645471015u);

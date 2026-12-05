@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FBPVariableMetaDataEntry();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FBPVariableMetaDataEntry
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FBPVariableMetaDataEntry is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023E2E10 (end 0x023E2E62, chained .pdata fragments)
 // Original VA: 0x00000001423E2E10 | File offset: 0x023E2410
 // Recovery: confirmed (TEXT("BPVariableMetaDataEntry") and Z_Construct_UScriptStruct_FBPVariableMetaDataEntry) | Matching: see analysis/functions-uht-staticstruct.json

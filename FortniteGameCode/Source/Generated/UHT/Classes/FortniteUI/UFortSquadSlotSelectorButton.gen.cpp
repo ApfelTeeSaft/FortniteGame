@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x028FE140 (end 0x028FE16B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execGetInPreviewMode); calls the native accessor UFortSquadSlotSelectorButton::GetInPreviewMode | Matching: see analysis/functions-uht-exec.json
+void UFortSquadSlotSelectorButton::execGetInPreviewMode(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->GetInPreviewMode();
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028FFEB0 (end 0x028FFECF), leaf (no .pdata)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execSquadSlotWidgetUpdated) | Matching: see analysis/functions-uht-exec.json
 void UFortSquadSlotSelectorButton::execSquadSlotWidgetUpdated(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

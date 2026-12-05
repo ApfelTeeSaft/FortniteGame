@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortVariantSpawnPoints();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortVariantSpawnPoints
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortVariantSpawnPoints is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F98ED0 (end 0x00F98F22, chained .pdata fragments)
 // Original VA: 0x0000000140F98ED0 | File offset: 0x00F984D0
 // Recovery: confirmed (TEXT("FortVariantSpawnPoints") and Z_Construct_UScriptStruct_FFortVariantSpawnPoints) | Matching: see analysis/functions-uht-staticstruct.json

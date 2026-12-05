@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortTwitchViewerGrantedQuestNotification();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortTwitchViewerGrantedQuestNotification
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortTwitchViewerGrantedQuestNotification is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01037BD0 (end 0x01037C22, chained .pdata fragments)
 // Original VA: 0x0000000141037BD0 | File offset: 0x010371D0
 // Recovery: confirmed (TEXT("FortTwitchViewerGrantedQuestNotification") and Z_Construct_UScriptStruct_FFortTwitchViewerGrantedQuestNotification) | Matching: see analysis/functions-uht-staticstruct.json

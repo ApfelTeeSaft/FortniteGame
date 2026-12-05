@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortTileLootData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortTileLootData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x318];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortTileLootData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010F12E0 (end 0x010F1332, chained .pdata fragments)
 // Original VA: 0x00000001410F12E0 | File offset: 0x010F08E0
 // Recovery: confirmed (TEXT("FortTileLootData") and Z_Construct_UScriptStruct_FFortTileLootData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMeshMergingSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FMeshMergingSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xCC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMeshMergingSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0248AF70 (end 0x0248AFC2, chained .pdata fragments)
 // Original VA: 0x000000014248AF70 | File offset: 0x0248A570
 // Recovery: confirmed (TEXT("MeshMergingSettings") and Z_Construct_UScriptStruct_FMeshMergingSettings) | Matching: see analysis/functions-uht-staticstruct.json

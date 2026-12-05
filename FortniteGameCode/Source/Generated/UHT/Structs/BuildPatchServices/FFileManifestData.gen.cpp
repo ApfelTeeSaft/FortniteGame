@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFileManifestData();
 	UPackage* Z_Construct_UPackage__Script_BuildPatchServices();  // RVA 0x0264BA60
-struct alignas(8) FFileManifestData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x70];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFileManifestData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0264B900 (end 0x0264B971, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014264B900 | File offset: 0x0264AF00
 // Recovery: confirmed (TEXT("FileManifestData") and Z_Construct_UScriptStruct_FFileManifestData) | Matching: see analysis/functions-uht-staticstruct.json

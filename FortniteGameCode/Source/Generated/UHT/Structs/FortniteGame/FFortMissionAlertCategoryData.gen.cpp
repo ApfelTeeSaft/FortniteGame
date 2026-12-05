@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMissionAlertCategoryData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortMissionAlertCategoryData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMissionAlertCategoryData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01040DD0 (end 0x01040E22, chained .pdata fragments)
 // Original VA: 0x0000000141040DD0 | File offset: 0x010403D0
 // Recovery: confirmed (TEXT("FortMissionAlertCategoryData") and Z_Construct_UScriptStruct_FFortMissionAlertCategoryData) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FNodeObject();
 	UPackage* Z_Construct_UPackage__Script_AnimationCore();  // RVA 0x01AD02A0
-struct alignas(8) FNodeObject
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FNodeObject is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AD00C0 (end 0x01AD0131, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AD00C0 | File offset: 0x01ACF6C0
 // Recovery: confirmed (TEXT("NodeObject") and Z_Construct_UScriptStruct_FNodeObject) | Matching: see analysis/functions-uht-staticstruct.json

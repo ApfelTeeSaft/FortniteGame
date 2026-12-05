@@ -21,6 +21,14 @@ bool UAthenaHUDContext::IsInSelectWidgetToMoveMode() const
 	return bMoveButtonMode;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02699E00 (end 0x02699E08), leaf (no .pdata)
+// Original VA: 0x0000000142699E00 | File offset: 0x02699400
+// Recovery: high-confidence inferred (called by execIsSwapping at RVA 0x028825C0; UAthenaHUDContext +0x15C not reflected; bIsSwapping is a name inferred from IsSwapping, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UAthenaHUDContext::IsSwapping() const
+{
+	return bIsSwapping;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x026AB820 (end 0x026AB828), leaf (no .pdata)
 // Original VA: 0x00000001426AB820 | File offset: 0x026AAE20
 // Recovery: high-confidence inferred (called by execSelectWidgetToMove at RVA 0x02882A10; UAthenaHUDContext::MoveButtonWidget reflected at +0x140) | Matching: see analysis/functions-native-accessors.json
@@ -51,6 +59,38 @@ void UAthenaPlayerVitalityBarBase::SetDataSource(UAthenaPlayerViewModel* PlayerV
 bool UCMSContext::IsNewNewsAvailable() const
 {
 	return bNewNewsAvailable;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02717FF0 (end 0x02717FF7), leaf (no .pdata)
+// Original VA: 0x0000000142717FF0 | File offset: 0x027175F0
+// Recovery: high-confidence inferred (called by execSetBangVisibility at RVA 0x0288F330; UFortBangWrapper +0x139 not reflected; bBangVisibility is a name inferred from SetBangVisibility, not recovered) | Matching: see analysis/functions-native-accessors.json
+void UFortBangWrapper::SetBangVisibility(bool InVisible)
+{
+	bBangVisibility = InVisible;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x026FFE20 (end 0x026FFE28), leaf (no .pdata)
+// Original VA: 0x00000001426FFE20 | File offset: 0x026FF420
+// Recovery: high-confidence inferred (called by execGetSelected at RVA 0x02896610; UFortBaseButton +0x2C3 not reflected; bSelected is a name inferred from GetSelected, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortBaseButton::GetSelected() const
+{
+	return bSelected;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02718000 (end 0x02718007), leaf (no .pdata)
+// Original VA: 0x0000000142718000 | File offset: 0x02717600
+// Recovery: high-confidence inferred (called by execSetBangVisibility at RVA 0x02897D30; UFortBaseButton +0x758 not reflected; bBangVisibility is a name inferred from SetBangVisibility, not recovered) | Matching: see analysis/functions-native-accessors.json
+void UFortBaseButton::SetBangVisibility(bool bVisible)
+{
+	bBangVisibility = bVisible;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02699DA0 (end 0x02699DA8), leaf (no .pdata)
+// Original VA: 0x0000000142699DA0 | File offset: 0x026993A0
+// Recovery: high-confidence inferred (called by execIsItemSlotted at RVA 0x0289E730; UFortCollectionBookSlotWidget +0x318 not reflected; bIsItemSlotted is a name inferred from IsItemSlotted, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortCollectionBookSlotWidget::IsItemSlotted() const
+{
+	return bIsItemSlotted;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x026FF8A0 (end 0x026FF8A8), leaf (no .pdata)
@@ -85,6 +125,38 @@ bool UFortGlobalUIContext::IsUIVisible() const
 	return bIsUIVisible;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x026D98A0 (end 0x026D98A8), leaf (no .pdata)
+// Original VA: 0x00000001426D98A0 | File offset: 0x026D8EA0
+// Recovery: high-confidence inferred (called by execIsPreparingMgmtMenu at RVA 0x028BEC20; UFortHUDContext +0x4F4 not reflected; bIsPreparingMgmtMenu is a name inferred from IsPreparingMgmtMenu, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortHUDContext::IsPreparingMgmtMenu() const
+{
+	return bIsPreparingMgmtMenu;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x026E3BF0 (end 0x026E3BF7), leaf (no .pdata)
+// Original VA: 0x00000001426E3BF0 | File offset: 0x026E31F0
+// Recovery: high-confidence inferred (called by execSetPreparingMgmtMenu at RVA 0x028BF0A0; UFortHUDContext +0x4F4 not reflected; bIsPreparingMgmtMenu is a name inferred from IsPreparingMgmtMenu, not recovered) | Matching: see analysis/functions-native-accessors.json
+void UFortHUDContext::SetPreparingMgmtMenu(bool bPreparing)
+{
+	bIsPreparingMgmtMenu = bPreparing;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x026D9DB0 (end 0x026D9DB8), leaf (no .pdata)
+// Original VA: 0x00000001426D9DB0 | File offset: 0x026D93B0
+// Recovery: high-confidence inferred (called by execIsShowingStatsScreen at RVA 0x028B8310; UFortHeroManagementContext +0xC0 not reflected; bIsShowingStatsScreen is a name inferred from IsShowingStatsScreen, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortHeroManagementContext::IsShowingStatsScreen() const
+{
+	return bIsShowingStatsScreen;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x026C8BB0 (end 0x026C8BB7), leaf (no .pdata)
+// Original VA: 0x00000001426C8BB0 | File offset: 0x026C81B0
+// Recovery: high-confidence inferred (called by execGetCountOfVaultLimitedItems at RVA 0x028C4730; UFortInventoryContext +0x178 not reflected; CountOfVaultLimitedItems is a name inferred from GetCountOfVaultLimitedItems, not recovered) | Matching: see analysis/functions-native-accessors.json
+int32 UFortInventoryContext::GetCountOfVaultLimitedItems() const
+{
+	return CountOfVaultLimitedItems;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0275F970 (end 0x0275F977), leaf (no .pdata)
 // Original VA: 0x000000014275F970 | File offset: 0x0275EF70
 // Recovery: high-confidence inferred (called by execSetShowProgressCountDown at RVA 0x028D4570; UFortKeybindWidget::bShowTimeCountDown reflected at +0x21C) | Matching: see analysis/functions-native-accessors.json
@@ -117,12 +189,28 @@ UMediaTexture* UFortMovieWidget::GetMediaTexture() const
 	return MediaTexture;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02811990 (end 0x02811998), leaf (no .pdata)
+// Original VA: 0x0000000142811990 | File offset: 0x02810F90
+// Recovery: high-confidence inferred (called by execAreOffersLoaded at RVA 0x028E0270; UFortMtxStoreRootBase +0x400 not reflected; bAreOffersLoaded is a name inferred from AreOffersLoaded, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortMtxStoreRootBase::AreOffersLoaded() const
+{
+	return bAreOffersLoaded;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0282A720 (end 0x0282A728), leaf (no .pdata)
 // Original VA: 0x000000014282A720 | File offset: 0x02829D20
 // Recovery: high-confidence inferred (called by execGetItemInstance at RVA 0x028EF730; UFortRewardInfoButton::ItemInstance reflected at +0x798) | Matching: see analysis/functions-native-accessors.json
 UFortItem* UFortRewardInfoButton::GetItemInstance() const
 {
 	return ItemInstance;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0282C140 (end 0x0282C147), leaf (no .pdata)
+// Original VA: 0x000000014282C140 | File offset: 0x0282B740
+// Recovery: high-confidence inferred (called by execGetQuantity at RVA 0x028EF760; UFortRewardInfoButton +0x794 not reflected; Quantity is a name inferred from GetQuantity, not recovered) | Matching: see analysis/functions-native-accessors.json
+int32 UFortRewardInfoButton::GetQuantity() const
+{
+	return Quantity;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02841970 (end 0x02841978), leaf (no .pdata)
@@ -133,12 +221,36 @@ void UFortRewardInfoWidget::SetButtonGroup(UCommonButtonGroup* InButtonGroup)
 	ButtonGroup = InButtonGroup;
 }
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x02792320 (end 0x02792328), leaf (no .pdata)
+// Original VA: 0x0000000142792320 | File offset: 0x02791920
+// Recovery: high-confidence inferred (called by execInit at RVA 0x028EFE50; UFortRewardNotificationSubWidget +0x230 not reflected; MainWidget is a name inferred from Init, not recovered) | Matching: see analysis/functions-native-accessors.json
+void UFortRewardNotificationSubWidget::Init(UFortRewardNotificationWidget* MainWidget)
+{
+	this->MainWidget = MainWidget;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0282A8B0 (end 0x0282A8B4), leaf (no .pdata)
+// Original VA: 0x000000014282A8B0 | File offset: 0x02829EB0
+// Recovery: high-confidence inferred (called by execGetLevel at RVA 0x0291AE00; UFortSeasonPassLevelInfo +0x28 not reflected; Level is a name inferred from GetLevel, not recovered) | Matching: see analysis/functions-native-accessors.json
+int32 UFortSeasonPassLevelInfo::GetLevel() const
+{
+	return Level;
+}
+
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02828C00 (end 0x02828C0D), leaf (no .pdata)
 // Original VA: 0x0000000142828C00 | File offset: 0x02828200
 // Recovery: high-confidence inferred (called by execGetBasePosition at RVA 0x028F71D0; UFortSkillTreeCanvasSlot::BasePosition reflected at +0x38) | Matching: see analysis/functions-native-accessors.json
 FVector2D UFortSkillTreeCanvasSlot::GetBasePosition() const
 {
 	return BasePosition;
+}
+
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0285EC40 (end 0x0285EC48), leaf (no .pdata)
+// Original VA: 0x000000014285EC40 | File offset: 0x0285E240
+// Recovery: high-confidence inferred (called by execGetInPreviewMode at RVA 0x028FE140; UFortSquadSlotSelectorButton +0x7F8 not reflected; bInPreviewMode is a name inferred from GetInPreviewMode, not recovered) | Matching: see analysis/functions-native-accessors.json
+bool UFortSquadSlotSelectorButton::GetInPreviewMode() const
+{
+	return bInPreviewMode;
 }
 
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0285ECC0 (end 0x0285ECC7), leaf (no .pdata)

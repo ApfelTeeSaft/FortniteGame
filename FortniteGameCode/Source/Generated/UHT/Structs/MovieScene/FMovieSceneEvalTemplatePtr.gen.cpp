@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneEvalTemplatePtr();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
-struct alignas(8) FMovieSceneEvalTemplatePtr
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneEvalTemplatePtr is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC3BE0 (end 0x01AC3C51, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC3BE0 | File offset: 0x01AC31E0
 // Recovery: confirmed (TEXT("MovieSceneEvalTemplatePtr") and Z_Construct_UScriptStruct_FMovieSceneEvalTemplatePtr) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSupportedSubTrackInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FSupportedSubTrackInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSupportedSubTrackInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0242F320 (end 0x0242F372, chained .pdata fragments)
 // Original VA: 0x000000014242F320 | File offset: 0x0242E920
 // Recovery: confirmed (TEXT("SupportedSubTrackInfo") and Z_Construct_UScriptStruct_FSupportedSubTrackInfo) | Matching: see analysis/functions-uht-staticstruct.json

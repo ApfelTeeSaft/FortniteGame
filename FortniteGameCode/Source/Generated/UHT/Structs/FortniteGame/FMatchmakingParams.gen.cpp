@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMatchmakingParams();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FMatchmakingParams
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMatchmakingParams is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01023940 (end 0x01023992, chained .pdata fragments)
 // Original VA: 0x0000000141023940 | File offset: 0x01022F40
 // Recovery: confirmed (TEXT("MatchmakingParams") and Z_Construct_UScriptStruct_FMatchmakingParams) | Matching: see analysis/functions-uht-staticstruct.json

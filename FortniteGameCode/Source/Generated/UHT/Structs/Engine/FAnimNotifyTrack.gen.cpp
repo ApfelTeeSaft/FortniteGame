@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNotifyTrack();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FAnimNotifyTrack
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNotifyTrack is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023D5B20 (end 0x023D5B72, chained .pdata fragments)
 // Original VA: 0x00000001423D5B20 | File offset: 0x023D5120
 // Recovery: confirmed (TEXT("AnimNotifyTrack") and Z_Construct_UScriptStruct_FAnimNotifyTrack) | Matching: see analysis/functions-uht-staticstruct.json

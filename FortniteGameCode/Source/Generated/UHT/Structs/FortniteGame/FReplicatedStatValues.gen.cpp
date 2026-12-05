@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FReplicatedStatValues();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FReplicatedStatValues
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FReplicatedStatValues is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01065620 (end 0x01065672, chained .pdata fragments)
 // Original VA: 0x0000000141065620 | File offset: 0x01064C20
 // Recovery: confirmed (TEXT("ReplicatedStatValues") and Z_Construct_UScriptStruct_FReplicatedStatValues) | Matching: see analysis/functions-uht-staticstruct.json

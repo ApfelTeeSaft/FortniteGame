@@ -566,6 +566,7 @@ struct FRotator
 	float Roll;
 	__forceinline FRotator() { }
 	__forceinline FRotator( float InPitch, float InYaw, float InRoll ) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) { }
+	explicit __forceinline FRotator( EForceInit ) : Pitch(0), Yaw(0), Roll(0) { }
 	explicit FRotator( const FQuat& Quat );   // CORE_API, Math/UnrealMath.cpp
 
 	__forceinline FRotator operator+( const FRotator& R ) const
@@ -801,6 +802,7 @@ struct FVector2D
 
 	__forceinline FVector2D() { }
 	__forceinline FVector2D(float InX, float InY) : X(InX), Y(InY) { }
+	explicit __forceinline FVector2D(EForceInit) : X(0), Y(0) { }
 
 	__forceinline FVector2D operator+(const FVector2D& V) const { return FVector2D(X + V.X, Y + V.Y); }
 	__forceinline FVector2D operator-(const FVector2D& V) const { return FVector2D(X - V.X, Y - V.Y); }

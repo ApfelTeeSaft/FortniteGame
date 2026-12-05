@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieScene3DLocationKeyStruct();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
 UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneKeyStruct();  // RVA 0x01AC6050
-struct alignas(8) FMovieScene3DLocationKeyStruct
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieScene3DLocationKeyStruct is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B50650 (end 0x01B506C1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B50650 | File offset: 0x01B4FC50
 // Recovery: confirmed (TEXT("MovieScene3DLocationKeyStruct") and Z_Construct_UScriptStruct_FMovieScene3DLocationKeyStruct) | Matching: see analysis/functions-uht-staticstruct.json

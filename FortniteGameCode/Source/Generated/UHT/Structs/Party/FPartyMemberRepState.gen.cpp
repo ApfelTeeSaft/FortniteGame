@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPartyMemberRepState();
 	UPackage* Z_Construct_UPackage__Script_Party();  // RVA 0x005B9020
-struct alignas(8) FPartyMemberRepState
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPartyMemberRepState is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x005B8D90 (end 0x005B8E01, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001405B8D90 | File offset: 0x005B8390
 // Recovery: confirmed (TEXT("PartyMemberRepState") and Z_Construct_UScriptStruct_FPartyMemberRepState) | Matching: see analysis/functions-uht-staticstruct.json

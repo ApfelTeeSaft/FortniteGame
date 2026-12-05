@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FStreamableTextureInstance();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FStreamableTextureInstance
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FStreamableTextureInstance is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02470190 (end 0x024701E2, chained .pdata fragments)
 // Original VA: 0x0000000142470190 | File offset: 0x0246F790
 // Recovery: confirmed (TEXT("StreamableTextureInstance") and Z_Construct_UScriptStruct_FStreamableTextureInstance) | Matching: see analysis/functions-uht-staticstruct.json

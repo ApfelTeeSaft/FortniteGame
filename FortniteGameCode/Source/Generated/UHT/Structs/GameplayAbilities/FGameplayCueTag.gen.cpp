@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayCueTag();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FGameplayCueTag
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayCueTag is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0055B980 (end 0x0055B9D2, chained .pdata fragments)
 // Original VA: 0x000000014055B980 | File offset: 0x0055AF80
 // Recovery: confirmed (TEXT("GameplayCueTag") and Z_Construct_UScriptStruct_FGameplayCueTag) | Matching: see analysis/functions-uht-staticstruct.json

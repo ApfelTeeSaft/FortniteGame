@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortSpectatorAthenaArray();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializer();  // RVA 0x02496310
-struct alignas(8) FFortSpectatorAthenaArray
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortSpectatorAthenaArray is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0108B040 (end 0x0108B092, chained .pdata fragments)
 // Original VA: 0x000000014108B040 | File offset: 0x0108A640
 // Recovery: confirmed (TEXT("FortSpectatorAthenaArray") and Z_Construct_UScriptStruct_FFortSpectatorAthenaArray) | Matching: see analysis/functions-uht-staticstruct.json

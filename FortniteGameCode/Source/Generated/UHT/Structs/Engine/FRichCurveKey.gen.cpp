@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FRichCurveKey();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FRichCurveKey
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1C];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRichCurveKey is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024C2600 (end 0x024C2652, chained .pdata fragments)
 // Original VA: 0x00000001424C2600 | File offset: 0x024C1C00
 // Recovery: confirmed (TEXT("RichCurveKey") and Z_Construct_UScriptStruct_FRichCurveKey) | Matching: see analysis/functions-uht-staticstruct.json

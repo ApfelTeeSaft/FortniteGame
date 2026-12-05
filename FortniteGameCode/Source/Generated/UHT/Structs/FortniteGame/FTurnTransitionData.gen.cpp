@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTurnTransitionData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FTurnTransitionData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x48];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTurnTransitionData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FE7A30 (end 0x00FE7A82, chained .pdata fragments)
 // Original VA: 0x0000000140FE7A30 | File offset: 0x00FE7030
 // Recovery: confirmed (TEXT("TurnTransitionData") and Z_Construct_UScriptStruct_FTurnTransitionData) | Matching: see analysis/functions-uht-staticstruct.json

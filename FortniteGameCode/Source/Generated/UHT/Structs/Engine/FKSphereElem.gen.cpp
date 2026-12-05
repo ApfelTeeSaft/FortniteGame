@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FKSphereElem();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FKShapeElem();  // RVA 0x024C7E80
-struct alignas(16) FKSphereElem
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x70];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FKSphereElem is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024DB650 (end 0x024DB6A2, chained .pdata fragments)
 // Original VA: 0x00000001424DB650 | File offset: 0x024DAC50
 // Recovery: confirmed (TEXT("KSphereElem") and Z_Construct_UScriptStruct_FKSphereElem) | Matching: see analysis/functions-uht-staticstruct.json

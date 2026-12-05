@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInteriorSettings();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FInteriorSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x24];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInteriorSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023DACB0 (end 0x023DAD02, chained .pdata fragments)
 // Original VA: 0x00000001423DACB0 | File offset: 0x023DA2B0
 // Recovery: confirmed (TEXT("InteriorSettings") and Z_Construct_UScriptStruct_FInteriorSettings) | Matching: see analysis/functions-uht-staticstruct.json

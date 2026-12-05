@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortFeedbackResponse();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortFeedbackResponse
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortFeedbackResponse is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FDAF10 (end 0x00FDAF62, chained .pdata fragments)
 // Original VA: 0x0000000140FDAF10 | File offset: 0x00FDA510
 // Recovery: confirmed (TEXT("FortFeedbackResponse") and Z_Construct_UScriptStruct_FFortFeedbackResponse) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGameplayEffectSpecHandle();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FGameplayEffectSpecHandle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGameplayEffectSpecHandle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00564110 (end 0x00564162, chained .pdata fragments)
 // Original VA: 0x0000000140564110 | File offset: 0x00563710
 // Recovery: confirmed (TEXT("GameplayEffectSpecHandle") and Z_Construct_UScriptStruct_FGameplayEffectSpecHandle) | Matching: see analysis/functions-uht-staticstruct.json

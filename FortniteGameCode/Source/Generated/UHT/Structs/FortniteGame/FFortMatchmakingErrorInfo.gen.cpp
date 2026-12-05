@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortMatchmakingErrorInfo();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortMatchmakingErrorInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortMatchmakingErrorInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01023760 (end 0x010237B2, chained .pdata fragments)
 // Original VA: 0x0000000141023760 | File offset: 0x01022D60
 // Recovery: confirmed (TEXT("FortMatchmakingErrorInfo") and Z_Construct_UScriptStruct_FFortMatchmakingErrorInfo) | Matching: see analysis/functions-uht-staticstruct.json

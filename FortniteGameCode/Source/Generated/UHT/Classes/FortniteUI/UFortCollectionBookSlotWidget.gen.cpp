@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x0289E730 (end 0x0289E75B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execIsItemSlotted); calls the native accessor UFortCollectionBookSlotWidget::IsItemSlotted | Matching: see analysis/functions-uht-exec.json
+void UFortCollectionBookSlotWidget::execIsItemSlotted(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsItemSlotted();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortCollectionBookSlotWidget, 3440958683u)
 // Original dynamic initializer: RVA 0x00242650 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortCollectionBookSlotWidget> AutoInitializeUFortCollectionBookSlotWidget(TEXT("UFortCollectionBookSlotWidget"), sizeof(UFortCollectionBookSlotWidget), 3440958683u);

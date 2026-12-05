@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortSpawnPointsPercentageCurve();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortSpawnPointsPercentageCurve
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortSpawnPointsPercentageCurve is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F8C310 (end 0x00F8C362, chained .pdata fragments)
 // Original VA: 0x0000000140F8C310 | File offset: 0x00F8B910
 // Recovery: confirmed (TEXT("FortSpawnPointsPercentageCurve") and Z_Construct_UScriptStruct_FFortSpawnPointsPercentageCurve) | Matching: see analysis/functions-uht-staticstruct.json

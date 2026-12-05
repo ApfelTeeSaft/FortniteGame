@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAttributeBasedFloat();
 	UPackage* Z_Construct_UPackage__Script_GameplayAbilities();  // RVA 0x0054EE20
-struct alignas(8) FAttributeBasedFloat
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xF8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAttributeBasedFloat is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x005637B0 (end 0x00563802, chained .pdata fragments)
 // Original VA: 0x00000001405637B0 | File offset: 0x00562DB0
 // Recovery: confirmed (TEXT("AttributeBasedFloat") and Z_Construct_UScriptStruct_FAttributeBasedFloat) | Matching: see analysis/functions-uht-staticstruct.json

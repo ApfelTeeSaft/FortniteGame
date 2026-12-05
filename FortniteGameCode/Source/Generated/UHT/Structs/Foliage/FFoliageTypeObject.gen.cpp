@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFoliageTypeObject();
 	UPackage* Z_Construct_UPackage__Script_Foliage();  // RVA 0x01A48DF0
-struct alignas(8) FFoliageTypeObject
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFoliageTypeObject is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01A48810 (end 0x01A48881, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141A48810 | File offset: 0x01A47E10
 // Recovery: confirmed (TEXT("FoliageTypeObject") and Z_Construct_UScriptStruct_FFoliageTypeObject) | Matching: see analysis/functions-uht-staticstruct.json

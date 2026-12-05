@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FOutpostUpgradeAndPrestigeBuildingData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FOutpostBuildingData();  // RVA 0x01051D30
-struct alignas(8) FOutpostUpgradeAndPrestigeBuildingData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOutpostUpgradeAndPrestigeBuildingData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010508B0 (end 0x01050921, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001410508B0 | File offset: 0x0104FEB0
 // Recovery: confirmed (TEXT("OutpostUpgradeAndPrestigeBuildingData") and Z_Construct_UScriptStruct_FOutpostUpgradeAndPrestigeBuildingData) | Matching: see analysis/functions-uht-staticstruct.json

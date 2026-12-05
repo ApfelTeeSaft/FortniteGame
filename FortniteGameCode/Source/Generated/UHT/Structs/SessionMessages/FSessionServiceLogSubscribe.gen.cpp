@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSessionServiceLogSubscribe();
 	UPackage* Z_Construct_UPackage__Script_SessionMessages();  // RVA 0x02525390
-struct alignas(1) FSessionServiceLogSubscribe
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSessionServiceLogSubscribe is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02525190 (end 0x02525201, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000142525190 | File offset: 0x02524790
 // Recovery: confirmed (TEXT("SessionServiceLogSubscribe") and Z_Construct_UScriptStruct_FSessionServiceLogSubscribe) | Matching: see analysis/functions-uht-staticstruct.json

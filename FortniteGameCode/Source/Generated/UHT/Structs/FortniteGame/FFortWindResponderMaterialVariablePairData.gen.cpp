@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortWindResponderMaterialVariablePairData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortWindResponderMaterialVariablePairData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x28];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortWindResponderMaterialVariablePairData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010DC730 (end 0x010DC782, chained .pdata fragments)
 // Original VA: 0x00000001410DC730 | File offset: 0x010DBD30
 // Recovery: confirmed (TEXT("FortWindResponderMaterialVariablePairData") and Z_Construct_UScriptStruct_FFortWindResponderMaterialVariablePairData) | Matching: see analysis/functions-uht-staticstruct.json

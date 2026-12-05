@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPlatformSupportDesc();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FPlatformSupportDesc
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPlatformSupportDesc is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028ED190 (end 0x028ED1E2, chained .pdata fragments)
 // Original VA: 0x00000001428ED190 | File offset: 0x028EC790
 // Recovery: confirmed (TEXT("PlatformSupportDesc") and Z_Construct_UScriptStruct_FPlatformSupportDesc) | Matching: see analysis/functions-uht-staticstruct.json

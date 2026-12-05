@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FClientUrlContext();
 	UPackage* Z_Construct_UPackage__Script_McpProfileSys();  // RVA 0x007AFA20
 UScriptStruct* Z_Construct_UScriptStruct_FBaseUrlContext();  // RVA 0x007AFA80
-struct alignas(16) FClientUrlContext
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x70];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FClientUrlContext is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007AED90 (end 0x007AEE01, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407AED90 | File offset: 0x007AE390
 // Recovery: confirmed (TEXT("ClientUrlContext") and Z_Construct_UScriptStruct_FClientUrlContext) | Matching: see analysis/functions-uht-staticstruct.json

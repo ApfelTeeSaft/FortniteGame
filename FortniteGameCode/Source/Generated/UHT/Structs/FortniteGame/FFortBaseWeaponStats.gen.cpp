@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortBaseWeaponStats();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortBaseWeaponStats
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x120];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortBaseWeaponStats is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010D8980 (end 0x010D89D2, chained .pdata fragments)
 // Original VA: 0x00000001410D8980 | File offset: 0x010D7F80
 // Recovery: confirmed (TEXT("FortBaseWeaponStats") and Z_Construct_UScriptStruct_FFortBaseWeaponStats) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FRecipe();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FRecipe
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRecipe is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010CA610 (end 0x010CA662, chained .pdata fragments)
 // Original VA: 0x00000001410CA610 | File offset: 0x010C9C10
 // Recovery: confirmed (TEXT("Recipe") and Z_Construct_UScriptStruct_FRecipe) | Matching: see analysis/functions-uht-staticstruct.json

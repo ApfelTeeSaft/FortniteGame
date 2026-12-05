@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_SequencePlayer();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_AssetPlayerBase();  // RVA 0x023CF560
-struct alignas(8) FAnimNode_SequencePlayer
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x88];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNode_SequencePlayer is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023CDD60 (end 0x023CDDB2, chained .pdata fragments)
 // Original VA: 0x00000001423CDD60 | File offset: 0x023CD360
 // Recovery: confirmed (TEXT("AnimNode_SequencePlayer") and Z_Construct_UScriptStruct_FAnimNode_SequencePlayer) | Matching: see analysis/functions-uht-staticstruct.json

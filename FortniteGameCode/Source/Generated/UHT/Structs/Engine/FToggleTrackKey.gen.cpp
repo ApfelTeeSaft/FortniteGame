@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FToggleTrackKey();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FToggleTrackKey
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FToggleTrackKey is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0242F380 (end 0x0242F3D2, chained .pdata fragments)
 // Original VA: 0x000000014242F380 | File offset: 0x0242E980
 // Recovery: confirmed (TEXT("ToggleTrackKey") and Z_Construct_UScriptStruct_FToggleTrackKey) | Matching: see analysis/functions-uht-staticstruct.json

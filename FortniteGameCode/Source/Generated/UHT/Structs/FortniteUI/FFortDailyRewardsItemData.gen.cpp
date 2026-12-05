@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortDailyRewardsItemData();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FFortDailyRewardsItemData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortDailyRewardsItemData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0289B090 (end 0x0289B0E2, chained .pdata fragments)
 // Original VA: 0x000000014289B090 | File offset: 0x0289A690
 // Recovery: confirmed (TEXT("FortDailyRewardsItemData") and Z_Construct_UScriptStruct_FFortDailyRewardsItemData) | Matching: see analysis/functions-uht-staticstruct.json

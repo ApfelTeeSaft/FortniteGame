@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FClothCollisionPrim_Convex();
 	UPackage* Z_Construct_UPackage__Script_ClothingSystemRuntimeInterface();  // RVA 0x01D3BB20
-struct alignas(8) FClothCollisionPrim_Convex
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FClothCollisionPrim_Convex is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D3B6C0 (end 0x01D3B731, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D3B6C0 | File offset: 0x01D3ACC0
 // Recovery: confirmed (TEXT("ClothCollisionPrim_Convex") and Z_Construct_UScriptStruct_FClothCollisionPrim_Convex) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPaperSpriteSocket();
 	UPackage* Z_Construct_UPackage__Script_Paper2D();  // RVA 0x006687B0
-struct alignas(16) FPaperSpriteSocket
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPaperSpriteSocket is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00667060 (end 0x006670D1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140667060 | File offset: 0x00666660
 // Recovery: confirmed (TEXT("PaperSpriteSocket") and Z_Construct_UScriptStruct_FPaperSpriteSocket) | Matching: see analysis/functions-uht-staticstruct.json

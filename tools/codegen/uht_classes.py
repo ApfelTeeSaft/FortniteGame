@@ -290,6 +290,13 @@ def main() -> int:
         visit(n)
 
     natives = {c["class"]: c for c in refl["native_classes"] if c["class"] and c["static_register_natives_rva"]}
+    # Classes whose hand-written units add members through FNGC_EXTRA_MEMBERS_<C>, and the
+    # attribute sets (tools/codegen/attribute_getters.py), keep their reflected bytes opaque.
+    am = ROOT / "analysis" / "functions-attribute-getters.json"
+    for n in set(EXTRA_MEMBERS) | ({e["class"] for e in json.loads(am.read_text(encoding="utf-8"))["functions"]}
+                                   if am.exists() else set()):
+        if n in classes:
+            classes[n]["no_reflected_members"] = True
     model = uht_exec.build(dimg, base, classes, out_order, allrf, _MD)
     stats.update({f"vtable model: {k}": v for k, v in model["stats"].items()})
     decl_size = {}
@@ -303,8 +310,10 @@ def main() -> int:
         "// FortniteClient-Win64-Shipping.exe (++Fortnite+Release-2.5-CL-3889387). Do not edit by hand.",
         "// Every reflected class, superclasses first, with the DECLARE_CLASS members IMPLEMENT_CLASS uses.",
         "// Superclass, flags, cast flags, package, config name and sizeof are decoded from each class's",
-        "// GetPrivateStaticClass. Opaque members only give sizeof(Class) its recovered value; the",
-        "// layout is not reconstructed. Virtual slots are declared where analysis/vtables.json names",
+        "// GetPrivateStaticClass. Reflected properties are declared at their offsets: with their C++ type",
+        "// where the shims define it, otherwise under their name as a byte array of their size. Opaque",
+        "// members cover the bytes no reflected property occupies, so sizeof(Class) keeps its",
+        "// recovered value. Virtual slots are declared where analysis/vtables.json names",
         "// them, with placeholders for the gaps, so calls through them use the reference's offsets;",
         "// exec thunks calling only such slots are defined in the class fragments (tools/codegen/uht_exec.py).",
         "#pragma once",
@@ -314,6 +323,13 @@ def main() -> int:
         "// and the underlying type are recovered, not the enumerators.",
         "\n".join(model["enums"]),
         "",
+        "// USTRUCTs the reflected members use, with their reflected members (tools/codegen/uht_layouts.py).",
+        "\n".join(model["layouts"]["struct_forwards"]),
+        "",
+        "// Dynamic delegate types of the package scope, named after their signature functions.",
+        "\n".join(model["layouts"]["global_delegates"]),
+        "",
+        "\n".join(model["layouts"]["structs"]),
     ]
     for n in out_order:
         c = classes[n]
@@ -358,6 +374,8 @@ def main() -> int:
                       for f in nat["functions"]] if nat else []
         if not interface:
             body_lines += exec_decls
+        # Dynamic delegates declared in the class (signature outer: the class).
+        body_lines += model["layouts"]["nested_delegates"].get(n, [])
         if n in EXTRA_MEMBERS or n in attribute_classes:
             body_lines += [f"#ifdef FNGC_EXTRA_MEMBERS_{n}", f"\tFNGC_EXTRA_MEMBERS_{n}", "#endif"]
         members = INTRINSIC.get(n, {}).get("members", []) if c.get("intrinsic") else []
@@ -371,13 +389,21 @@ def main() -> int:
             cursor = start
             for off in sorted(named):
                 spec = named[off]
-                msize = spec[3] if spec[0] == "plain" else spec[1]
+                msize = spec[3] if spec[0] in ("plain", "bytes") else spec[1]
                 assert cursor <= off and off + msize <= decl_size[n], (n, off, cursor)
                 if off > cursor:
                     body_lines += ["private:", f"\tunsigned char Opaque_{cursor:X}[0x{off - cursor:X}];"]
-                if spec[0] == "plain":
-                    body_lines += ["public:", f"\t{spec[1]} {spec[2]};  // +0x{off:X}, reflected property"]
-                    stats["members declared for native accessors"] += 1
+                if spec[0] == "bytes":
+                    # A reflected member whose C++ type is not declared here: its name over its bytes.
+                    body_lines += ["public:", f"\tunsigned char {spec[2]}[0x{spec[3]:X}];  "
+                                   f"// +0x{off:X}, reflected property ({spec[1]})"]
+                    stats["members declared from reflection (bytes)"] += 1
+                elif spec[0] == "plain":
+                    alias = spec[4] if len(spec) > 4 and spec[4] != "R" else None
+                    note = ("reflected property" if not alias
+                            else f"not reflected; name inferred from {alias}, not recovered")
+                    body_lines += ["public:", f"\t{spec[1]} {spec[2]};  // +0x{off:X}, {note}"]
+                    stats["members declared (typed)"] += 1
                 else:
                     # A bitfield storage unit: the reflected bits at their positions, unnamed bits
                     # between them (UE declares these as uint8/uint32 Name : 1).
@@ -389,7 +415,7 @@ def main() -> int:
                             body_lines.append(f"\t{unit} : {b - bit};")
                         body_lines.append(f"\t{unit} {bname} : 1;  // +0x{off:X} bit {b}, reflected property")
                         bit = b + 1
-                        stats["bitfield members declared for native accessors"] += 1
+                        stats["bitfield members declared"] += 1
                     if bit < 8 * spec[1]:
                         body_lines.append(f"\t{unit} : {8 * spec[1] - bit};")
                 cursor = off + msize
@@ -400,7 +426,20 @@ def main() -> int:
             body_lines += ["private:", f"\tunsigned char Opaque[0x{pad:X}];  // sizeof({n}) = 0x{decl_size[n]:X}"
                            + ("" if size is not None else " (not recovered)")]
         head = f"class {n}" + (f" : public {sup}" if has_base else "")
-        lines.append(head + "\n{\n" + "\n".join(x for x in body_lines if x) + "\n};\n")
+        # An access specifier only where the access changes (a class body starts private; an
+        # FNGC_EXTRA_MEMBERS hook may change it, so the next one is always kept).
+        body, access = [], "private:"
+        for x in body_lines:
+            if not x:
+                continue
+            if x in ("public:", "private:", "protected:"):
+                if x == access:
+                    continue
+                access = x
+            elif x == "#endif":
+                access = None
+            body.append(x)
+        lines.append(head + "\n{\n" + "\n".join(body) + "\n};\n")
         stats["declared"] += 1
         if interface and (exec_decls or n in model["interfaces"]):
             # The native interface: UHT's GENERATED_IINTERFACE_BODY typedefs, the vtable slots the
@@ -587,14 +626,18 @@ def main() -> int:
             text += [f"// Original FortniteClient-Win64-Shipping.exe: RVA 0x{r:08X} (end 0x{end:08X}), leaf (no .pdata)",
                      f"// Original VA: 0x{base + r:016X} | File offset: 0x{img.rva_to_off(r):08X}",
                      f"// Recovery: high-confidence inferred (called by exec{a['ufunction']} at RVA {a['exec_rva']}; "
-                     f"{a['owner']}::{a['member']} reflected at +0x{a['offset']:X}) | Matching: see "
-                     "analysis/functions-native-accessors.json",
+                     + (f"{a['owner']} +0x{a['offset']:X} not reflected; {a['member']} is a name inferred from "
+                        f"{a.get('alias_of') or a['ufunction']}, not recovered" if a.get("unreflected")
+                        else f"{a['owner']}::{a['member']} reflected at +0x{a['offset']:X}")
+                     + ") | Matching: see analysis/functions-native-accessors.json",
                      sig, "{", body, "}", ""]
             e = acc_entries.get(r)
             if e is None:
                 acc_entries[r] = {"start_rva": f"0x{r:08X}", "end_rva": f"0x{end:08X}",
                                   "name": f"{a['class']}::{a['name']}", "class": a["class"], "source": src,
                                   "object": obj, "symbol": a["symbol"]}
+                if a.get("unreflected"):
+                    acc_entries[r]["member"] = "unreflected"
             else:
                 e.setdefault("folded_sources", []).append({"object": obj, "symbol": a["symbol"]})
                 stats["native accessors folded with another"] += 1
@@ -607,7 +650,10 @@ def main() -> int:
         "evidence": ("Native whose whole body is one load from (getter) or one store of its argument to (setter) "
                      "[this+N], where N is the offset of a reflected property of its class or a superclass whose C++ "
                      "type is the UFunction's return or only parameter type (tools/codegen/uht_accessors.py). Named by "
-                     "the exec thunk that calls it (analysis/native-implementations.json). Leaf functions: outside "
+                     "the exec thunk that calls it (analysis/native-implementations.json). Entries with \"member\": "
+                     "\"unreflected\" access bytes no reflected property of the class chain covers; the member is "
+                     "declared with the UFunction's type and a name inferred from the UFunction's (GetX/SetX -> X, "
+                     "b for a bool), a descriptive alias. Leaf functions: outside "
                      "the denominator."),
         "entry_defaults": {"category": "native-accessor", "name_confidence": "high-confidence inferred",
                            "compact": True},

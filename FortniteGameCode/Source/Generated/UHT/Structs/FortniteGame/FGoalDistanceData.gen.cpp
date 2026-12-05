@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGoalDistanceData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FGoalDistanceData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x90];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGoalDistanceData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01093010 (end 0x01093062, chained .pdata fragments)
 // Original VA: 0x0000000141093010 | File offset: 0x01092610
 // Recovery: confirmed (TEXT("GoalDistanceData") and Z_Construct_UScriptStruct_FGoalDistanceData) | Matching: see analysis/functions-uht-staticstruct.json

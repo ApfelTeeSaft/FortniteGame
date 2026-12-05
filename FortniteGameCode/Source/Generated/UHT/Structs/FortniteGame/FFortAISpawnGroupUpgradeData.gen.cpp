@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortAISpawnGroupUpgradeData();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortAISpawnGroupUpgradeData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortAISpawnGroupUpgradeData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F878A0 (end 0x00F878F2, chained .pdata fragments)
 // Original VA: 0x0000000140F878A0 | File offset: 0x00F86EA0
 // Recovery: confirmed (TEXT("FortAISpawnGroupUpgradeData") and Z_Construct_UScriptStruct_FFortAISpawnGroupUpgradeData) | Matching: see analysis/functions-uht-staticstruct.json

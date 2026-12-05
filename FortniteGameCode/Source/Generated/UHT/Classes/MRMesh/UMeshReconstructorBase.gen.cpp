@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01D5F020 (end 0x01D5F0AE)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execConnectMRMesh) | Matching: see analysis/functions-uht-exec.json
+void UMeshReconstructorBase::execConnectMRMesh(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_OBJECT(UMRMeshComponent,Z_Param_Mesh);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FMRMeshConfiguration*)Z_Param__Result=P_THIS->ConnectMRMesh(Z_Param_Mesh);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D5F130 (end 0x01D5F14F), leaf (no .pdata)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execDisconnectMRMesh) | Matching: see analysis/functions-uht-exec.json
 void UMeshReconstructorBase::execDisconnectMRMesh(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FStaticParameterSet();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FStaticParameterSet
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x40];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FStaticParameterSet is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024E74F0 (end 0x024E7542, chained .pdata fragments)
 // Original VA: 0x00000001424E74F0 | File offset: 0x024E6AF0
 // Recovery: confirmed (TEXT("StaticParameterSet") and Z_Construct_UScriptStruct_FStaticParameterSet) | Matching: see analysis/functions-uht-staticstruct.json

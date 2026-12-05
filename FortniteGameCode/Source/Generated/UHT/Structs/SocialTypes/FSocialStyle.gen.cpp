@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSocialStyle();
 	UPackage* Z_Construct_UPackage__Script_SocialTypes();  // RVA 0x0077FD40
-struct alignas(8) FSocialStyle
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x5DD8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSocialStyle is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0077FCC0 (end 0x0077FD31, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014077FCC0 | File offset: 0x0077F2C0
 // Recovery: confirmed (TEXT("SocialStyle") and Z_Construct_UScriptStruct_FSocialStyle) | Matching: see analysis/functions-uht-staticstruct.json

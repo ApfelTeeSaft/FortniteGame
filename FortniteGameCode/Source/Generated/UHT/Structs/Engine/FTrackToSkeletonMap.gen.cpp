@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FTrackToSkeletonMap();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FTrackToSkeletonMap
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTrackToSkeletonMap is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023D6300 (end 0x023D6352, chained .pdata fragments)
 // Original VA: 0x00000001423D6300 | File offset: 0x023D5900
 // Recovery: confirmed (TEXT("TrackToSkeletonMap") and Z_Construct_UScriptStruct_FTrackToSkeletonMap) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FVectorParameterNameAndCurves();
 	UPackage* Z_Construct_UPackage__Script_MovieSceneTracks();  // RVA 0x01B52AE0
-struct alignas(8) FVectorParameterNameAndCurves
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x160];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FVectorParameterNameAndCurves is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B51E50 (end 0x01B51EC1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B51E50 | File offset: 0x01B51450
 // Recovery: confirmed (TEXT("VectorParameterNameAndCurves") and Z_Construct_UScriptStruct_FVectorParameterNameAndCurves) | Matching: see analysis/functions-uht-staticstruct.json

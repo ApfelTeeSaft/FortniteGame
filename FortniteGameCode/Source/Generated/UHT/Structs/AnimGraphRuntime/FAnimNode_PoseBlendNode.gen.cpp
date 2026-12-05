@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_PoseBlendNode();
 	UPackage* Z_Construct_UPackage__Script_AnimGraphRuntime();  // RVA 0x01B0E980
 UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_PoseHandler();  // RVA 0x01B0EFB0
-struct alignas(8) FAnimNode_PoseBlendNode
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNode_PoseBlendNode is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01B0CF40 (end 0x01B0CFB1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141B0CF40 | File offset: 0x01B0C540
 // Recovery: confirmed (TEXT("AnimNode_PoseBlendNode") and Z_Construct_UScriptStruct_FAnimNode_PoseBlendNode) | Matching: see analysis/functions-uht-staticstruct.json

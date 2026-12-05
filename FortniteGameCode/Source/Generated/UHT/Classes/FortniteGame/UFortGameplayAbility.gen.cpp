@@ -13,6 +13,17 @@ void UFortGameplayAbility::execK2_AbilityCompleted(UObject* Context, FFrame& Sta
 	P_THIS->K2_AbilityCompleted();
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00FEB0B0 (end 0x00FEB232)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execMakeGameplayEffectContainerSpec) | Matching: see analysis/functions-uht-exec.json
+void UFortGameplayAbility::execMakeGameplayEffectContainerSpec(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT(FGameplayTag,Z_Param_ApplicationTag);
+	P_GET_PROPERTY(UIntProperty,Z_Param_GameplayEffectLevel);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FFortGameplayEffectContainerSpec*)Z_Param__Result=P_THIS->MakeGameplayEffectContainerSpec(Z_Param_ApplicationTag,Z_Param_GameplayEffectLevel);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00FEB610 (end 0x00FEB694)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execOnGenericNotifyFromAnimation) | Matching: see analysis/functions-uht-exec.json
 void UFortGameplayAbility::execOnGenericNotifyFromAnimation(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortUINavigationOperation();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FFortUINavigationOperation
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortUINavigationOperation is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02911AC0 (end 0x02911B12, chained .pdata fragments)
 // Original VA: 0x0000000142911AC0 | File offset: 0x029110C0
 // Recovery: confirmed (TEXT("FortUINavigationOperation") and Z_Construct_UScriptStruct_FFortUINavigationOperation) | Matching: see analysis/functions-uht-staticstruct.json

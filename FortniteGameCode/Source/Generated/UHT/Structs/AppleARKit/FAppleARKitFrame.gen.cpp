@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAppleARKitFrame();
 	UPackage* Z_Construct_UPackage__Script_AppleARKit();  // RVA 0x00806610
-struct alignas(16) FAppleARKitFrame
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xB0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAppleARKitFrame is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00806210 (end 0x00806281, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140806210 | File offset: 0x00805810
 // Recovery: confirmed (TEXT("AppleARKitFrame") and Z_Construct_UScriptStruct_FAppleARKitFrame) | Matching: see analysis/functions-uht-staticstruct.json

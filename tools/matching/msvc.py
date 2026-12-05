@@ -13,7 +13,12 @@ import tempfile
 from pathlib import Path
 
 VS140_VCVARS = Path(r"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat")
-VS2019_MSBUILD = Path(r"D:\VS2019\MSBuild\Current\Bin\MSBuild.exe")
+def _msbuild() -> Path:
+    """MSBuild for the solution and UnrealBuildTool: FNGC_MSBUILD, else the default path."""
+    return Path(os.environ.get("FNGC_MSBUILD") or r"D:\VS2019\MSBuild\Current\Bin\MSBuild.exe")
+
+
+VS2019_MSBUILD = _msbuild()
 WINDOWS_SDK = "10.0.10586.0"
 EXPECTED_CL_BANNER = "Version 19.00.24215.1 for x64"
 

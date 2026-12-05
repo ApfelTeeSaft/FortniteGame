@@ -14,6 +14,27 @@ void AFortPlayerControllerDeployableBase::execClientOnHordeTierComplete(UObject*
 	P_THIS->ClientOnHordeTierComplete_Implementation(EFortCompletionResult(Z_Param_Result));
 	P_NATIVE_END;
 }
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x01079850 (end 0x010798E8)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execClientOnHordeTierInitialized) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerControllerDeployableBase::execClientOnHordeTierInitialized(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_TARRAY(FItemAndCount,Z_Param_Items);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->ClientOnHordeTierInitialized_Implementation(Z_Param_Items);
+	P_NATIVE_END;
+}
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010798F0 (end 0x010799C5)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execClientOnHordeWaveComplete) | Matching: see analysis/functions-uht-exec.json
+void AFortPlayerControllerDeployableBase::execClientOnHordeWaveComplete(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_PROPERTY(UIntProperty,Z_Param_Wave);
+	P_GET_TARRAY(FItemAndCount,Z_Param_Rewards);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->ClientOnHordeWaveComplete_Implementation(Z_Param_Wave,Z_Param_Rewards);
+	P_NATIVE_END;
+}
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0107C160 (end 0x0107C215)
 // Recovery: UHT 4.20 DECLARE_FUNCTION(execServerMoveAllItemsFromDeployableBase) | Matching: see analysis/functions-uht-exec.json
 void AFortPlayerControllerDeployableBase::execServerMoveAllItemsFromDeployableBase(UObject* Context, FFrame& Stack, void* const Z_Param__Result)

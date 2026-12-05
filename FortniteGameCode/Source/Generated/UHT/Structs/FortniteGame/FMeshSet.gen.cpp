@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMeshSet();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FMeshSet
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x60];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMeshSet is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00F71CD0 (end 0x00F71D22, chained .pdata fragments)
 // Original VA: 0x0000000140F71CD0 | File offset: 0x00F712D0
 // Recovery: confirmed (TEXT("MeshSet") and Z_Construct_UScriptStruct_FMeshSet) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortWindImpulseCylinderRadial();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FFortWindImpulseCylinderRadial
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x3C];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortWindImpulseCylinderRadial is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010DC490 (end 0x010DC4E2, chained .pdata fragments)
 // Original VA: 0x00000001410DC490 | File offset: 0x010DBA90
 // Recovery: confirmed (TEXT("FortWindImpulseCylinderRadial") and Z_Construct_UScriptStruct_FFortWindImpulseCylinderRadial) | Matching: see analysis/functions-uht-staticstruct.json

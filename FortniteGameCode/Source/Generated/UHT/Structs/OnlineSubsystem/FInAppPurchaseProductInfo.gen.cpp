@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FInAppPurchaseProductInfo();
 	UPackage* Z_Construct_UPackage__Script_OnlineSubsystem();  // RVA 0x002FC750
-struct alignas(8) FInAppPurchaseProductInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xA8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FInAppPurchaseProductInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x002FC3A0 (end 0x002FC411, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001402FC3A0 | File offset: 0x002FB9A0
 // Recovery: confirmed (TEXT("InAppPurchaseProductInfo") and Z_Construct_UScriptStruct_FInAppPurchaseProductInfo) | Matching: see analysis/functions-uht-staticstruct.json

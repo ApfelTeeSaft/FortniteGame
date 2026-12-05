@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FFortQuestObjectiveStatTableRow();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTableRowBase();  // RVA 0x023FF690
-struct alignas(8) FFortQuestObjectiveStatTableRow
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xD8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortQuestObjectiveStatTableRow is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0109D510 (end 0x0109D562, chained .pdata fragments)
 // Original VA: 0x000000014109D510 | File offset: 0x0109CB10
 // Recovery: confirmed (TEXT("FortQuestObjectiveStatTableRow") and Z_Construct_UScriptStruct_FFortQuestObjectiveStatTableRow) | Matching: see analysis/functions-uht-staticstruct.json

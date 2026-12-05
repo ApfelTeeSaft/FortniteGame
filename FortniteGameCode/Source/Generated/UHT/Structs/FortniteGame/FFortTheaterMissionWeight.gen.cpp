@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortTheaterMissionWeight();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortTheaterMissionWeight
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortTheaterMissionWeight is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0109D7B0 (end 0x0109D802, chained .pdata fragments)
 // Original VA: 0x000000014109D7B0 | File offset: 0x0109CDB0
 // Recovery: confirmed (TEXT("FortTheaterMissionWeight") and Z_Construct_UScriptStruct_FFortTheaterMissionWeight) | Matching: see analysis/functions-uht-staticstruct.json

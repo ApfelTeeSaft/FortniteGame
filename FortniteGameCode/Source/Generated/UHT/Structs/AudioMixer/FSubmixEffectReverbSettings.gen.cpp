@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FSubmixEffectReverbSettings();
 	UPackage* Z_Construct_UPackage__Script_AudioMixer();  // RVA 0x0255A5F0
-struct alignas(4) FSubmixEffectReverbSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FSubmixEffectReverbSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0255A040 (end 0x0255A0B1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014255A040 | File offset: 0x02559640
 // Recovery: confirmed (TEXT("SubmixEffectReverbSettings") and Z_Construct_UScriptStruct_FSubmixEffectReverbSettings) | Matching: see analysis/functions-uht-staticstruct.json

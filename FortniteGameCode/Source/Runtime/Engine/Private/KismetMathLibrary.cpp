@@ -146,7 +146,6 @@ namespace ELerpInterpolationMode
 	static void ReportError_DaysInMonth();
 
 #define FNGC_CORE_MATH_EXTRAS 1   // FDateTime, FColor, FVector4, ... (MathDecls.h)
-#define FNGC_SET_RECOVERED 1      // TSet's layout for FFormatNamedArguments (SetRecovered.h)
 struct FFloatSpringState;
 struct FVectorSpringState;
 #include "FortniteGameCode/UHTRecovered.h"

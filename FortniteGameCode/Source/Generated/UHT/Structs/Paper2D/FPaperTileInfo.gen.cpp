@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FPaperTileInfo();
 	UPackage* Z_Construct_UPackage__Script_Paper2D();  // RVA 0x006687B0
-struct alignas(8) FPaperTileInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FPaperTileInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00667160 (end 0x006671D1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140667160 | File offset: 0x00666760
 // Recovery: confirmed (TEXT("PaperTileInfo") and Z_Construct_UScriptStruct_FPaperTileInfo) | Matching: see analysis/functions-uht-staticstruct.json

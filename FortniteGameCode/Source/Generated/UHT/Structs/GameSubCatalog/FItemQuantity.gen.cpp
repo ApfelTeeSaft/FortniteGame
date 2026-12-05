@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FItemQuantity();
 	UPackage* Z_Construct_UPackage__Script_GameSubCatalog();  // RVA 0x007C2C20
-struct alignas(8) FItemQuantity
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x38];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FItemQuantity is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x007C2A30 (end 0x007C2AA1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001407C2A30 | File offset: 0x007C2030
 // Recovery: confirmed (TEXT("ItemQuantity") and Z_Construct_UScriptStruct_FItemQuantity) | Matching: see analysis/functions-uht-staticstruct.json

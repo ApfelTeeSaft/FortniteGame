@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovementProperties();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(4) FMovementProperties
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovementProperties is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0248F410 (end 0x0248F462, chained .pdata fragments)
 // Original VA: 0x000000014248F410 | File offset: 0x0248EA10
 // Recovery: confirmed (TEXT("MovementProperties") and Z_Construct_UScriptStruct_FMovementProperties) | Matching: see analysis/functions-uht-staticstruct.json

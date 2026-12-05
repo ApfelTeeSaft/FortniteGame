@@ -4,6 +4,15 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x010995F0 (end 0x0109961B)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execHasUnsavedPrimaryMissionProgress); calls the native accessor UFortQuestManager::HasUnsavedPrimaryMissionProgress | Matching: see analysis/functions-uht-exec.json
+void UFortQuestManager::execHasUnsavedPrimaryMissionProgress(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->HasUnsavedPrimaryMissionProgress();
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UFortQuestManager, 190779916u)
 // Original dynamic initializer: RVA 0x00110780 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UFortQuestManager> AutoInitializeUFortQuestManager(TEXT("UFortQuestManager"), sizeof(UFortQuestManager), 190779916u);

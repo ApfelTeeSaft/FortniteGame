@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FAISenseAffiliationFilter();
 	UPackage* Z_Construct_UPackage__Script_AIModule();  // RVA 0x01D1CC40
-struct alignas(4) FAISenseAffiliationFilter
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x4];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAISenseAffiliationFilter is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01D1B770 (end 0x01D1B7E1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141D1B770 | File offset: 0x01D1AD70
 // Recovery: confirmed (TEXT("AISenseAffiliationFilter") and Z_Construct_UScriptStruct_FAISenseAffiliationFilter) | Matching: see analysis/functions-uht-staticstruct.json

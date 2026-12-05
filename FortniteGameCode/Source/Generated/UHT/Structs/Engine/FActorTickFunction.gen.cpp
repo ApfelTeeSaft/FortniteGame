@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FActorTickFunction();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FTickFunction();  // RVA 0x0240D700
-struct alignas(8) FActorTickFunction
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x58];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FActorTickFunction is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0240A760 (end 0x0240A7D1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014240A760 | File offset: 0x02409D60
 // Recovery: confirmed (TEXT("ActorTickFunction") and Z_Construct_UScriptStruct_FActorTickFunction) | Matching: see analysis/functions-uht-staticstruct.json

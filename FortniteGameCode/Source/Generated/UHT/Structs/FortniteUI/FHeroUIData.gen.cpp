@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FHeroUIData();
 	UPackage* Z_Construct_UPackage__Script_FortniteUI();  // RVA 0x028E0180
-struct alignas(8) FHeroUIData
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FHeroUIData is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x028B3B30 (end 0x028B3B82, chained .pdata fragments)
 // Original VA: 0x00000001428B3B30 | File offset: 0x028B3130
 // Recovery: confirmed (TEXT("HeroUIData") and Z_Construct_UScriptStruct_FHeroUIData) | Matching: see analysis/functions-uht-staticstruct.json

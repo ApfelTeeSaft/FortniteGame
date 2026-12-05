@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FEdGraphSchemaAction_NewNode();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FEdGraphSchemaAction();  // RVA 0x02405860
-struct alignas(8) FEdGraphSchemaAction_NewNode
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x108];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEdGraphSchemaAction_NewNode is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x02404720 (end 0x02404772, chained .pdata fragments)
 // Original VA: 0x0000000142404720 | File offset: 0x02403D20
 // Recovery: confirmed (TEXT("EdGraphSchemaAction_NewNode") and Z_Construct_UScriptStruct_FEdGraphSchemaAction_NewNode) | Matching: see analysis/functions-uht-staticstruct.json

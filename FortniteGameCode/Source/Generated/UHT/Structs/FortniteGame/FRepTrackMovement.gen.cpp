@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FRepTrackMovement();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FTrackMovement();  // RVA 0x010CCBF0
-struct alignas(8) FRepTrackMovement
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FRepTrackMovement is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010CA670 (end 0x010CA6C2, chained .pdata fragments)
 // Original VA: 0x00000001410CA670 | File offset: 0x010C9C70
 // Recovery: confirmed (TEXT("RepTrackMovement") and Z_Construct_UScriptStruct_FRepTrackMovement) | Matching: see analysis/functions-uht-staticstruct.json

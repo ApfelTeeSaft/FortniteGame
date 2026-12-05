@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FExponentialHeightFogValues();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(4) FExponentialHeightFogValues
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x44];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FExponentialHeightFogValues is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010BD9D0 (end 0x010BDA22, chained .pdata fragments)
 // Original VA: 0x00000001410BD9D0 | File offset: 0x010BCFD0
 // Recovery: confirmed (TEXT("ExponentialHeightFogValues") and Z_Construct_UScriptStruct_FExponentialHeightFogValues) | Matching: see analysis/functions-uht-staticstruct.json

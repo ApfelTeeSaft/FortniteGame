@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FTTLinearColorTrack();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FTTTrackBase();  // RVA 0x024EDAC0
-struct alignas(8) FTTLinearColorTrack
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FTTLinearColorTrack is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x024EC620 (end 0x024EC672, chained .pdata fragments)
 // Original VA: 0x00000001424EC620 | File offset: 0x024EBC20
 // Recovery: confirmed (TEXT("TTLinearColorTrack") and Z_Construct_UScriptStruct_FTTLinearColorTrack) | Matching: see analysis/functions-uht-staticstruct.json

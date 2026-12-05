@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFoliageVertexColorChannelMask();
 	UPackage* Z_Construct_UPackage__Script_Foliage();  // RVA 0x01A48DF0
-struct alignas(4) FFoliageVertexColorChannelMask
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFoliageVertexColorChannelMask is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01A48890 (end 0x01A48901, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141A48890 | File offset: 0x01A47E90
 // Recovery: confirmed (TEXT("FoliageVertexColorChannelMask") and Z_Construct_UScriptStruct_FFoliageVertexColorChannelMask) | Matching: see analysis/functions-uht-staticstruct.json

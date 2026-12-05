@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FLatentActionInfo();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
-struct alignas(8) FLatentActionInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FLatentActionInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0246FFB0 (end 0x02470002, chained .pdata fragments)
 // Original VA: 0x000000014246FFB0 | File offset: 0x0246F5B0
 // Recovery: confirmed (TEXT("LatentActionInfo") and Z_Construct_UScriptStruct_FLatentActionInfo) | Matching: see analysis/functions-uht-staticstruct.json

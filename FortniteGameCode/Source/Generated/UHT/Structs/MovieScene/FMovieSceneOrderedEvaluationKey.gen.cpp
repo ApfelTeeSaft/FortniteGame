@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FMovieSceneOrderedEvaluationKey();
 	UPackage* Z_Construct_UPackage__Script_MovieScene();  // RVA 0x01AC5C60
-struct alignas(4) FMovieSceneOrderedEvaluationKey
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FMovieSceneOrderedEvaluationKey is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01AC4360 (end 0x01AC43D1, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141AC4360 | File offset: 0x01AC3960
 // Recovery: confirmed (TEXT("MovieSceneOrderedEvaluationKey") and Z_Construct_UScriptStruct_FMovieSceneOrderedEvaluationKey) | Matching: see analysis/functions-uht-staticstruct.json

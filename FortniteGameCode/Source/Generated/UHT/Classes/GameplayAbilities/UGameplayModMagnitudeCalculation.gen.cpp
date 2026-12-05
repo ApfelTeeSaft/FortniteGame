@@ -4,6 +4,16 @@
 
 #include "FortniteGameCode/UHTRecovered.h"
 
+// Original FortniteClient-Win64-Shipping.exe: RVA 0x00565160 (end 0x0056522F)
+// Recovery: UHT 4.20 DECLARE_FUNCTION(execCalculateBaseMagnitude) | Matching: see analysis/functions-uht-exec.json
+void UGameplayModMagnitudeCalculation::execCalculateBaseMagnitude(UObject* Context, FFrame& Stack, void* const Z_Param__Result)
+{
+	P_GET_STRUCT_REF(FGameplayEffectSpec,Z_Param_Out_Spec);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(float*)Z_Param__Result=P_THIS->CalculateBaseMagnitude_Implementation(Z_Param_Out_Spec);
+	P_NATIVE_END;
+}
 // IMPLEMENT_CLASS(UGameplayModMagnitudeCalculation, 1451877408u)
 // Original dynamic initializer: RVA 0x000A0D80 (leaf; CRC and sizeof are its arguments)
 static TClassCompiledInDefer<UGameplayModMagnitudeCalculation> AutoInitializeUGameplayModMagnitudeCalculation(TEXT("UGameplayModMagnitudeCalculation"), sizeof(UGameplayModMagnitudeCalculation), 1451877408u);

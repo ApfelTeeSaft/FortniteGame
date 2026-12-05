@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FEngineServiceAuthGrant();
 	UPackage* Z_Construct_UPackage__Script_EngineMessages();  // RVA 0x01C829A0
-struct alignas(8) FEngineServiceAuthGrant
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x20];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FEngineServiceAuthGrant is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01C826A0 (end 0x01C82711, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000141C826A0 | File offset: 0x01C81CA0
 // Recovery: confirmed (TEXT("EngineServiceAuthGrant") and Z_Construct_UScriptStruct_FEngineServiceAuthGrant) | Matching: see analysis/functions-uht-staticstruct.json

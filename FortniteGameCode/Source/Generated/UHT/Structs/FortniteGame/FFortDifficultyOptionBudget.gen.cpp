@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortDifficultyOptionBudget();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(8) FFortDifficultyOptionBudget
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x30];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortDifficultyOptionBudget is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x01040CB0 (end 0x01040D02, chained .pdata fragments)
 // Original VA: 0x0000000141040CB0 | File offset: 0x010402B0
 // Recovery: confirmed (TEXT("FortDifficultyOptionBudget") and Z_Construct_UScriptStruct_FFortDifficultyOptionBudget) | Matching: see analysis/functions-uht-staticstruct.json

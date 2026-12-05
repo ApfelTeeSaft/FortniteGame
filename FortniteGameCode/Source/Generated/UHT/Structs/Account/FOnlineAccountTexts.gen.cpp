@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FOnlineAccountTexts();
 	UPackage* Z_Construct_UPackage__Script_Account();  // RVA 0x0267BBB0
-struct alignas(8) FOnlineAccountTexts
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x8E8];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FOnlineAccountTexts is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x0267B910 (end 0x0267B981, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x000000014267B910 | File offset: 0x0267AF10
 // Recovery: confirmed (TEXT("OnlineAccountTexts") and Z_Construct_UScriptStruct_FOnlineAccountTexts) | Matching: see analysis/functions-uht-staticstruct.json

@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FCommonRegisteredTabInfo();
 	UPackage* Z_Construct_UPackage__Script_CommonUI();  // RVA 0x002CBDF0
-struct alignas(8) FCommonRegisteredTabInfo
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x18];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FCommonRegisteredTabInfo is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x002CA300 (end 0x002CA371, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x00000001402CA300 | File offset: 0x002C9900
 // Recovery: confirmed (TEXT("CommonRegisteredTabInfo") and Z_Construct_UScriptStruct_FCommonRegisteredTabInfo) | Matching: see analysis/functions-uht-staticstruct.json

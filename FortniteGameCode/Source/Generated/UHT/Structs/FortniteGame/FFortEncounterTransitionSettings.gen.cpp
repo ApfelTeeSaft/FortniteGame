@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FFortEncounterTransitionSettings();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
-struct alignas(1) FFortEncounterTransitionSettings
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x1];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FFortEncounterTransitionSettings is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010E93E0 (end 0x010E9432, chained .pdata fragments)
 // Original VA: 0x00000001410E93E0 | File offset: 0x010E89E0
 // Recovery: confirmed (TEXT("FortEncounterTransitionSettings") and Z_Construct_UScriptStruct_FFortEncounterTransitionSettings) | Matching: see analysis/functions-uht-staticstruct.json

@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FStormWindArray();
 	UPackage* Z_Construct_UPackage__Script_FortniteGame();  // RVA 0x01051BE0
 UScriptStruct* Z_Construct_UScriptStruct_FFastArraySerializer();  // RVA 0x02496310
-struct alignas(8) FStormWindArray
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0xC0];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FStormWindArray is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x010BDE50 (end 0x010BDEA2, chained .pdata fragments)
 // Original VA: 0x00000001410BDE50 | File offset: 0x010BD450
 // Recovery: confirmed (TEXT("StormWindArray") and Z_Construct_UScriptStruct_FStormWindArray) | Matching: see analysis/functions-uht-staticstruct.json

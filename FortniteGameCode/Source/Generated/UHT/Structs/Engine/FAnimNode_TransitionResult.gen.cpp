@@ -10,11 +10,7 @@
 	UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_TransitionResult();
 	UPackage* Z_Construct_UPackage__Script_Engine();  // RVA 0x0240CE30
 UScriptStruct* Z_Construct_UScriptStruct_FAnimNode_Base();  // RVA 0x023CF590
-struct alignas(16) FAnimNode_TransitionResult
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x80];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FAnimNode_TransitionResult is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x023CDF40 (end 0x023CDF92, chained .pdata fragments)
 // Original VA: 0x00000001423CDF40 | File offset: 0x023CD540
 // Recovery: confirmed (TEXT("AnimNode_TransitionResult") and Z_Construct_UScriptStruct_FAnimNode_TransitionResult) | Matching: see analysis/functions-uht-staticstruct.json

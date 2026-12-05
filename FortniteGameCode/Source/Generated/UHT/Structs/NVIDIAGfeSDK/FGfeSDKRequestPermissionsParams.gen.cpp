@@ -9,11 +9,7 @@
 // Cross Module References
 	UScriptStruct* Z_Construct_UScriptStruct_FGfeSDKRequestPermissionsParams();
 	UPackage* Z_Construct_UPackage__Script_NVIDIAGfeSDK();  // RVA 0x00597A00
-struct alignas(8) FGfeSDKRequestPermissionsParams
-{
-	static class UScriptStruct* StaticStruct();
-	unsigned char Opaque[0x10];  // layout not reconstructed; sizeof/alignof from FStructParams
-};
+// FGfeSDKRequestPermissionsParams is defined in UHT/Classes.gen.h with its reflected members (tools/codegen/uht_layouts.py).
 // Original FortniteClient-Win64-Shipping.exe: RVA 0x00597890 (end 0x00597901, chained .pdata fragments; the reference inlines the package singleton, which this unit does not define yet)
 // Original VA: 0x0000000140597890 | File offset: 0x00596E90
 // Recovery: confirmed (TEXT("GfeSDKRequestPermissionsParams") and Z_Construct_UScriptStruct_FGfeSDKRequestPermissionsParams) | Matching: see analysis/functions-uht-staticstruct.json
