@@ -120,6 +120,26 @@ def uht_object_function(cls: str, func: str, member: str, member_class: str,
             f"{p}ConstructUFunction(ReturnFunction, {s}_Statics::FuncParams); }} return ReturnFunction; }}")
 
 
+def uht_native_bool(cls: str, prop: str, member: str, property_flags: int) -> str:
+    """UHT 4.20's SetBit function and record of a reflected native bool of cls (a bool member,
+    not a bitfield), as one line: where the reference reflects as a bool what public 4.20 declares
+    as a bitfield or as editor-only data. prop is the reflected name, member the C++ one."""
+    s, p = f"Z_Construct_UClass_{cls}_Statics", "UE4CodeGen_Private::"
+    return (f"void {s}::NewProp_{prop}_SetBit(void* Obj) {{ (({cls}*)Obj)->{member} = 1; }} "
+            f"const {p}FBoolPropertyParams {s}::NewProp_{prop} = {{ {p}EPropertyClass::Bool, \"{prop}\", "
+            f"RF_Public|RF_Transient|RF_MarkAsNative, (EPropertyFlags)0x{property_flags:016x}, 1, nullptr, "
+            f"sizeof(bool), {p}ENativeBool::Native, sizeof({cls}), &{s}::NewProp_{prop}_SetBit, "
+            f"METADATA_PARAMS(nullptr, 0) }};")
+
+
+def uht_float_property(cls: str, prop: str, member: str, property_flags: int) -> str:
+    """UHT 4.20's record of a reflected float of cls, as one line (see uht_native_bool)."""
+    s, p = f"Z_Construct_UClass_{cls}_Statics", "UE4CodeGen_Private::"
+    return (f"const {p}FFloatPropertyParams {s}::NewProp_{prop} = {{ {p}EPropertyClass::Float, \"{prop}\", "
+            f"RF_Public|RF_Transient|RF_MarkAsNative, (EPropertyFlags)0x{property_flags:016x}, 1, nullptr, "
+            f"STRUCT_OFFSET({cls}, {member}), METADATA_PARAMS(nullptr, 0) }};")
+
+
 # path relative to Engine/Source (or "Intermediate/..." relative to Engine/, generated code)
 # -> {line: (hash of the original stripped line, replacement)}
 PATCHES: dict[str, dict[int, tuple[str, object]]] = {
@@ -385,9 +405,41 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     # OnMontageInstanceStopped's tail jump to ClearMontageInstanceReferences) and no virtual
     # GetLODLevel (PreUpdateAnimation, which sets bNeedsUpdate, follows DisplayDebugInstance).
     # GetProxyOnGameThread's CreateAnimInstanceProxy call is at 0x2B8, ours 0x2C8.
+    # Its members are 4.19's (ENGINE_DIFFERENCES #42). The reference's FClassParams (0x0389A6E0)
+    # lists 15 properties, in reverse declaration order: DeltaTime (0x28, CPF_Deprecated, not
+    # editor-only), CurrentSkeleton (0x30), RootMotionMode (0x38), then native bools, not
+    # bitfields: bRunUpdatesInWorkerThreads (0x39), bCanUseParallelUpdateAnimation (0x3A),
+    # bUseMultiThreadedAnimationUpdate (0x3B), bWarnAboutBlueprintUsage (0x3C), the four
+    # delegates (0x40), bQueueMontageEvents (private, 0xE0), NotifyQueue (0x110) and
+    # ActiveAnimNotifyState (0x180); no bUsingCopyPoseFromMesh. Every bool record gives
+    # SizeOfOuter 0x380. The constructor (0x01DFF370) writes RootMotionMode at 0x38, bNeedsUpdate
+    # (a bool) at 0x3D and bUseMultiThreadedAnimationUpdate at 0x3B, and zeroes a word at 0x108,
+    # between QueuedMontageEndedEvents (0xF8) and NotifyQueue: the two recursion guards, declared
+    # and initialized outside DO_CHECK (nothing else in the image reads them). PreUpdateAnimation
+    # (slot 86) sets byte 0x3D; bQueueMontageEvents lies after ActiveMontagesMap (0x90 to 0xE0).
     "Runtime/Engine/Classes/Animation/AnimInstance.h": {
+        358: ("da39a3ee5e6b", "\tfloat DeltaTime_DEPRECATED;"),
+        367: ("f6b9602dc7ec", ""),                                     # #if WITH_EDITORONLY_DATA
+        370: ("d15bcb6cbe03", ""),
+        381: ("bdc02e47bae7", "\tbool bRunUpdatesInWorkerThreads_DEPRECATED;"),
+        392: ("662fb54369ff", "\tbool bCanUseParallelUpdateAnimation_DEPRECATED;"),
+        394: ("da39a3ee5e6b", "\tbool bUseMultiThreadedAnimationUpdate;"),
+        401: ("3b30a5b5c3c8", "\tbool bWarnAboutBlueprintUsage_DEPRECATED;"),
+        402: ("236b2c747eac", ""),                                     # #endif
+        412: ("b6f4b5cc5b94", ""),
+        416: ("4e50f042a380", ""),                                     # bUsingCopyPoseFromMesh
+        419: ("13d14b39e25d", "\tbool bNeedsUpdate;"),
+        425: ("0ec46314eed5", ""),
+        429: ("a7f05ff6af2d", ""),
+        432: ("19d967cfc7cf", ""),
         485: ("56d21a7ee138", DEVIRTUALIZE),
+        721: ("da39a3ee5e6b", "\tbool bQueueMontageEvents;"),
+        727: ("da39a3ee5e6b", "\tbool bPostUpdatingAnimation; bool bUpdatingAnimation;"),
         1030: ("68ef0be20605", DEVIRTUALIZE),
+    },
+    "Runtime/Engine/Private/Animation/AnimInstance.cpp": {
+        92: ("addff4e66881", ""),                                      # #if DO_CHECK
+        95: ("236b2c747eac", ""),
     },
     # FUniqueNetId has no virtual GetType: IsValid is at 0x18 and ToString at 0x20.
     # FUniqueNetIdWrapper::ToString with those slots is the reference's 0x00327580 (masked bytes).
@@ -1159,6 +1211,46 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         130: ("10302a3076e8", ""),
         171: ("438cf9016e5c", "\t\tcheckSlow("),
         201: ("305ae31190a6", "\t\tcheck("),
+    },
+    # UHT's records of UAnimInstance as the reference's (AnimInstance.h above): DeltaTime and the
+    # three deprecated bools are not editor-only, the bools are native, bUsingCopyPoseFromMesh has
+    # none, and the definitions follow the reference's order (bQueueMontageEvents after NotifyQueue,
+    # bUseMultiThreadedAnimationUpdate after bWarnAboutBlueprintUsage, DeltaTime last).
+    GENERATED + "Build/Win64/UE4/Inc/Engine/AnimInstance.gen.cpp": {
+        3489: ("4f054aeaf662", ""),
+        3490: ("b68943f81828", ""),
+        3496: ("f6b9602dc7ec", ""),                                    # #if WITH_EDITORONLY_DATA
+        3516: ("fb17e405c8cb", ""),
+        3626: ("0ae883f8efff", (3626, uht_native_bool("UAnimInstance", "bQueueMontageEvents",
+                                                       "bQueueMontageEvents", 0x0040000000002000))),
+        3670: ("a6233a04eb79", Blank(3674)),
+        3682: ("85ef0e6f5454", Blank(3686)),                           # bUsingCopyPoseFromMesh
+        3694: ("f3123026245f", Blank(3698)),
+        3699: ("f6b9602dc7ec", ""),
+        3705: ("ef63c5f17804", Blank(3708)),
+        3709: ("0504d0301797", "\t" + uht_native_bool("UAnimInstance", "bWarnAboutBlueprintUsage",
+                                                      "bWarnAboutBlueprintUsage_DEPRECATED", 0x0010000020000000)
+               + " " + uht_native_bool("UAnimInstance", "bUseMultiThreadedAnimationUpdate",
+                                       "bUseMultiThreadedAnimationUpdate", 0x0010000000000000)),
+        3715: ("a03ff3e240a8", Blank(3718)),
+        3719: ("8affcf1b0e5e", "\t" + uht_native_bool("UAnimInstance", "bCanUseParallelUpdateAnimation",
+                                                      "bCanUseParallelUpdateAnimation_DEPRECATED", 0x0010000020000000)),
+        3725: ("57d416d12401", Blank(3728)),
+        3729: ("ba533e272970", "\t" + uht_native_bool("UAnimInstance", "bRunUpdatesInWorkerThreads",
+                                                      "bRunUpdatesInWorkerThreads_DEPRECATED", 0x0010000020000000)),
+        3736: ("1a19d89a8bb3", ""),                                    # DeltaTime
+        3737: ("fb17e405c8cb", ""),
+        3752: ("71724d73b215", (3752, uht_float_property("UAnimInstance", "DeltaTime", "DeltaTime_DEPRECATED",
+                                                          0x0010000020000000))),
+        3756: ("16f3089ebfcd", (3756, 3764)),                          # PropPointers
+        3764: ("1e757380da54", ""),
+        3765: ("08bfde4db3c5", ""),
+        3766: ("cce52a134c3f", ""),
+        3767: ("f6b9602dc7ec", ""),
+        3768: ("bb1394df2b38", (3768, 3766)),
+        3771: ("997ac908e203", ""),
+        3772: ("fb17e405c8cb", ""),
+        3774: ("c8ca52413f3b", (3774, 3771)),
     },
 }
 

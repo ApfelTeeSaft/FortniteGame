@@ -2396,6 +2396,104 @@ addresses apart from relocations:
     - The reference has that pointer `0x3BC` bytes before the flag. The nearer-side rule
       takes the pointer's prediction.
 
+### Twentieth batch: 4.19's `UAnimInstance` members (2026-12-05)
+
+**Choosing it.** A fresh survey after the PR #3 integration put one displacement change first
+among member accesses: `0x330` → `0x350` in 174 instructions, `UAnimInstance::AnimInstanceProxy`.
+Grouped by class, `UAnimInstance` had 50 near misses and `UAnimSingleNodeInstance` 16; 56
+functions read the proxy pointer at the shifted offset.
+
+**Measuring it.**
+- **The reference's own records.** `Z_Construct_UClass_UAnimInstance` (`0x023CE4E0`, exact)
+  loads `FClassParams` at `0x0389A6E0`. Its 15 properties, in UHT's reverse declaration order:
+
+  | Property | Offset | Note |
+  |---|---|---|
+  | `DeltaTime` | `0x28` | `CPF_Deprecated`, not editor-only (4.20: editor-only) |
+  | `CurrentSkeleton` | `0x30` | ours `0x28` |
+  | `RootMotionMode` | `0x38` | |
+  | `bRunUpdatesInWorkerThreads` | `0x39` | native bool, deprecated, not editor-only |
+  | `bCanUseParallelUpdateAnimation` | `0x3A` | the same |
+  | `bUseMultiThreadedAnimationUpdate` | `0x3B` | native bool (4.20: a bitfield) |
+  | `bWarnAboutBlueprintUsage` | `0x3C` | native bool, deprecated, not editor-only |
+  | the four montage delegates | `0x40`–`0x70` | |
+  | `bQueueMontageEvents` | `0xE0` | private native bool, after the delegates |
+  | `NotifyQueue` | `0x110` | ours `0xF8` |
+  | `ActiveAnimNotifyState` | `0x180` | |
+
+  There is no `bUsingCopyPoseFromMesh` record, and the image has no such name. Every bool
+  record gives `SizeOfOuter` `0x380`, the size `GetPrivateStaticClass` passes.
+- **The constructor** (`0x01DFF370`) is ours apart from offsets. It stores `RootMotionMode` at
+  `0x38`, `bNeedsUpdate = false` as a byte at `0x3D`, and `bUseMultiThreadedAnimationUpdate =
+  true` as a byte at `0x3B`. Its member stores place `MontageInstances` at `0x80`,
+  `ActiveMontagesMap` at `0x90` to `0xE0`, the queued montage events at `0xE8` and `0xF8`, and
+  everything from `NotifyQueue` on `0x18` later than ours. `ExtractedRootMotion` is `0x20`
+  later: the 16-byte alignment of its transform.
+- **Two zeroed bytes at `0x108`.** The constructor stores a zero word there, between
+  `QueuedMontageEndedEvents` and `NotifyQueue`. 4.20 declares and initializes two `bool`
+  recursion guards (`bPostUpdatingAnimation`, `bUpdatingAnimation`) only under `DO_CHECK`,
+  which is 0 here. No function in the animation code range (`0x01DF0000`–`0x01E50000`)
+  accesses bytes `0x108`, `0x109`, `0x3E` or `0x3F` of a `UAnimInstance`. The reading that
+  fits: the guards are declared and initialized unconditionally, after
+  `QueuedMontageEndedEvents`, and only their uses are guarded. The names are inferred; the
+  bytes are not otherwise visible.
+- **`PreUpdateAnimation`** (vtable slot 86, `0x01E24D90`) writes byte `0x3D` and resets the queue
+  at `0x110`.
+- **Size.** MSVC places a derived class's first member after the base's data, not after its
+  alignment padding. Ours passes `0x360` and puts `UAnimSingleNodeInstance::CurrentAsset` at
+  `0x358`. The reference passes `0x380` and puts it at `0x378`, right after
+  `OnPlayMontageNotifyEnd` (`0x368`).
+
+**Modelled** (ENGINE_DIFFERENCES #42), through `layout.py`:
+- `DeltaTime_DEPRECATED` first, before `CurrentSkeleton`, and not editor-only.
+- The three deprecated flags, `bUseMultiThreadedAnimationUpdate` and `bNeedsUpdate` become
+  bools, in the reference's order.
+- `bUsingCopyPoseFromMesh` goes. Nothing in the runtime reads it.
+- `bQueueMontageEvents` becomes a private bool after `ActiveMontagesMap`.
+- The two guards become bools after `QueuedMontageEndedEvents`, and the constructor's
+  `#if DO_CHECK` around their initializers goes.
+- UHT's records follow:
+  - the four editor-only records are compiled;
+  - the bools are native (`uht_native_bool`), and `DeltaTime`'s flags drop `CPF_EditorOnly`
+    (`uht_float_property`);
+  - the record for `bUsingCopyPoseFromMesh` goes;
+  - definitions and `PropPointers` take the reference's order.
+
+**Measured, not modelled: the proxy and the bone container.** `CreateAnimInstanceProxy`
+(slot 87) allocates `0x580` bytes, ours `0x5E0`. The proxy's constructor (`0x01AD3920`):
+- stores no `CurrentTimeDilation` at `0xC4`;
+- zeroes a byte at `0x254`, after `RootMotionMode`, and one at `0x4A4`, after the URO frame
+  counters (ours clears two bitfields at the end instead);
+- has seven arrays where ours has eight between `MontageEvaluationData` and `PoseSnapshots`. The
+  missing one is most likely `LODDisabledGameThreadPreUpdateNodes`: the reference's
+  `FAnimNode_Base` has no `GetLODThreshold`.
+
+`RequiredBones` (`FBoneContainer`) is `0x50` smaller. Its constructor (`0x01E8B1F0`) matches
+ours up to `0xD2`, and ours then constructs one more `0x50`-byte map at `0xD8`: 4.20's
+`RetargetSourceCachedDataLUT`. The image has no `OrientAndScale` retargeting mode, which that
+map caches for. Modelling it means 4.19's retargeting code in `AnimSequence.cpp` and
+`AnimationRuntime.cpp`, so it is left for a later batch, with the proxy.
+
+**Results.**
+- 59,255 exact (59,161 before), 94 more and none lost. 74 of them were not placed before, 19
+  were relocation-equivalent and one was `partial`: `TCppStructOps<FAnimNotifyQueue>::Destruct`,
+  whose field resolved to an address the reference does not hold while `NotifyQueue` sat at
+  `0xF8`.
+- **The 94:**
+  - Engine 82: `UAnimInstance` 58, `FAnimMontageInstance` 4, `UAnimSingleNodeInstance`,
+    `USkeletalMeshComponent` and `ACharacter` 3 each, and the rest in other animation classes
+    and their helpers.
+  - AnimGraphRuntime 10: `UPlayMontageCallbackProxy` 5, `UAnimSequencerInstance` 2,
+    `UAnimCustomInstance`, `UAnimNotify_PlayMontageNotifyWindow` and a free function 1 each.
+  - Slate and SlateCore 1 each, placed for the first time:
+    `InternalConstructor<UButtonWidgetStyle>` and `FSpinBoxStyle::SetBackgroundBrush`.
+- 51 more functions are placed as relocation-equivalent: Engine 23, SlateCore 11, Slate 10,
+  AnimGraphRuntime 6 and MovieSceneTracks 1.
+- `map.py` places 32,578 engine functions (32,453 before).
+- Of `UAnimInstance`'s 99 placed functions, 72 are exact and 27 relocation-equivalent. The class
+  no longer appears among the displacement-only near misses (`nearmiss.py --survey`).
+  `FAnimInstanceProxy` has 13 exact and 1 relocation-equivalent.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

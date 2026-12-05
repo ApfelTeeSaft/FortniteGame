@@ -9,11 +9,11 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
 | Decrypted reference | Owner-supplied PE dump, SHA-256 `c81fe58a…2f97370`, local only. After un-rebasing all 788,029 DIR64 sites it is byte-identical to the original over 23.5 MB of linker-produced plaintext. Prologues verify for 157,439 of 157,632 primary functions with unwind codes (99.88 %). See `analysis/decrypted-reference.json` |
 | Compiler evidence | Rich header: Utc1900 C/C++ build 24215, Linker 14.00.24215, no LTCG product ids. The local v140 `cl.exe` is 19.00.24215.1 and its objects carry `@comp.id` prodid 261, build 24215 |
 | VS2019 solution | `FortniteGameCode.sln` `ClientShipping\|x64` (toolset v140) builds with 0 errors and 0 warnings |
-| Exact functions | **59,161 / 157,719** primary `.pdata` functions (37.51 %, 8,058,039 bytes):
+| Exact functions | **59,255 / 157,719** primary `.pdata` functions (37.57 %, 8,076,713 bytes):
 - 2 matching on-disk plaintext (SEH filter funclets);
 - 190 hand-reconstructed functions matching the decrypted image;
 - 53 generated GameplayAbilities attribute getters (`tools/codegen/attribute_getters.py`);
-- 21,804 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
+- 21,898 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
   `docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction", "Engine line numbers" and
   "Engine class layouts");
 - 37,093 generated UHT functions:
@@ -28,14 +28,14 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
   members, container instances; `tools/matching/map_callees.py`).
 
 Generated code is compiled in 224 unity units in the reference's recovered source order (`docs/REVERSE_ENGINEERING.md`, "Module layout model"). Every relocation is resolved from independent or leave-one-out evidence. Also exact, outside the denominator: 1,216 `StaticClass` thunks, 3,174 `AutoInitialize` initializers, 212 leaf exec thunks, 254 native accessors, 200 vector-constant initializers, a leaf helper (`FFortMultiSizeBrush`'s constructor), `FCommandLine::IsInitialized`, 50 hand-written leaves without `.pdata` (Kismet math, Core date, colour and string helpers, `FmodReportError`) and 41 dynamic initializers of the Kismet and UnrealMath units |
-| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 70,505 reconstructed and compiled; 59,161 exact; 11,344 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
-| Relocation-equivalent | 11,053 in the denominator, mostly:
-- 10,364 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
+| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 70,630 reconstructed and compiled; 59,255 exact; 11,375 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
+| Relocation-equivalent | 11,085 in the denominator, mostly:
+- 10,396 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
 - 487 `GetPrivateStaticClass` bodies, 453 of them waiting only on `InternalConstructor<C>`;
 - 25 registrars and `StaticStruct`s waiting on string-literal copies;
 - statics next to items not modelled yet.
 
-291 are `partial`: 285 engine functions whose masked bytes match but one field resolves, by
+290 are `partial`: 284 engine functions whose masked bytes match but one field resolves, by
 evidence, to an address the reference does not hold; one enum registration initializer (shared literal copy), three exec thunks
 whose virtual natives were misidentified (inlined natives; see `docs/REVERSE_ENGINEERING.md`, "Exec
 thunk parameters"), `MinimumAreaRectangle` (8 bytes of protector-written alignment padding) and
@@ -72,7 +72,7 @@ Work follows `CLAUDE.md`'s adaptive workflow:
 - `tools/matching/regressions.py` gates each commit.
 
 Largest queue groups (2026-11-24):
-- Engine (bulk, `tools/engine/`): 10,364 relocation-equivalent engine functions; 32,701 compiled
+- Engine (bulk, `tools/engine/`): 10,396 relocation-equivalent engine functions; 32,701 compiled
   functions match several reference functions and 93,543 none (per-module symbol counts). Systematic
   fixes next (`docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction"): the internal fork's
   remaining class layouts. Modelled ("Engine class layouts"): the vtables of `UObject`,
@@ -88,14 +88,16 @@ Largest queue groups (2026-11-24):
   cloth properties and collision sources; `UEngine` without 4.19's absent members (timestep,
   timecode, eye tracker, pre-render delegate) and `IDynamicResolutionState` without
   `IsSupported`; the animation assets without 4.20's preview mesh and node mapping
-  interfaces, and `FReferenceSkeleton` without `bOnlyOneRootAllowed`; seven post-process pass inputs; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
+  interfaces, and `FReferenceSkeleton` without `bOnlyOneRootAllowed`; `UAnimInstance`'s 4.19
+  members (`DeltaTime` reflected in shipping, bools for 4.20's bitfields); seven post-process pass inputs; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
   28 shader platforms (no Lumin), and native delegates' inline storage (a target setting).
   Measured but not modelled: `UMaterialInterface`'s vtable,
   `UPrimitiveComponent`'s streaming flags (one bit fewer), `UPhysicsSettings` (4.19's
   `FRigidBodyErrorCorrection`, no kinematic pair flags or broadphase settings), the fork's
   HTTP request classes,
   `FAnimNode_Base`'s vtable (`ResetDynamics` without the teleport type, no
-  `GetLODThreshold`), `UPathFollowingComponent`'s members (0xE0 later),
+  `GetLODThreshold`), `FAnimInstanceProxy` (`0x580` bytes, ours `0x5E0`), `FBoneContainer`
+  without 4.20's retarget source cache, `UPathFollowingComponent`'s members (0xE0 later),
   `FConsoleVariable*` data, `FText` histories, `IFileManager`'s vtable and Slate's `FArguments`
   (`python tools/engine/nearmiss.py --survey` ranks them). Eight functions are
   relocation-equivalent or unplaced that were exact before the class layouts. Three are
@@ -138,7 +140,7 @@ Largest queue groups (2026-11-24):
   - a lambda in `PrimitiveDrawingUtils.cpp` and its delegate's `ExecuteIfSafe`: a newly observed
     delegate vtable outvotes its string literal's neighbour.
 
-  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" to "Nineteenth batch". Identical-COMDAT
+  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" to "Twentieth batch". Identical-COMDAT
   folding and discarded COMDAT copies are not in the layout model (a first-definer rule was tried; it cost
   more than it gave). Then the build root
   `D:\Build\++FN25\Sync\` for `__FILE__` literals (with a fix for what it does to data layout
@@ -176,6 +178,14 @@ Largest queue groups (2026-11-24):
   are single objects whose data comes in batches; that is not modelled.
 
 Done (2026-12-05):
+- 4.19's `UAnimInstance` members (`tools/engine/layout.py`; ENGINE_DIFFERENCES #42): `DeltaTime`
+  and three deprecated flags reflected in shipping, bools instead of 4.20's bitfields, no
+  `bUsingCopyPoseFromMesh`, `bQueueMontageEvents` after the montage map, and the two recursion
+  guards declared unconditionally (names inferred), all from the reference's class records and
+  constructor. The proxy pointer moves from `0x330` to `0x350`. 32,578 engine functions placed
+  (32,453 before), 94 more exact (`UAnimInstance` 58, `UPlayMontageCallbackProxy` 5,
+  `FAnimMontageInstance` 4), none lost. `UAnimInstance` no longer appears among the
+  displacement-only near misses (REVERSE_ENGINEERING, "Twentieth batch").
 - The unreflected-members contribution (pull request 3), verified and completed before merging
   (REVERSE_ENGINEERING, "Integrating the unreflected-members contribution"):
   - **What it adds:** typed reflected members, delegates, maps and sets in `Classes.gen.h`;
