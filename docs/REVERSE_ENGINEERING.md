@@ -2155,6 +2155,247 @@ now fails on a file named twice, or a line patched twice, in `PATCHES`.
   constructor are among the earlier batches' neighbour-decision losses listed in STATUS; later
   changes had made them exact again.
 
+### Seventeenth batch: 4.19's skinned and skeletal mesh components (2026-12-04)
+
+**Choosing it.** A fresh survey grouped by class put `USkeletalMeshComponent` first among named
+classes (139 near misses) and `USkinnedMeshComponent` further down (39), with members `0x50`,
+`0x70` and `0x80` earlier in the reference.
+
+**Measuring it.** The property-record comparison of the sixteenth batch, down the component
+chain:
+- `UPrimitiveComponent` differs only by a byte inside its flags (`bHasCustomNavigableGeometry`
+  `0x2AF` → `0x2AE`, the known streaming flag) and realigns before `BodyInstance` (`0x310`).
+  `UMeshComponent` agrees.
+- **`USkinnedMeshComponent`** agrees up to `MasterPoseComponent` (`0x690`). From
+  `PhysicsAssetOverride` (`0x738`, ours `0x788`) everything is `0x50` lower. In between, 4.20 has
+  one member of that size: `TMap<FName, FName> SocketOverrideLookup`. The near misses agree:
+  `ActiveMorphTargets`, right after it, is read at `0x710` by the reference and `0x760` by ours.
+  `GetSocketBoneName` (`0x01F3E280`) and `GetSocketByName` (`0x01F3E330`, found from its
+  warning) call `SkeletalMesh->FindSocket(InSocketName)` directly. The image holds the plain
+  warning but neither of 4.20's override warnings.
+- **`USkeletalMeshComponent`** is `0x50` lower up to `ClothBlendWeight` (`0x90C`). Its
+  `BodySetup` follows directly at `0x910` (ours `0x980`), and the reference reflects none of
+  the six cloth stiffness floats and five cloth bools that 4.20 declares in between (`0x1D`
+  bytes, `0x20` with padding). From `ParallelClothTask` (`0xAA8`, ours `0xB28`) it is `0x80`
+  lower: 4.20's `ClothCollisionSources` array follows `ClothingInteractor`, which agrees at
+  `0xAA0`. `UpdateClothTransformImp` (`0x0228FB50`, the one caller of both
+  `CopyClothCollisionsToChildren` and `ProcessClothCollisionWithEnvironment`) copies no
+  collision sources between them.
+
+**Modelled** (ENGINE_DIFFERENCES #39), through `layout.py`:
+- `USkinnedMeshComponent` loses `SocketOverrideLookup` and its three functions;
+  `GetSocketByName` and `GetSocketBoneName` look the socket up by its own name.
+- `USkeletalMeshComponent` loses the eleven cloth properties (with their constructor
+  initializers and UHT's records) and `ClothCollisionSources` with its add, remove, copy and
+  extract functions. Nothing outside these files used them.
+
+Before the full cycle, Engine compiled, and 138 of its earlier near misses equal the reference
+at their addresses apart from relocations (`USkeletalMeshComponent` 99,
+`USkinnedMeshComponent` 16, `ACharacter` 4, `UPoseableMeshComponent` 4, the skinned mesh
+objects). The near misses left in the two classes differ elsewhere: in members of the
+objects they reach (`0x148` → `0x140` in 9, `0x140` → `0x138` in 5, others) and in a few virtual
+calls one slot lower. Those classes are not measured yet.
+
+**Results.**
+- 58,631 exact (58,501 before), 130 more: 134 new (Engine 131, AnimGraphRuntime, MediaAssets
+  and Renderer 1 each) less 4 lost.
+- **The 134:** `USkeletalMeshComponent` 86, `USkinnedMeshComponent` 15, `UPrimitiveComponent`
+  4, `UAnimInstance` 2, `FBodyInstance` 2, and the bone, socket and parallel cloth helpers that
+  read the components.
+- `map.py` places 31,986 engine functions (31,826 before).
+- **Lost:** 4 functions became relocation-equivalent with unchanged bytes, through data
+  placement decided by layout neighbours, as in the sixteenth batch.
+  - `FAudioAsyncBatcher::GetAsyncPrereq`: the global `GBatchAudioAsyncBatchSize`. Its left
+    neighbour predicts it, but a now longer run on the right wins. `FAudioCommandFence::
+    BeginFence` calls `GetAsyncPrereq` and lost with it.
+  - The `TRenderResourcePool` destructor for index buffers (`0x01FC6340`): its vtable, which
+    no neighbour now predicts.
+  - `UWorld::StripPIEPrefixFromPackageName`: a string literal.
+
+### Eighteenth batch: 4.19's UEngine members (2026-12-04)
+
+**Choosing it.** A fresh survey after the seventeenth batch put `UEngine` third among named
+classes (59 near misses). Its shifts (`0x18`, `0x68`, `0xE0`, `0xF0`) also appear in about 120
+near misses of other classes, which read `GEngine`'s members: `GameViewport`, `XRSystem`,
+`StereoRenderingDevice`, `AudioDeviceManager` and the world list.
+
+**Measuring it.** The property-record comparison, then the members between the records:
+- **Seven properties are missing.** The reference reflects none of them, and the image does not
+  name them:
+  - `NavigationSystemConfigClassName`: `AvoidanceManagerClassName`'s record is at `0x198` (ours
+    `0x1B0`);
+  - `MaxES3PixelShaderAdditiveComplexityCount`: `MinLightMapDensity` is at `0x5F0` (ours
+    `0x60C`);
+  - the five timestep and timecode members, `CustomTimeStep` to `DefaultTimecodeFrameRate`:
+    `NumPawnsAllowedToBeSpawnedInAFrame` is at `0x76C` (ours `0x7D4`).
+
+  `EngineCustomTimeStep`, `TimecodeProvider`, `STAT_Timecode`, `RenderStatFPS`'s four
+  synchronization strings and `NavigationSystemConfig` are not in the image either. The records
+  stay `0x68` lower up to `SelectionHighlightIntensityBillboards` (`0x8C8`).
+- **`PreRenderDelegate`** (`0x70` bytes): `TickWorldTravel` (`0x02374920`) broadcasts
+  `TravelFailureEvent` at `0x8E0`, ours `0x9C0`. That is `0x78` more than the records before it,
+  the delegate plus its alignment; the two streaming-pause pointers in between are all that
+  remains.
+- **`EyeTrackingDevice`** (`0x10`):
+  - `ShutdownHMD` reads `ViewExtensions` `0xE0` lower than ours, and
+    `AddPerformanceDataConsumer` reads `ActivePerformanceDataConsumers` `0xF0` lower. The eye
+    tracker is the one 4.20 member of that size in between.
+  - The image names no eye tracker, and `UEngine`'s vtable already had no
+    `InitializeEyeTrackingDevice` slot (ENGINE_DIFFERENCES #18).
+  - `NetDriverDefinitions` and `NextWorldContextHandle` are reflected `0xF0` lower.
+- **`IDynamicResolutionState` has no `IsSupported`.**
+  - `EmitDynamicResolutionEvent` calls `SetEnabled`, `IsEnabled` and `ProcessEvent` one slot
+    lower than ours.
+  - `FDefaultDynamicResolutionState`'s vtable (`0x0379FBE8`) has 8 slots, each identified by its
+    body: the destructor, `ResetHistory` (enqueues on the proxy), `SetupMainViewFamily` (tests
+    `bIsEnabled` at `+0x10`), the approximation and upper-bound getters, `SetEnabled` (a byte
+    store), `IsEnabled` (a byte load) and `ProcessEvent`.
+
+**Modelled** (ENGINE_DIFFERENCES #40), through `layout.py`:
+- **`UEngine` loses the nine members** and UHT's seven records.
+  - `CustomTimeStep`, `TimecodeProvider` and `EyeTrackingDevice` stay as static declarations
+    without storage. UHT's generated header, which `layout.py` does not patch, names the first
+    two in its private-offset accessors. The EyeTracker module, which the reference does not
+    have but UBT still compiles, reads the third.
+  - After the build no Engine object refers to any of the three.
+- **Functions that exist only for these members go:** the timestep and timecode setters,
+  getters and initializers, `UpdateTimecode`, `InitializeEyeTrackingDevice`, and
+  `RenderStatTimecode` with its stat registration.
+- **Functions the reference has lose their uses:** `Init`, `PreExit`,
+  `UpdateTimeAndHandleMaxTickRate`, `InitializeObjectReferences`, `RenderStatFPS`, UGameEngine's
+  constructor and the four renderer broadcasts.
+- `UNavigationSystemConfig`'s default class stays empty: the class is not in the reference.
+  `GetMaxShaderComplexityCount` loses its ES3_1 case.
+- **`IsSupported` is non-virtual.** `GetDynamicResolutionCurrentStateInfos` still calls it,
+  undefined. Its reference form is not measured.
+
+Before the full cycle, Engine compiled, and 86 of its earlier near misses equal the reference
+at their addresses apart from relocations:
+- `UEngine` 40 of 59, `UGameEngine` 7, `UGameViewportClient` 4, `UStereoLayerFunctionLibrary` 3,
+  and single functions of 20 other classes.
+- `UEngine`'s other 19 differ in other classes' members (`0x108` → `0xF0` in four
+  local-player lookups, `0x118` → `0x100` in five net-driver functions, others) or outside
+  displacements.
+
+**Results.**
+- 58,729 exact (58,631 before), 98 more: 100 new less 2 lost.
+- **The 100:**
+  - Engine 79: `UEngine` 33, `UStereoLayerFunctionLibrary` 4, `FEngineService` and
+    `UGameViewportClient` 3 each, `UGameEngine`, `UKismetSystemLibrary`, `FAutoShow` and
+    `AWorldSettings` 2 each, eight free functions, and single functions of 18 other classes.
+  - HeadMountedDisplay 9, 8 of them `UHeadMountedDisplayFunctionLibrary`'s, which reads
+    `GEngine->XRSystem`.
+  - MediaAssets and UMG 3 each, OpenGLDrv 2, and Core, MoviePlayer, MovieSceneCapture and
+    Renderer 1 each.
+- 34 more functions are relocation-equivalent, 29 of them in Engine.
+- `map.py` places 32,095 engine functions (31,986 before).
+- **Lost:** `TShadowDepthVS<2,0,0,1>::ShouldCompilePermutation` (`0x01963EE0`) became
+  relocation-equivalent with unchanged bytes, and `FOnePassPointShadowDepthGS::
+  ShouldCompilePermutation` (`0x019649E0`), which calls it, lost with it.
+  - The unresolved relocations are the function's static-initialization guard and its
+    `CVarSupportAllShaderPermutations` static in `.bss`. The previous cycle placed them from
+    their neighbours (the longer run, on the left). This cycle records no decision for them.
+  - The compare's bulk passes ended in a two-pass cycle this time. It left four entries that
+    were exact in only one pass at their other result. The log does not name them, so whether
+    these two are among them is not confirmed.
+  - None of the batch's Renderer patches is in their unity unit (`ShaderBaseClasses.cpp` and
+    `ShadowDepthRendering.cpp`).
+
+### Nineteenth batch: 4.20's animation asset interfaces and root flag (2026-12-04)
+
+**Choosing it.** In a fresh survey after the eighteenth batch, the two animation-compression
+codecs `AEFConstantKeyLerp` and `AEFVariableKeyLerp` had 42 near misses each, all reading
+`UAnimSequence` members 8 lower than ours (`0x90` → `0x88`, `0xA8` → `0xA0`, `0x170` → `0x168`).
+The property-record comparison put the shift at the top of `UAnimationAsset`: `Skeleton` is at
+`0x30` in the reference, ours `0x38`. `UAnimationAsset` begins with two interface vtable
+pointers, `IInterface_AssetUserData` and 4.20's `IInterface_PreviewMeshProvider`.
+
+**Measuring it.**
+- **The image has no `Interface_PreviewMeshProvider` name.** `Interface_AssetUserData`,
+  `Interface_CollisionDataProvider` and `NodeMappingProviderInterface` are there.
+- **The reference's own class records list the interfaces.** Each class's exact
+  `Z_Construct_UClass_*` function loads its `FClassParams`, which ends with the implemented
+  interfaces and their vtable offsets:
+
+  | Class | Ours | Reference |
+  |---|---|---|
+  | `UPhysicsAsset`, `UAnimBlueprint` | preview mesh | none |
+  | `UAnimationAsset`, `USkeleton` | asset user data, preview mesh | asset user data at `0x28` |
+  | `USkeletalMesh` | collision provider, asset user data, node mapping | the first two, at `0x28` and `0x30` |
+  | `URig` | node mapping | none |
+
+  `USkeletalMesh`'s constructor stores two secondary vtables (`0x03857CD8` and `0x03857D08`,
+  six slots each, with destructor thunks 12 bytes apart). Ours add a third, of three slots.
+- **Every reflected member of the seven classes is 8 lower** from the first:
+  `UAnimationAsset::Skeleton` `0x30`, `USkeleton::BoneTree` `0x30`,
+  `UPhysicsAsset::BoundsBodies` `0x28`, `UAnimBlueprint::TargetSkeleton` `0x198`,
+  `USkeletalMesh::Skeleton` `0x40`, `URig::TransformBases` `0x28`. `UAnimSequenceBase` and
+  `UAnimSequence` follow `UAnimationAsset`.
+- **`FReferenceSkeleton` has no `bOnlyOneRootAllowed`.** `USkeleton`'s records are `0x10` lower
+  from `VirtualBoneGuid` (`0x160`), right after `ReferenceSkeleton`, and `USkeletalMesh`'s from
+  `ClothingAssets` (`0x278`), after `RefSkeleton`. The flag, added in 4.20 for ControlRig,
+  costs 8 bytes with its padding. Nothing else in the build constructs the struct with an
+  argument, and the two checks it guards compile to nothing in shipping.
+
+**Modelled** (ENGINE_DIFFERENCES #41), through `layout.py`:
+- **The five classes drop the interfaces**, and UHT's interface records go with them.
+- **The overrides become plain functions.** Their shipping bodies return `nullptr` or do
+  nothing, and only editor code calls them through the interfaces.
+- **Three classes are left with no interface:** `UPhysicsAsset`, `UAnimBlueprint` and `URig`.
+  - UHT's generated header gives each a `_getUObject() const override`, which no longer
+    overrides anything. `layout.py` does not patch generated headers.
+  - Instead, each header redefines the class's INCLASS macro without that line. The
+    `#undef` and `#define` go on blank lines between the generated header's include and the
+    class, so no line moves.
+- **`FReferenceSkeleton` loses the flag and its constructor.**
+- The interface class `UInterface_PreviewMeshProvider` itself is still compiled.
+
+Before the full cycle, Engine compiled, and no Engine object holds the removed secondary vtables
+or `_getUObject` overrides. 277 of Engine's earlier near misses equal the reference at their
+addresses apart from relocations:
+- `AEFConstantKeyLerp` and `AEFVariableKeyLerp` 42 each;
+- `USkeletalMeshComponent` 21, `USkeleton` 18, `USkinnedMeshComponent` 16, `UAnimSequence` 16,
+  `UAnimMontage` 15 and `USkeletalMesh` 13;
+- the rest in other animation, mesh and physics-asset classes and their helpers.
+
+**Results.**
+- 59,034 exact (58,729 before), 305 more: 308 new less 3 lost. 41 of the 308 were
+  relocation-equivalent before.
+- **The 308:**
+  - Engine 302:
+    - the codecs `AEFVariableKeyLerp` 40 and `AEFConstantKeyLerp` 38, their shared bases 6
+      each, and `AEFPerTrackCompressionCodec` 10;
+    - `USkinnedMeshComponent` 28, `USkeletalMeshComponent` 18, `USkeleton` 17,
+      `UAnimSequence` 16, `USkeletalMesh` 13, `UAnimMontage` 9, `UBlendSpaceBase` 8,
+      `FAnimMontageInstance` 7, `UPhysicsAsset` and `UPoseableMeshComponent` 5 each;
+    - 10 deleting destructors of the changed classes and their subclasses, 7 free functions
+      (`operator<<` for `FReferenceSkeleton` among them), and the rest in other animation,
+      mesh and physics classes.
+  - AnimGraphRuntime and Renderer 2 each, AnimationCore and ClothingSystemRuntime 1 each.
+- 90 more functions are relocation-equivalent, 86 of them in Engine.
+  `UAnimMontage::ExtractRootMotionFromTrackRange` is newly `partial`: its masked bytes match,
+  and one field resolves to an address the reference does not hold.
+- `map.py` places 32,453 engine functions (32,095 before).
+- **Lost:** three functions, each with unchanged bytes and one data relocation that its
+  neighbours now place wrongly.
+  - In each case the data order of the function's object changed around the symbol. All
+    three units include the batch's headers (`/showIncludes`).
+  - `FStaticallyLinkedModuleRegistrant<FMediaAssetsModule>::InitializeModule`
+    (`0x025DA000`):
+    - The module's vtables are placed from the `MEDIA` string after them. That string was
+      `0x50` bytes after the first vtable, and is now `0xD0` after.
+    - In between, our object now emits two delegate-instance vtables for
+      `IModuleInterface*()` (`0x80` bytes). Every module's registrant instantiates them, and
+      the reference does not have them there.
+  - `FSimpleElementColorChannelMaskPS`'s constructor (`0x022744E0`): its vtable was placed
+    from the `SRGB_INPUT_TEXTURE` string just before it. That string is now `0x98` bytes
+    after it, and the nearest neighbours before it are vtables shared with other objects.
+  - `TOpenGLTexture<FOpenGLBaseTexture2D>::CloneViaCopyImage` (`0x019FF870`):
+    - `FOpenGLBase::bAmdWorkaround` in `.bss` is now directly before
+      `FOpenGLProgramBinaryCache::CachePtr`.
+    - The reference has that pointer `0x3BC` bytes before the flag. The nearer-side rule
+      takes the pointer's prediction.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is
