@@ -436,7 +436,8 @@ def reflected_members(dimg, base: int, md, classes: dict, out_order: list[str], 
             "global_delegates": global_delegates,
             "structs": [lay.struct_text(n) for n in order],
             "nested_delegates": dict(nested),
-            "struct_names": order}
+            "struct_names": order,
+            "struct_ops_symbols": lay.struct_ops_symbols}
 
 
 def build(dimg, base: int, classes: dict, out_order: list[str], rfs: dict, md) -> dict:

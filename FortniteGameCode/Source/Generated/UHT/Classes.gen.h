@@ -4103,7 +4103,6 @@ enum class ETrustedPlatformType : uint8 {};
 enum ETwitterRequestMethod {};
 namespace ETwoPlayerSplitScreenType { enum Type {}; }
 enum class ETwoPointSolverRotationA : uint8 {};
-enum class EUINavigation : uint8 {};
 enum class EUINavigationRule : uint8 {};
 enum class EUIScalingRule : uint8 {};
 enum class EUVOutput : uint8 {};
@@ -5473,7 +5472,6 @@ struct FHeroItem;
 struct FHeroSpecializationAttributeRequirement;
 struct FHeroStat;
 struct FHeroUIData;
-struct FIntPoint;
 struct FMaterialProxySettings;
 struct FMeshMergingSettings;
 struct FMeshProxySettings;
@@ -7495,9 +7493,9 @@ struct FAxis
 struct FFilterOptionPerAxis
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	bool bY;  // +0x1, reflected property
-	bool bZ;  // +0x2, reflected property
+	bool bX = true;  // +0x0, reflected property
+	bool bY = true;  // +0x1, reflected property
+	bool bZ = true;  // +0x2, reflected property
 };
 
 struct alignas(8) FConstraintDescriptionEx
@@ -8122,7 +8120,7 @@ struct alignas(16) FSocketReference
 struct FBoneSocketTarget
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bUseSocket;  // +0x0, reflected property
 	FBoneReference BoneReference;  // +0x8, reflected property
 	FSocketReference SocketReference;  // +0x20, reflected property
 };
@@ -9024,7 +9022,7 @@ struct alignas(8) FAnimationPotentialTransition
 struct FAnimationRecordingSettings
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool bRecordInWorldSpace;  // +0x0, reflected property
 	bool bRemoveRootAnimation;  // +0x1, reflected property
 	bool bAutoSaveAsset;  // +0x2, reflected property
 	float SampleRate;  // +0x4, reflected property
@@ -9108,7 +9106,7 @@ struct FAppleARKitHitTestResult
 struct FAppleARKitLightEstimate
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bIsValid;  // +0x0, reflected property
 	float AmbientIntensity;  // +0x4, reflected property
 };
 
@@ -9162,7 +9160,7 @@ struct FAssetBundleEntry
 struct FAssetEditorOrbitCameraPosition
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bIsSet = false;  // +0x0, reflected property
 	FVector CamOrbitPoint;  // +0x4, reflected property
 	FVector CamOrbitZoom;  // +0x10, reflected property
 	FRotator CamOrbitRotation;  // +0x1C, reflected property
@@ -9974,7 +9972,7 @@ struct FBlueprintComponentDelegateBinding
 struct FBlueprintCookedComponentInstancingData
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bIsValid;  // +0x0, reflected property
 	TArray<FBlueprintComponentChangedPropertyInfo> ChangedPropertyList;  // +0x8, reflected property
 	unsigned char Opaque_18[0x38];  // sizeof(FBlueprintCookedComponentInstancingData) = 0x50
 };
@@ -10189,7 +10187,7 @@ struct alignas(16) FBodyInstance
 struct FBoneFilter
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bExcludeSelf;  // +0x0, reflected property
 	FName BoneName;  // +0x8, reflected property
 };
 
@@ -11170,10 +11168,10 @@ struct FCardPackResultNotification
 struct FCarriedObjectAttachmentInfo
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	AActor* AttachParent;  // +0x0, reflected property
+	AActor* AttachParent = nullptr;  // +0x0, reflected property
 	FName SocketName;  // +0x8, reflected property
-	FVector RelativeTranslation;  // +0x10, reflected property
-	FRotator RelativeRotation;  // +0x1C, reflected property
+	FVector RelativeTranslation = FVector::ZeroVector;  // +0x10, reflected property
+	FRotator RelativeRotation = FRotator::ZeroRotator;  // +0x1C, reflected property
 };
 
 struct FCatalogDownload
@@ -11227,7 +11225,7 @@ struct FCatalogDynamicBundleItem
 struct FCatalogGiftInfo
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bIsEnabled = false;  // +0x0, reflected property
 	FString ForcedGiftBoxTemplateId;  // +0x8, reflected property
 	TArray<FCatalogOfferRequirement> PurchaseRequirements;  // +0x18, reflected property
 };
@@ -12288,7 +12286,7 @@ struct FConstraintData
 struct FConstraintDescription
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool bTranslation;  // +0x0, reflected property
 	bool bRotation;  // +0x1, reflected property
 	bool bScale;  // +0x2, reflected property
 	bool bParent;  // +0x3, reflected property
@@ -12418,9 +12416,9 @@ struct alignas(4) FContainerStatInfo
 struct FContentPushState
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	bool bHideFooter;  // +0x1, reflected property
-	bool bHideChatWidget;  // +0x2, reflected property
+	bool bHideHeader = false;  // +0x0, reflected property
+	bool bHideFooter = false;  // +0x1, reflected property
+	bool bHideChatWidget = false;  // +0x2, reflected property
 };
 
 struct FConvolutionBloomSettings
@@ -12877,7 +12875,7 @@ struct FDeployableBaseInstance : public FFastArraySerializerItem
 struct FDeployableBaseSupportSettings
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bUseDeployableBases;  // +0x0, reflected property
 	TSoftObjectPtr<UFortDeployableBaseCloudSaveItemDefinition> DeployableBaseCloudSaveItemDef;  // +0x8, reflected property
 	TSoftClassPtr<ADeployableBasePlot> DeployableBasePlot;  // +0x30, reflected property
 	TSoftObjectPtr<UFortDeployableBaseSkillTreeUnlocks> SupportedUnlocks;  // +0x58, reflected property
@@ -12965,7 +12963,7 @@ struct FDistanceDatum
 struct FDistanceToTargetComparison
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bUseOverriddenValue;  // +0x0, reflected property
 	float OverriddenValue;  // +0x4, reflected property
 	FGameplayTagContainer DistanceDataTags;  // +0x8, reflected property
 	TEnumAsByte<EArithmeticKeyOperation::Type> Operator;  // +0x28, reflected property
@@ -13510,10 +13508,15 @@ struct FEventRecord
 	FEventRecord();  // out of line: TCppStructOps<FEventRecord>::Construct calls it (RVA 0x0267C2E0)
 };
 
-struct alignas(8) FEventReply
+struct FEventReply
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0xB8];  // sizeof(FEventReply) = 0xB8
+	FReply NativeReply;  // +0x0, not reflected; UE4.20 SlateWrapperTypes.h declares it
+
+	FEventReply(bool IsHandled = false)
+		: NativeReply(IsHandled ? FReply::Handled() : FReply::Unhandled())
+	{
+	}
 };
 
 struct FEventTrackKey
@@ -13953,7 +13956,7 @@ struct FFortAIEncounterPawnDifficultyLevelModifier
 struct FFortAIEncounterQueryDirectionTracker
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bHasTriedPreviousDirections;  // +0x0, reflected property
 	TArray<TEnumAsByte<EFortEncounterDirection::Type>> PreviousQueryDirections;  // +0x8, reflected property
 	TArray<TEnumAsByte<EFortEncounterDirection::Type>> ChosenDirections;  // +0x18, reflected property
 	TArray<TEnumAsByte<EFortEncounterDirection::Type>> FailedDirections;  // +0x28, reflected property
@@ -14188,7 +14191,7 @@ struct FFortAISpawnGroupUpgradeData
 struct FFortAISpawnGroupUpgradeUIData
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool bAlwaysDisplayHealthBar;  // +0x0, reflected property
 	bool bOverrideHealthBarColor;  // +0x1, reflected property
 	FSlateBrush UpgradeIcon;  // +0x8, reflected property
 	FLinearColor HealthBarColorOverride;  // +0x80, reflected property
@@ -14441,7 +14444,7 @@ struct FFortAnimInput_AdjustedAim
 struct FFortAnimInput_HoverBoard
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bIsUsingHoverboard;  // +0x0, reflected property
 	float HoverTransformAlpha;  // +0x4, reflected property
 	FRotator HoverTransformRotation;  // +0x8, reflected property
 	FVector HoverTransformTranslation;  // +0x14, reflected property
@@ -14458,7 +14461,7 @@ struct FFortAnimInput_HoverBoard
 struct FFortAnimInput_PlayerAnimAsset
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bShouldApplyAimOffsetFullBody;  // +0x0, reflected property
 	float FullBodyAimOffsetAlpha;  // +0x4, reflected property
 	float UpperBodyAimOffsetAlpha;  // +0x8, reflected property
 	UAnimSequence* TargetingPose;  // +0x10, reflected property
@@ -14873,7 +14876,7 @@ struct FFortAvailableTheaterMissions
 struct FFortBackendVersion
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bIsValid = false;  // +0x0, reflected property
 	FString App;  // +0x8, reflected property
 	FString ModuleName;  // +0x18, reflected property
 	FString Branch;  // +0x28, reflected property
@@ -15036,11 +15039,11 @@ struct FFortBatchUpdatePlayer_Update
 struct FFortBattlePassInfo
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
-	int32 BattlePassLevel;  // +0x4, reflected property
-	int32 SelfMatchBoostXp;  // +0x8, reflected property
-	int32 FriendMatchBoostXp;  // +0xC, reflected property
-	bool bValidData;  // +0x10, reflected property
+	bool bOwnsBattlePass = false;  // +0x0, reflected property
+	int32 BattlePassLevel = 0;  // +0x4, reflected property
+	int32 SelfMatchBoostXp = 0;  // +0x8, reflected property
+	int32 FriendMatchBoostXp = 0;  // +0xC, reflected property
+	bool bValidData = false;  // +0x10, reflected property
 	// sizeof(FFortBattlePassInfo) = 0x14 (tail padding)
 };
 
@@ -15926,7 +15929,7 @@ struct FFortEncounterMutatorReplacedTag
 struct FFortEncounterPawnNumberCaps
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bApplyPawnNumberCaps = true;  // +0x0, reflected property
 	TArray<FCurveTableRowHandle> PawnCapsPerPlayerCount;  // +0x8, reflected property
 };
 
@@ -15988,7 +15991,7 @@ struct FFortEventFlagsNotification
 struct FFortExpeditionResultNotification
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bExpeditionSucceeded;  // +0x0, reflected property
 	TArray<FMcpLootEntry> ExpeditionRewards;  // +0x8, reflected property
 };
 
@@ -16108,7 +16111,7 @@ struct FFortFloatParamAnimationInfo : public FFortFloatAnimationInfo
 struct FFortFocusedBuildingInfo
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool bIsInteractable;  // +0x0, reflected property
 	bool bCanBePlayerEdited;  // +0x1, reflected property
 	FVector IndicatorRelativeLocation;  // +0x4, reflected property
 	EFortBuildingHealthDisplayRule HealthDisplayRule;  // +0x10, reflected property
@@ -16421,12 +16424,12 @@ struct FFortGoalActorEncounterDataManagerPair
 struct FFortHUDState
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	bool bInCombatMode;  // +0x1, reflected property
-	bool bInEditMode;  // +0x2, reflected property
-	bool bCurrentlyInteracting;  // +0x3, reflected property
-	bool bIsSkydiving;  // +0x4, reflected property
-	bool bInBus;  // +0x5, reflected property
+	bool bInBuildMode = false;  // +0x0, reflected property
+	bool bInCombatMode = false;  // +0x1, reflected property
+	bool bInEditMode = false;  // +0x2, reflected property
+	bool bCurrentlyInteracting = false;  // +0x3, reflected property
+	bool bIsSkydiving = false;  // +0x4, reflected property
+	bool bInBus = false;  // +0x5, reflected property
 };
 
 struct FFortHealthBarComponentData
@@ -17211,7 +17214,7 @@ struct FFortMatchmakingErrorInfo
 struct FFortMatchmakingRegionState
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool bDuosEnabled;  // +0x0, reflected property
 	bool bFiftyFiftyEnabled;  // +0x1, reflected property
 	bool bPlatoonEnabled;  // +0x2, reflected property
 	TSet<FName> EventFlagsForcedOn;  // +0x8, reflected property
@@ -17234,7 +17237,7 @@ struct FFortMaterialParameterID
 struct FFortMaterialProgressBarSectionStyle
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bGradientBar;  // +0x0, reflected property
 	FName BarParamName;  // +0x8, reflected property
 	FName BarColorOneParamName;  // +0x10, reflected property
 	FName BarColorTwoParamName;  // +0x18, reflected property
@@ -17433,7 +17436,7 @@ struct FFortMissionAlertSpreadData : public FTableRowBase
 struct FFortMissionCompletionNotification
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bWasCritical;  // +0x0, reflected property
 	FString MissionName;  // +0x8, reflected property
 	FMcpLootResult LootGranted;  // +0x18, reflected property
 };
@@ -17681,8 +17684,8 @@ struct FFortMissionUIActorHandle
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
 	TWeakObjectPtr<AActor> AttachedActor;  // +0x0, reflected property
-	FVector AttachmentOffset;  // +0x8, reflected property
-	float MaxVisibleDistance;  // +0x14, reflected property
+	FVector AttachmentOffset = FVector::ZeroVector;  // +0x8, reflected property
+	float MaxVisibleDistance = 0.0f;  // +0x14, reflected property
 	FGuid MissionGuid;  // +0x18, reflected property
 	TWeakObjectPtr<UFortMissionInfoIndicator> MissionUIIndicator;  // +0x28, reflected property
 };
@@ -18818,7 +18821,7 @@ struct FFortSurvivorSquadSelectorButtonSummaryStats
 struct FFortSurvivorSquadSlottingFeedbackData
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool HadLeaderMatch;  // +0x0, reflected property
 	bool HasLeaderMatch;  // +0x1, reflected property
 	TArray<FGameplayTag> SetBonusesGained;  // +0x8, reflected property
 	TArray<FGameplayTag> SetBonusesLost;  // +0x18, reflected property
@@ -18923,7 +18926,7 @@ struct FFortTeamMemberInfo
 struct FFortTheaterColorInfo
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bUseDifficultyToDetermineColor;  // +0x0, reflected property
 	FSlateColor Color;  // +0x8, reflected property
 };
 
@@ -19535,7 +19538,7 @@ struct FFortWindResponderMaterialVariablePairData
 struct FFortWorldPlayerLoadout
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bPlayerIsNew;  // +0x0, reflected property
 	TArray<FString> PinnedSchematicInstances;  // +0x8, reflected property
 	FQuickBar PrimaryQuickBarRecord;  // +0x18, reflected property
 	FQuickBar SecondaryQuickBarRecord;  // +0xA8, reflected property
@@ -20140,7 +20143,7 @@ struct alignas(16) FGameplayEffectQuery
 struct FGameplayEffectRemovalInfo
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bPrematureRemoval;  // +0x0, reflected property
 	int32 StackCount;  // +0x4, reflected property
 	FGameplayEffectContextHandle EffectContext;  // +0x8, reflected property
 };
@@ -20516,7 +20519,7 @@ struct alignas(8) FGlobalCurveDataOverride
 struct FGoalDistanceData
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bIgnoreScreeningDistance;  // +0x0, reflected property
 	FAIDataProviderFloatValue ScreeningTestMaxDistance;  // +0x8, reflected property
 	TSoftObjectPtr<UCurveFloat> TestScoreCurve;  // +0x38, reflected property
 	FAIDataProviderFloatValue CurveDistanceScale;  // +0x60, reflected property
@@ -20703,13 +20706,6 @@ struct FHeroUIData
 	// sizeof(FHeroUIData) = 0x20 (tail padding)
 };
 
-struct FIntPoint
-{
-	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	int32 X;  // +0x0, reflected property
-	int32 Y;  // +0x4, reflected property
-};
-
 struct FMaterialProxySettings
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
@@ -20749,7 +20745,7 @@ struct FMaterialProxySettings
 struct FMeshMergingSettings
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bGenerateLightMapUV;  // +0x0, reflected property
 	int32 TargetLightMapResolution;  // +0x4, reflected property
 	bool bComputedLightMapResolution;  // +0x8, reflected property
 	bool bImportVertexColors;  // +0x9, reflected property
@@ -20940,10 +20936,10 @@ struct FHomebaseNodePage : public FTableRowBase
 struct FHomebaseNodeState
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	bool bArePrereqsMet;  // +0x1, reflected property
-	bool bArePrereqQuestsCompleted;  // +0x2, reflected property
-	bool bAreCostsPayable;  // +0x3, reflected property
+	bool bIsOwned = false;  // +0x0, reflected property
+	bool bArePrereqsMet = false;  // +0x1, reflected property
+	bool bArePrereqQuestsCompleted = false;  // +0x2, reflected property
+	bool bAreCostsPayable = false;  // +0x3, reflected property
 	float PurchasePercent;  // +0x4, reflected property
 };
 
@@ -21886,7 +21882,7 @@ struct FLevelSequencePlayerSnapshot
 struct FLevelSimplificationDetails
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bCreatePackagePerAsset;  // +0x0, reflected property
 	float DetailsPercentage;  // +0x4, reflected property
 	FMaterialProxySettings StaticMeshMaterialSettings;  // +0x8, reflected property
 	bool bOverrideLandscapeExportLOD;  // +0x94, reflected property
@@ -21920,10 +21916,10 @@ struct FLevelStreamingStatus
 struct FLevelViewportInfo
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	FVector CamPosition;  // +0x0, reflected property
-	FRotator CamRotation;  // +0xC, reflected property
-	float CamOrthoZoom;  // +0x18, reflected property
-	bool CamUpdated;  // +0x1C, reflected property
+	FVector CamPosition = FVector::ZeroVector;  // +0x0, reflected property
+	FRotator CamRotation = FRotator::ZeroRotator;  // +0xC, reflected property
+	float CamOrthoZoom = 1e+04f;  // +0x18, reflected property
+	bool CamUpdated = false;  // +0x1C, reflected property
 	// sizeof(FLevelViewportInfo) = 0x20 (tail padding)
 };
 
@@ -22131,7 +22127,7 @@ struct FLockOnInfo
 struct FLoginFailureLogSubmitOptions
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bSubmitLogs;  // +0x0, reflected property
 	int32 LogTailKb;  // +0x4, reflected property
 	TArray<ELoginResult> DoNotUploadReasons;  // +0x8, reflected property
 
@@ -22159,7 +22155,7 @@ struct FMOBATurretPrioritySetting
 struct FMRMeshConfiguration
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	// sizeof(FMRMeshConfiguration) = 0x1 (no members)
+	bool bSendVertexColors = false;  // +0x0, not reflected; UE4.20 MeshReconstructorBase.h declares it
 };
 
 struct FMTDResult
@@ -22239,7 +22235,7 @@ struct FMaterialFunctionInfo
 struct FMaterialInstanceBasePropertyOverrides
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool bOverride_OpacityMaskClipValue;  // +0x0, reflected property
 	bool bOverride_BlendMode;  // +0x1, reflected property
 	bool bOverride_ShadingModel;  // +0x2, reflected property
 	bool bOverride_DitheredLODTransition;  // +0x3, reflected property
@@ -22277,13 +22273,13 @@ struct FMaterialParameterCollectionInfo
 struct FMaterialQualityOverrides
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	bool bForceFullyRough;  // +0x1, reflected property
-	bool bForceNonMetal;  // +0x2, reflected property
-	bool bForceDisableLMDirectionality;  // +0x3, reflected property
-	bool bForceLQReflections;  // +0x4, reflected property
-	bool bDisableMaterialNormalCalculation;  // +0x5, reflected property
-	EMobileCSMQuality MobileCSMQuality;  // +0x6, reflected property
+	bool bEnableOverride = false;  // +0x0, reflected property
+	bool bForceFullyRough = false;  // +0x1, reflected property
+	bool bForceNonMetal = false;  // +0x2, reflected property
+	bool bForceDisableLMDirectionality = false;  // +0x3, reflected property
+	bool bForceLQReflections = false;  // +0x4, reflected property
+	bool bDisableMaterialNormalCalculation = false;  // +0x5, reflected property
+	EMobileCSMQuality MobileCSMQuality = (EMobileCSMQuality)2;  // +0x6, reflected property
 };
 
 struct FMaterialRemapIndex
@@ -22521,7 +22517,7 @@ struct FMeshSet
 struct FMeshUVChannelInfo
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool bInitialized;  // +0x0, reflected property
 	bool bOverrideDensities;  // +0x1, reflected property
 	float LocalUVDensities[4];  // +0x4, reflected property
 };
@@ -22562,7 +22558,7 @@ struct FMissionTimeDisplayData
 struct alignas(8) FMissionTimerData
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bTimerIsPaused;  // +0x0, reflected property
 	float OriginalTimePeriod;  // +0x4, reflected property
 	float ReplicatedRemainingTime;  // +0x8, reflected property
 	float ClientRemainingTime;  // +0xC, reflected property
@@ -22950,7 +22946,7 @@ struct FMovieSceneEasingSettings
 struct FMovieSceneExpansionState
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	// sizeof(FMovieSceneExpansionState) = 0x1 (no members)
+	bool bExpanded = true;  // +0x0, reflected property
 };
 
 struct FMovieSceneEditorData
@@ -23272,8 +23268,8 @@ struct FMovieScenePossessable
 struct FMovieSceneSectionEvalOptions
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	EMovieSceneCompletionMode CompletionMode;  // +0x1, reflected property
+	bool bCanEditCompletionMode = false;  // +0x0, reflected property
+	EMovieSceneCompletionMode CompletionMode = (EMovieSceneCompletionMode)0;  // +0x1, reflected property
 };
 
 struct FMovieSceneSectionParameters
@@ -24434,8 +24430,8 @@ struct alignas(8) FParticleSystemReplayFrame
 struct FPartyFailureLogSubmit
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
-	int32 LogTailKb;  // +0x4, reflected property
+	bool bSubmitLogs = false;  // +0x0, reflected property
+	int32 LogTailKb = 300;  // +0x4, reflected property
 	TArray<FPartyFailureLogSubmitReason> Reasons;  // +0x8, reflected property
 };
 
@@ -24477,7 +24473,7 @@ struct FPawnActionStack
 struct FPawnDamageZones
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bActive = true;  // +0x0, reflected property
 	TArray<FName> Bones;  // +0x8, reflected property
 };
 
@@ -24656,14 +24652,14 @@ struct FPlatformInterfaceData
 struct FPlatformInterfaceDelegateResult
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bSuccessful;  // +0x0, reflected property
 	FPlatformInterfaceData Data;  // +0x8, reflected property
 };
 
 struct FPlatformRuntimeAudioCompressionOverrides
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bOverrideCompressionTimes;  // +0x0, reflected property
 	float DurationThreshold;  // +0x4, reflected property
 	int32 MaxNumRandomBranches;  // +0x8, reflected property
 	int32 SoundCueQualityIndex;  // +0xC, reflected property
@@ -24779,8 +24775,8 @@ struct FPoseDriverTarget
 struct FPoseDriverTransform
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	FVector TargetTranslation;  // +0x0, reflected property
-	FRotator TargetRotation;  // +0xC, reflected property
+	FVector TargetTranslation = FVector::ZeroVector;  // +0x0, reflected property
+	FRotator TargetRotation = FRotator::ZeroRotator;  // +0xC, reflected property
 };
 
 struct FPreallocationInfo
@@ -25076,7 +25072,7 @@ struct FPublicUrlContext : public FBaseUrlContext
 struct FPurchaseFailureLogSubmitOptions
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bSubmitLogs;  // +0x0, reflected property
 	int32 LogTailKb;  // +0x4, reflected property
 	TArray<FString> DoNotUploadReasons;  // +0x8, reflected property
 
@@ -25372,7 +25368,7 @@ struct alignas(8) FRootMotionSourceGroup
 struct FRepRootMotionMontage
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool bIsActive;  // +0x0, reflected property
 	UAnimMontage* AnimMontage;  // +0x8, reflected property
 	float Position;  // +0x10, reflected property
 	FVector_NetQuantize100 Location;  // +0x14, reflected property
@@ -25472,10 +25468,10 @@ struct FResponseChannel
 struct FRestrictedCountry
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	bool bAntiAddictionMessageShown;  // +0x1, reflected property
-	bool bRealMoneyStoreRestriction;  // +0x2, reflected property
-	bool bGameplayRestrictions;  // +0x3, reflected property
+	bool bHealthWarningShown = false;  // +0x0, reflected property
+	bool bAntiAddictionMessageShown = false;  // +0x1, reflected property
+	bool bRealMoneyStoreRestriction = false;  // +0x2, reflected property
+	bool bGameplayRestrictions = false;  // +0x3, reflected property
 };
 
 struct FReverbSettings
@@ -25596,15 +25592,15 @@ struct FRootMotionExtractionStep
 struct FRootMotionFinishVelocitySettings
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	ERootMotionFinishVelocityMode Mode;  // +0x0, reflected property
-	FVector SetVelocity;  // +0x4, reflected property
-	float ClampVelocity;  // +0x10, reflected property
+	ERootMotionFinishVelocityMode Mode = (ERootMotionFinishVelocityMode)0;  // +0x0, reflected property
+	FVector SetVelocity = FVector::ZeroVector;  // +0x4, reflected property
+	float ClampVelocity = 0.0f;  // +0x10, reflected property
 };
 
 struct FRootMotionMovementParams
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bHasRootMotion;  // +0x0, reflected property
 	float BlendWeight;  // +0x4, reflected property
 	FTransform RootMotionTransform;  // +0x10, reflected property
 };
@@ -25913,7 +25909,7 @@ struct FSessionServicePing
 struct FSessionServicePong
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x8];
+	bool Authorized;  // +0x0, reflected property
 	FString BuildDate;  // +0x8, reflected property
 	FString DeviceName;  // +0x18, reflected property
 	FGuid InstanceId;  // +0x28, reflected property
@@ -27020,9 +27016,9 @@ struct FStructSerializerArrayTestStruct
 struct FStructSerializerBooleanTestStruct
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	bool BoolTrue;  // +0x1, reflected property
-	uint32 Bitfield;  // +0x4, reflected property
+	bool BoolFalse = false;  // +0x0, reflected property
+	bool BoolTrue = true;  // +0x1, reflected property
+	uint32 Bitfield = 1u;  // +0x4, reflected property
 };
 
 struct FStructSerializerBuiltinTestStruct
@@ -27598,7 +27594,7 @@ struct FTileGroupSelection
 struct FTimeOfDayBlueprintDefaultVariables
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
+	bool bDisableTODLightsAndMaterialEmissiveValues;  // +0x0, reflected property
 	bool bDisableStaticMeshShadowCastingWhenLightsAreActive;  // +0x1, reflected property
 	bool bUseAnAlternateShadowMeshWhenTheLightIsOff;  // +0x2, reflected property
 	UStaticMesh* AlternateShadowStaticMesh;  // +0x8, reflected property
@@ -27626,7 +27622,8 @@ struct FTimeStretchCurve
 struct alignas(8) FTimeStretchCurveInstance
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x30];  // sizeof(FTimeStretchCurveInstance) = 0x30
+	bool bHasValidData;  // +0x0, reflected property
+	unsigned char Opaque_1[0x2F];  // sizeof(FTimeStretchCurveInstance) = 0x30
 };
 
 struct FTimeStretchCurveMarker
@@ -27752,8 +27749,8 @@ struct FTrackConfiguration
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
 	TArray<bool> NeighborsByDirection;  // +0x0, reflected property
 	TArray<FTrackSwitchStateConfig> SwitchStates;  // +0x10, reflected property
-	FRotator SwitchRotation;  // +0x20, reflected property
-	FVector SwitchOffset;  // +0x2C, reflected property
+	FRotator SwitchRotation = FRotator::ZeroRotator;  // +0x20, reflected property
+	FVector SwitchOffset = FVector::ZeroVector;  // +0x2C, reflected property
 };
 
 struct FTrackConnectorMeshConfig
@@ -27781,9 +27778,9 @@ struct alignas(16) FTrackRenderData
 struct FTrackSplineConfig
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x1];
-	ETrackDirection Start;  // +0x1, reflected property
-	ETrackDirection End;  // +0x2, reflected property
+	bool bUseSpline = false;  // +0x0, reflected property
+	ETrackDirection Start = (ETrackDirection)0;  // +0x1, reflected property
+	ETrackDirection End = (ETrackDirection)0;  // +0x2, reflected property
 };
 
 struct FTrackSwitchStateConfig
@@ -28090,7 +28087,7 @@ struct FVehicleInputRate
 struct FVehicleTransmissionData
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	unsigned char Opaque_0[0x4];
+	bool bUseGearAutoBox;  // +0x0, reflected property
 	float GearSwitchTime;  // +0x4, reflected property
 	float GearAutoBoxLatency;  // +0x8, reflected property
 	float FinalRatio;  // +0xC, reflected property
@@ -28137,8 +28134,8 @@ struct FVisibilityInfo : public FFastArraySerializerItem
 struct FVisibilityTestPoint
 {
 	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
-	FVector Location;  // +0x0, reflected property
-	UPrimitiveComponent* Component;  // +0x10, reflected property
+	FVector Location = FVector::ZeroVector;  // +0x0, reflected property
+	UPrimitiveComponent* Component = nullptr;  // +0x10, reflected property
 };
 
 struct FVisibilityTrackKey

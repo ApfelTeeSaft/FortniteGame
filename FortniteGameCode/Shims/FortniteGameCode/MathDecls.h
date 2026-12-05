@@ -25,6 +25,12 @@
 #pragma warning(disable : 4244) // 'expression' : conversion from 'type' to 'type', possible loss of data
 // Windows/WindowsPlatform.h: disabled for all UE4 code (FmodReportError's body is compiled out).
 #pragma warning(disable : 4100) // unreferenced formal parameter
+// Windows/WindowsPlatformCompilerSetup.h disables these for all UE4 code too: SetRecovered.h's 4.20
+// TSparseArray::Empty and TConstSetBitIterator (C4127, C4245), and the alignment padding of
+// generated structs with 16-byte-aligned members (C4324).
+#pragma warning(disable : 4127) // conditional expression is constant
+#pragma warning(disable : 4245) // conversion from 'type' to 'type', signed/unsigned mismatch
+#pragma warning(disable : 4324) // structure was padded due to __declspec(align())
 #if FNGC_CORE_MATH_EXTRAS
 // Windows/WindowsPlatformCompilerSetup.h: TArray's destructor keeps an unused DebugGet pointer, and
 // DefaultCalculateSlackReserve narrows QuantizeSize's SIZE_T to int32 (the Core units that use
@@ -564,6 +570,9 @@ struct FRotator
 	float Pitch;
 	float Yaw;
 	float Roll;
+
+	static const FRotator ZeroRotator;   // CORE_API
+
 	__forceinline FRotator() { }
 	__forceinline FRotator( float InPitch, float InYaw, float InRoll ) : Pitch(InPitch), Yaw(InYaw), Roll(InRoll) { }
 	explicit __forceinline FRotator( EForceInit ) : Pitch(0), Yaw(0), Roll(0) { }

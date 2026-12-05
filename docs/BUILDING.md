@@ -94,6 +94,12 @@ objects of each run of consecutive enums are compiled in a unit of their own (`<
 The generators rewrite only files whose content changed, so MSBuild recompiles only those.
 The generated sources are committed, so a checkout builds without the decrypted image.
 
+After the build, and before `compare.py`, `python tools/matching/map_callees.py` lists the
+compiler-generated helpers the generated code calls (struct destructors, copy and move
+members, container instances; `analysis/functions-uht-callees.json`). Each is placed by its
+masked bytes or by the reference's own `TCppStructOps`, and `compare.py` then decides it like any
+other entry. Without that step, callers of such helpers stay `relocation-equivalent`.
+
 ## Engine modules (bulk, from the local UE4.20 tree)
 
 The engine's own code is compiled from the supplied engine tree (`Engine/`, local and not
@@ -163,6 +169,7 @@ python tools/progress/generate.py --verify  # fail if the SVG is stale or the ma
 python tools/matching/selftest.py           # all of the above plus synthetic unwind tests
 python tools/matching/regressions.py        # match-state changes against HEAD; exit 1 if an exact match was lost
 python tools/matching/check_layouts.py      # Classes.gen.h class and struct sizes, member offsets and tiling against the reference
+python tools/matching/map_callees.py        # after a build: helpers the generated code calls (analysis/functions-uht-callees.json)
 python tools/matching/match_queue.py        # analysis/match-queue.json: non-exact functions grouped by cause
 ```
 

@@ -74,7 +74,9 @@ MODELLED_STRUCTS = {"Vector": (12, 4), "Rotator": (12, 4), "Vector2D": (8, 4), "
 MODELLED_ENUMS = {"EViewTargetBlendFunction", "EGameplayAbilityActivationMode::Type", "EFortItemEntryState::Type",
                   "EFortFeedbackBroadcastFilter", "ESlateColorStylingMode::Type", "ESlateBrushDrawType::Type",
                   "ESlateBrushTileType::Type", "ESlateBrushMirrorType::Type", "ESlateBrushImageType::Type",
-                  "EAxis::Type"}
+                  "EAxis::Type",
+                  # EngineStructsRecovered.h (SlateCore Types/SlateEnums.h): FReply's NavigationType
+                  "EUINavigation"}
 REGISTER_RETURN = {"bool", "uint8", "int8", "int16", "int32", "int64", "uint16", "uint32", "uint64", "float", "double"}
 
 

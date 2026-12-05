@@ -1395,6 +1395,12 @@ def _field_target(kind: str, cand: bytes, ref: bytes, offset: int, start: int, i
     return val + start + offset + 4 + (0 if kind == "REL32" else int(kind[-1])) - addend
 
 
+def icf_list(e: dict) -> list[dict]:
+    """An entry's ICF copies: its own (tools/engine/map.py) and those another manifest lists for
+    its address (a top-level "icf_copies", tools/matching/map_callees.py), attached on load."""
+    return e.get("icf_copies", []) + e.get("_icf_extra", [])
+
+
 def icf_conflicts(entries: list[dict], img: PEImage, dimg) -> set[str]:
     """ICF copies (an entry's icf_copies, tools/engine/map.py) that some placed entry calls at
     another address in the reference. Equal bytes do not prove the linker folded a copy into its
@@ -1404,7 +1410,7 @@ def icf_conflicts(entries: list[dict], img: PEImage, dimg) -> set[str]:
     at: dict[str, set[int]] = {}
     for e in entries:
         if e.get("start_rva"):
-            for s in e.get("icf_copies", []):
+            for s in icf_list(e):
                 at.setdefault(s["symbol"], set()).add(int(e["start_rva"], 16))
     named = {e["symbol"] for e in entries if e.get("symbol")} | {
         s["symbol"] for e in entries for s in e.get("folded_sources", [])}
@@ -1721,7 +1727,7 @@ def evaluate(idx: int, entry: dict, img: PEImage, dimg, rfmap: dict, resolver: R
             worst = status
     # ICF copies (tools/engine/map.py): checked one by one at this address, without bearing on
     # the entry's own match. An exact one resolves its callers (the fixpoint registers it).
-    for s in entry.get("icf_copies", []):
+    for s in icf_list(entry):
         if s["symbol"] in getattr(resolver, "icf_conflicts", ()):
             continue
         try:
@@ -1790,6 +1796,15 @@ def main() -> int:
     for p, m in extra:
         entries += manifest_io.expand(m)
         owner += [p] * len(m["functions"])
+    # ICF copies another manifest lists for an entry's address (map_callees.py): attached in memory
+    # only, and removed again before the entries are written back to their own manifests.
+    extra_icf: dict[str, list[dict]] = {}
+    for _, m in extra:
+        for rva, copies in m.get("icf_copies", {}).items():
+            extra_icf.setdefault(rva, []).extend(copies)
+    for e in entries:
+        if e.get("start_rva") in extra_icf:
+            e["_icf_extra"] = extra_icf[e["start_rva"]]
     img = PEImage()
     if img.sha256() != manifest["reference"]["sha256"]:
         print("reference SHA-256 differs from manifest", file=sys.stderr)
@@ -1840,7 +1855,7 @@ def main() -> int:
     resolver.shared_data = resolver._definer_index()
     print(f"{len(resolver.shared_data)} symbols defined in several objects", file=sys.stderr)
     resolver.icf_conflicts = icf_conflicts(entries, img, dimg)
-    print(f"{sum(len(e.get('icf_copies', [])) for e in entries)} ICF copies, "
+    print(f"{sum(len(icf_list(e)) for e in entries)} ICF copies, "
           f"{len(resolver.icf_conflicts)} called elsewhere by placed entries", file=sys.stderr)
 
     def snapshot() -> int:
@@ -1967,6 +1982,8 @@ def main() -> int:
             return 1
         print("manifest up to date")
         return 0
+    for e in entries:
+        e.pop("_icf_extra", None)
     MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     for p, m in extra:
         manifest_io.strip(m)

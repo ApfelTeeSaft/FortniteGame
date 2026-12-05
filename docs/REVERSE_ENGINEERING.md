@@ -3317,6 +3317,101 @@ are new, all exact. A thunk whose start another manifest already records is not 
 `UAnimInstance`, `APlayerController` and `UCanvasPanelSlot` among them)
 are compiled from the engine sources and listed in the engine manifests.
 
+### Integrating the unreflected-members contribution (2026-12-05)
+
+The three sections above (2026-12-02 and 2026-12-03) came in as one external contribution. Its
+author describes it as ported with help from a closed-source SDK generator's output and an AI
+assistant. It was checked here before it was merged, and its counts above are the
+contributor's, measured against an older base. The verified ones follow.
+
+**Verification.**
+- **Reproducible:** running the contribution's own generators (`uht_structs.py` to
+  `unity.py`) on the merged tree rewrites every generated C++ file to the committed bytes,
+  apart from line endings. Only the manifests differ, because the generators write them
+  without match results.
+- **Layouts:** `check_layouts.py` passes. All 3,326 decoded class sizes, and all 2,111 struct
+  sizes and alignments, equal the reference's records.
+- **Build:** the solution builds with no errors. It gave 30 distinct warnings (20,358 lines):
+  C4324 padding of the new 16-byte-aligned struct members, and C4127 and C4245 in
+  `SetRecovered.h`'s 4.20 container code. UE4 disables all three
+  (`Windows/WindowsPlatformCompilerSetup.h`); `MathDecls.h` now does too, and the build is
+  again free of warnings.
+- **Matching:** the full compare against `main` found no exact match lost and 77 more exact
+  functions in the denominator: 76 of its 93 new exec thunks and `UCanvasPanelSlot::execGetLayout`
+  (UMG). Outside the denominator, 48 more were exact: 46 native accessors and 2 vector-constant
+  initializers. 17 new thunks were not exact: 9 relocation-equivalent, 7 partial and 1 unmatched.
+
+**The non-exact additions, fixed.** The contribution added 17 exec thunks that were not
+exact. Their causes, and what changed:
+- **Calls to helpers with no evidence** (9 relocation-equivalent).
+  - **Out-of-line constructors** of structs the header declares without a body (`S();`):
+    `uht_layouts.py` already read their addresses from each struct's `TCppStructOps<S>::Construct`
+    tail jump. The records now go to `analysis/uht-class-symbols.json` (evidence code
+    `struct-ops-construct`, 405 constructors). Five thunks used them: `FGameplayEffectSpecHandle`,
+    `FGameplayTagQuery`, `FInteractionType`, `FFortPlayerDeathReport` and
+    `FPostProcessSettings`.
+  - **Helpers our objects compile:** a struct's implicit destructor, copy constructor or move
+    assignment, or a `TArray`/`TMap` instance. `tools/matching/map_callees.py` lists them as
+    manifest entries (`analysis/functions-uht-callees.json`, category `uht-helper`), and
+    `compare.py` verifies each by its own bytes. A helper is placed:
+    - where its masked bytes equal exactly one primary .pdata function (as `map.py` places
+      engine functions);
+    - where the reference's own `TCppStructOps<S>` names one of several identical candidates:
+      Destruct's tail jump (`~FChoiceDataEntry`), Construct's call after zeroing Dest (the
+      leaf `FFortMultiSizeBrush` constructor, no .pdata), Destruct's call on a member
+      of exactly the helper's type (`TMap<FGameplayTag, float>`'s destructor, identical to 31
+      functions, at `FGameplayAbilitySpec`'s `+0x78`), or, for a move assignment with two
+      candidates, the one Copy does not call per element (`FFortGameplayEffectContainerSpec`);
+    - as an ICF copy, where the only identical function is already another manifest's entry:
+      `~TArray<FGameplayEffectSpecHandle>` is the function the engine manifest lists as
+      `~TArray<FHighResScreenshotConfig::FImageWriter>`. The callee file lists such copies under
+      `icf_copies`; `compare.py` checks them at that entry's address, as it does `map.py`'s.
+- **Structs missing their first member** (`FFortHUDState`, `FContentPushState`,
+  `FTimeOfDayBlueprintDefaultVariables` and 51 others). `uht_accessors.bool_offset` read a bool's
+  `SetBit` function only as `mov byte ptr [rcx+N], 1`; a bool at offset 0 has no
+  displacement (`c6 01 01 c3`). Those structs kept an `Opaque_0[0x1]` byte array, a `/GS`
+  buffer, so their thunks had a stack cookie the reference does not, and their initializers
+  were refused.
+- **`FMRMeshConfiguration`**: 4.20's `MeshReconstructorBase.h` declares an unreflected
+  `bool bSendVertexColors = false;`. Without it the struct was empty and trivially
+  constructible, so `ConnectMRMesh` returned it in a register instead of through a hidden
+  pointer. It is in `ENGINE_MEMBERS`, and a scalar engine member now takes its initializer from
+  Construct as a reflected one does.
+- **`FCarriedObjectAttachmentInfo`**: Construct copies two 12-byte globals into its vector and
+  rotator. `uht_struct_defaults.construct_stores` now records copies from fixed addresses, and
+  `uht_layouts.KNOWN_GLOBALS` names the two: `FVector::ZeroVector` at `0x046A1130` and
+  `FRotator::ZeroRotator` at `0x046A1140`, where 465 and 50 exact engine functions read them.
+  The shim declares `FRotator::ZeroRotator`. 11 members of generated structs take their default
+  this way.
+- **`FEventReply`**: its only member is 4.20's `FReply`, 0xB8 bytes. The reference builds
+  `FReply::Unhandled()` inline (its stores give the members' initial values, `0x20702` at
+  `+0xB0`), moves it into `NativeReply` and destroys the temporary. `EngineStructsRecovered.h`
+  now declares `FReplyBase`, `TReplyBase` and `FReply` as 4.20 does, with the move and copy
+  constructors and the destructor declared only. Exact engine functions call those at
+  `0x00283630`, `0x0026A910` and `0x0026AD60`. `FIntPoint` moved to the shim with it, as the
+  same aggregate, and `EUINavigation` is a modelled enum. `FEventReply` has 4.20's constructor
+  (`ENGINE_CONSTRUCTORS`).
+
+Each of the eight partial or unmatched thunks, compiled in its unit with these changes, equals
+the reference outside its relocation fields.
+
+**Results.**
+- 59,161 exact (59,034 on `main`), 127 more, and no exact match lost:
+  - all 93 of the contribution's exec thunks, and `UFortItem::execGetPreviewAssets`, which waited
+    on `TArray<TSoftObjectPtr<UObject>>::operator=`;
+  - 19 helpers (`uht-helper`);
+  - 14 engine functions whose last field the new exact functions' observations resolve (AIModule
+    and Engine 4 each, Foliage 2, and ClothingSystemRuntime, NavigationSystem, Serialization and
+    UMG 1 each). One MovieScene function went from `partial` to `relocation-equivalent`.
+- Outside the denominator, 49 more exact: 46 native accessors, 2 vector-constant initializers and
+  the leaf `FFortMultiSizeBrush` constructor.
+- **Not exact:** the helper `FGameplayEffectSpecForRPC::FGameplayEffectSpecForRPC` (`0x004B3A30`) is
+  `relocation-equivalent`. Its call to `TArray<FGameplayEffectModifiedAttribute>::ResizeForCopy`
+  has two byte-identical candidates, relocation targets included (`0x005631A0`, `0x00C87750`).
+  No struct's Copy calls either one, and no exact function names the symbol.
+- The solution builds with no errors or warnings, `check_layouts.py` passes (2,069 structs tile
+  exactly, 2,067 before), and `tools/matching/regressions.py` reports nothing against `main`.
+
 ## Third family: UHT UFunction creators (generated, `tools/codegen/uht_creators.py`)
 
 11,097 of the 11,127 `Z_Construct_UFunction_*` / `Z_Construct_UDelegateFunction_*` creators

@@ -965,6 +965,151 @@ enum class EGestureEvent : uint8
 // Misc/Optional.h (OptionalRecovered.h): FARFilter's TagsAndValues in Classes.gen.h.
 #include "FortniteGameCode/OptionalRecovered.h"
 
+// SlateCore: Input/ReplyBase.h and Input/Reply.h, as 4.20 declares them. FEventReply's NativeReply
+// (Components/SlateWrapperTypes.h): SizeOf 0xB8, as the reference's FStructParams for FEventReply.
+// execOnHandleAction builds FReply::Unhandled() inline (these members, these initial values:
+// 0x20702 at +0xB0) and moves it into NativeReply. The reference calls the implicit move and copy
+// constructors and destructor out of line; exact engine functions call them at 0x00283630,
+// 0x0026A910 and 0x0026AD60. They are declared here, not defined, so callers call them too.
+//
+// FIntPoint (CoreUObject's reflected IntPoint) is declared here instead of Classes.gen.h, as the
+// same aggregate, because RequestedMousePos holds one.
+struct FIntPoint
+{
+	static class UScriptStruct* StaticStruct();  // GENERATED_USTRUCT_BODY
+	int32 X;
+	int32 Y;
+};
+
+enum class EFocusCause : uint8              // Input/Events.h
+{
+	Mouse,
+	Navigation,
+	SetDirectly,
+	Cleared,
+	OtherWidgetLostFocus,
+	WindowActivate,
+};
+
+enum class EUINavigation : uint8            // Types/SlateEnums.h
+{
+	Left,
+	Right,
+	Up,
+	Down,
+	Next,
+	Previous,
+	Num,
+	Invalid,
+};
+
+enum class ENavigationGenesis : uint8       // Types/SlateEnums.h
+{
+	Keyboard,
+	Controller,
+	User,
+};
+
+enum class ENavigationSource : uint8        // Types/SlateEnums.h
+{
+	FocusedWidget,
+	WidgetUnderCursor,
+};
+
+class SWidget;
+class FDragDropOperation;
+
+class FReplyBase
+{
+public:
+	bool IsEventHandled() const { return bIsHandled; }
+
+protected:
+	FReplyBase( bool InIsHandled )
+	: bIsHandled(InIsHandled)
+	{
+	}
+
+	bool bIsHandled;
+	TSharedPtr<SWidget> EventHandler;
+};
+
+template<typename ReplyType>
+class TReplyBase : public FReplyBase
+{
+public:
+	TReplyBase( bool bIsHandled )
+	: FReplyBase( bIsHandled )
+	{
+	}
+};
+
+class FReply : public TReplyBase<FReply>
+{
+public:
+	FReply( FReply&& );                 // implicit in 4.20; out of line in the reference
+	FReply( const FReply& );            // implicit in 4.20; out of line in the reference
+	~FReply();                          // implicit in 4.20; out of line in the reference
+
+	static FReply Handled( )
+	{
+		return FReply(true);
+	}
+
+	static FReply Unhandled( )
+	{
+		return FReply(false);
+	}
+
+private:
+	FReply( bool bIsHandled )
+		: TReplyBase<FReply>(bIsHandled)
+		, RequestedMousePos()
+		, EventHandler(nullptr)
+		, MouseCaptor(nullptr)
+		, FocusRecipient(nullptr)
+		, MouseLockWidget(nullptr)
+		, DetectDragForWidget(nullptr)
+		, NavigationDestination(nullptr)
+		, DragDropContent(nullptr)
+		, FocusChangeReason(EFocusCause::SetDirectly)
+		, NavigationType(EUINavigation::Invalid)
+		, NavigationGenesis(ENavigationGenesis::User)
+		, NavigationSource(ENavigationSource::FocusedWidget)
+		, bReleaseMouseCapture(false)
+		, bSetUserFocus(false)
+		, bReleaseUserFocus(false)
+		, bAllUsers(false)
+		, bShouldReleaseMouseLock(false)
+		, bUseHighPrecisionMouse(false)
+		, bPreventThrottling(false)
+		, bEndDragDrop(false)
+	{ }
+
+	TOptional<FIntPoint> RequestedMousePos;
+	TSharedPtr<SWidget> EventHandler;
+	TSharedPtr<SWidget> MouseCaptor;
+	TSharedPtr<SWidget> FocusRecipient;
+	TSharedPtr<SWidget> MouseLockWidget;
+	TSharedPtr<SWidget> DetectDragForWidget;
+	TSharedPtr<SWidget> NavigationDestination;
+	FKey DetectDragForMouseButton;
+	TSharedPtr<FDragDropOperation> DragDropContent;
+	EFocusCause FocusChangeReason;
+	EUINavigation NavigationType;
+	ENavigationGenesis NavigationGenesis;
+	ENavigationSource NavigationSource;
+	uint32 bReleaseMouseCapture:1;
+	uint32 bSetUserFocus:1;
+	uint32 bReleaseUserFocus : 1;
+	uint32 bAllUsers:1;
+	uint32 bShouldReleaseMouseLock:1;
+	uint32 bUseHighPrecisionMouse:1;
+	uint32 bPreventThrottling:1;
+	uint32 bEndDragDrop:1;
+};
+static_assert(sizeof(FReply) == 0xB8, "FEventReply's SizeOf in the reference");
+
 // SlateCore: Input/Events.h. The reference's FPointerEvent is older than 4.20's: no Force (its
 // SizeOf is 104, 4.20's 112; the inlined constructor in the thunks stores no 1.0f and puts
 // bIsTouchEvent at 0x58; docs/ENGINE_DIFFERENCES.md #8). Otherwise as 4.20.

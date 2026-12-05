@@ -66,14 +66,19 @@ def construct_tailcall(dimg, base: int, rec: int) -> int | None:
 VOLATILE = {"rax", "rcx", "rdx", "r8", "r9", "r10", "r11"} | {f"xmm{k}" for k in range(6)}
 
 
-def construct_stores(dimg, base: int, rec: int, calls: dict[int, int] | None = None) \
+def construct_stores(dimg, base: int, rec: int, calls: dict[int, int] | None = None,
+                     copies: dict[int, tuple[int, int]] | None = None) \
         -> dict[int, tuple[int, int]] | None:
     """{offset: (size, value)} of every store Construct makes into Dest, or None when the body
     is not only constant stores. An empty dict: the constructor writes nothing.
 
     With calls (a dict to fill), a body that also constructs members out of line is decoded:
     Dest kept in a callee-saved register (mov rbx, rdx), the frame set up and torn down, and
-    `lea rcx, [Dest+off] / call` -- calls[off] = the callee's RVA (FText's constructor at +off)."""
+    `lea rcx, [Dest+off] / call` -- calls[off] = the callee's RVA (FText's constructor at +off).
+
+    With copies (a dict to fill), a store of a value loaded from a fixed address is accepted too
+    (`movsd xmm0, [rip+X] / movsd [rdx+off], xmm0`): copies[off] = (size, X), a member that is
+    initialized from a global constant (FVector::ZeroVector)."""
     rva = construct_rva(dimg, base, rec)
     if rva is None:
         return None
@@ -132,6 +137,11 @@ def construct_stores(dimg, base: int, rec: int, calls: dict[int, int] | None = N
             regs[_full(i, ops[0].reg)] = 0
             dest.discard(_full(i, ops[0].reg))
             continue
+        if copies is not None and i.mnemonic in STORES and ops[0].type == x86.X86_OP_REG \
+                and ops[1].type == x86.X86_OP_MEM and ops[1].mem.base == x86.X86_REG_RIP:
+            regs[_full(i, ops[0].reg)] = ("global", i.address + i.size + ops[1].mem.disp)
+            dest.discard(_full(i, ops[0].reg))
+            continue
         if i.mnemonic == "mov" and ops[0].type == x86.X86_OP_REG and ops[1].type == x86.X86_OP_IMM:
             regs[_full(i, ops[0].reg)] = ops[1].imm & ((1 << (8 * ops[0].size)) - 1)
             dest.discard(_full(i, ops[0].reg))
@@ -145,6 +155,9 @@ def construct_stores(dimg, base: int, rec: int, calls: dict[int, int] | None = N
                 value = regs[_full(i, src.reg)]
             else:
                 return None
+            if isinstance(value, tuple):          # loaded from a global: only with copies
+                copies[ops[0].mem.disp] = (size, value[1])
+                continue
             stores[ops[0].mem.disp] = (size, value & ((1 << (8 * size)) - 1))
             continue
         return None

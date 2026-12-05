@@ -179,6 +179,8 @@ def bool_offset(dimg, base: int, p: dict) -> int | None:
         b = dimg.read(p["func2"] - base, 8)
     except ValueError:
         return None
+    if b[:4] == b"\xc6\x01\x01\xc3":     # a struct's first member: mov byte ptr [rcx], 1 (no displacement)
+        return 0
     if b[:2] == b"\xc6\x41" and b[3] == 1 and b[4] == 0xC3:
         return b[2]
     if b[:2] == b"\xc6\x81" and b[6] == 1 and b[7] == 0xC3:

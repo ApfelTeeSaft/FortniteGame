@@ -738,10 +738,14 @@ def main() -> int:
             continue
         symbols[f"?StaticClass@{name}@@SAPEAVUClass@@XZ"] = [f"0x{found[0]:08X}", "static-class-jmp"]
         stats["static_class_jmp: resolved"] += 1
+    for sym, rec in sorted(model["layouts"]["struct_ops_symbols"].items()):
+        symbols.setdefault(sym, rec)
+        stats["struct_ops_construct: resolved"] += 1
     SYMBOLS.write_text(json.dumps({
         "schema_version": 2, "generated_by": "tools/codegen/uht_classes.py",
         "evidence_codes": {"static-class": "the only FClassParams record whose ClassNoRegisterFunc is the class's StaticClass (named by its FCompiledInDefer initializer)",
-                           "static-class-jmp": "the only 5-byte jmp, at a 16-byte slot outside .pdata, to the class's GetPrivateStaticClass (identified by its TEXT name literal)"},
+                           "static-class-jmp": "the only 5-byte jmp, at a 16-byte slot outside .pdata, to the class's GetPrivateStaticClass (identified by its TEXT name literal)",
+                           "struct-ops-construct": "the target of the struct's TCppStructOps<S>::Construct (named by its FStructParams StructOpsFunc) when that body is only the null check and `mov rcx, rdx / jmp`, and the target is not the Construct target of its base struct or of the struct member at its first byte (tools/codegen/uht_layouts.py)"},
         "symbols": symbols}, separators=(",", ":")).replace('],"', '],\n"') + "\n", encoding="utf-8")
     print(dict(stats))
     return 0

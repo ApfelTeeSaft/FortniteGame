@@ -79,8 +79,17 @@ ENGINE_MEMBERS = {"FARFilter": [(0x40, "TMultiMap<FName, TOptional<FString>>", "
                   "FFortAbilityTargetSelectionList": [
                       # TCppStructOps Copy copies 4 bytes here after MaxYawAngleToTarget, and not +0x1C
                       (0x18, "int32", "Unreflected_18",
-                       "TCppStructOps<FFortAbilityTargetSelectionList>::Copy copies 4 bytes here")]}
-ENGINE_CONSTRUCTORS = {"FARFilter": ["FARFilter()", "{", "\tbRecursivePaths = false;",
+                       "TCppStructOps<FFortAbilityTargetSelectionList>::Copy copies 4 bytes here")],
+                  # sizeof 1 with no reflected property; Construct zeroes the byte, and
+                  # ConnectMRMesh returns the struct through a hidden pointer (a non-trivial constructor)
+                  "FMRMeshConfiguration": [(0x0, "bool", "bSendVertexColors", "MeshReconstructorBase.h")],
+                  # Its only member; TCppStructOps<FEventReply>::Destruct jumps to ~FReply (0x0026AD60)
+                  "FEventReply": [(0x0, "FReply", "NativeReply", "SlateWrapperTypes.h")]}
+ENGINE_CONSTRUCTORS = {# Components/SlateWrapperTypes.h; execOnHandleAction builds FReply::Unhandled() inline and
+                       # moves it into NativeReply (FReply's move constructor, 0x00283630)
+                       "FEventReply": ["FEventReply(bool IsHandled = false)",
+                                       "\t: NativeReply(IsHandled ? FReply::Handled() : FReply::Unhandled())", "{", "}"],
+                       "FARFilter": ["FARFilter()", "{", "\tbRecursivePaths = false;",
                                      "\tbRecursiveClasses = false;", "\tbIncludeOnlyOnDiskAssets = false;", "}"],
                        # Abilities/GameplayAbilityTypes.h
                        "FServerAbilityRPCBatch": ["FServerAbilityRPCBatch()",
@@ -101,6 +110,11 @@ ENGINE_CONSTRUCTORS = {"FARFilter": ["FARFilter()", "{", "\tbRecursivePaths = fa
                                             "\t, PostProcessBlendWeight(0.0f)",
                                             "\t, OffCenterProjectionOffset(ForceInitToZero)", "{", "}"]}
 PLAIN_TYPES = {"FString": (0x10, 8), "FText": (0x18, 8), "FName": (8, 8)}
+# Global constants a struct's Construct copies into a member: RVA -> (member type, initializer).
+# Their addresses are where exactly matched engine functions read them (compare.py observations
+# of 2026-12-05: ?ZeroVector@FVector@@2U1@B in 465 functions, ?ZeroRotator@FRotator@@2U1@B in 50).
+KNOWN_GLOBALS = {0x046A1130: ("FVector", "FVector::ZeroVector"),
+                 0x046A1140: ("FRotator", "FRotator::ZeroRotator")}
 # Shim math types whose default constructor leaves them uninitialized and whose EForceInit
 # constructor zeroes them (MathDecls.h, EngineStructsRecovered.h).
 FORCE_INIT_TYPES = {"FVector", "FRotator", "FVector2D", "FBox2D",
@@ -108,7 +122,10 @@ FORCE_INIT_TYPES = {"FVector", "FRotator", "FVector2D", "FBox2D",
 # Core structs the shims define in every generated unit (MathDecls.h, EngineStructsRecovered.h),
 # not in uht_props.MODELLED_STRUCTS, at the reference's SizeOf/AlignOf (verified by compiling).
 SHIM_STRUCTS = {"FBox": (28, 4), "FBox2D": (20, 4), "FMatrix": (64, 16), "FPlane": (16, 16), "FQuat": (16, 16),
-                "FSoftObjectPath": (24, 8), "FTimespan": (8, 8), "FTransform": (48, 16)}
+                "FSoftObjectPath": (24, 8), "FTimespan": (8, 8), "FTransform": (48, 16),
+                # EngineStructsRecovered.h: FEventReply's NativeReply (SlateCore Input/Reply.h) and
+                # the FIntPoint its TOptional<FIntPoint> holds, as the reflected aggregate
+                "FIntPoint": (8, 4), "FReply": (0xB8, 8)}
 # Defined by MathDecls.h only under FNGC_CORE_MATH_EXTRAS (at the reference's layout): generated
 # here for the other units, inside #if !FNGC_CORE_MATH_EXTRAS, as EngineStructsRecovered.h does FColor.
 MATH_EXTRAS = {"FDateTime", "FVector4"}
@@ -179,6 +196,9 @@ class Layouts:
         self.delegates: dict[int, dict | None] = {}
         self.delegate_names: dict[str, list[int]] = {}   # several only when nested in different classes
         self.stats: dict[str, int] = {}
+        # Reference addresses of the out-of-line constructors the header declares without a
+        # body: symbol -> [RVA, evidence code] (analysis/uht-class-symbols.json).
+        self.struct_ops_symbols: dict[str, list[str]] = {}
 
     def _stat(self, k: str, n: int = 1) -> None:
         self.stats[k] = self.stats.get(k, 0) + n
@@ -552,11 +572,33 @@ class Layouts:
         if rec is None:
             return None
         calls: dict[int, int] = {}
-        stores = uht_struct_defaults.construct_stores(self.dimg, self.base, rec, calls)
+        copies: dict[int, tuple[int, int]] = {}
+        stores = uht_struct_defaults.construct_stores(self.dimg, self.base, rec, calls, copies)
         if stores is None:
             self._stat("struct defaults: constructor not decoded")
             return None
         written = uht_struct_defaults.byte_map(stores)
+        # Copies from a global constant: each must fill one typed member of the global's type
+        # whole, piece by piece from the start of a KNOWN_GLOBALS entry.
+        copied: dict[int, str] = {}
+        for off, spec in members.items():
+            mine = sorted((k, v) for k, v in copies.items() if off <= k < off + (spec[3] if spec[0] != "bits" else spec[1]))
+            if not mine:
+                continue
+            src = mine[0][1][1] - (mine[0][0] - off)
+            known = KNOWN_GLOBALS.get(src)
+            if not (spec[0] == "plain" and known and known[0] == spec[1]
+                    and all(addr - src == k - off for k, (_, addr) in mine)
+                    and sorted(o for k, (sz, _) in mine for o in range(k, k + sz)) == list(range(off, off + spec[3]))
+                    and not any(off <= k < off + spec[3] for k in written)):
+                self._stat("struct defaults: a copy that is not a known global's")
+                return None
+            copied[off] = known[1]
+        if set(copies) - {k for off in copied for k in copies if off <= k < off + members[off][3]}:
+            self._stat("struct defaults: a copy outside the members")
+            return None
+        if copied:
+            self._stat("struct defaults: members copied from a global")
         # A call constructs a member out of line (FText's constructor): it must start a typed
         # non-scalar member, and no store may touch that member's bytes.
         for off in calls:
@@ -566,14 +608,16 @@ class Layouts:
                 self._stat("struct defaults: a call that is not a member's constructor")
                 return None
         if not written:
-            return {}
+            return dict(copied)
         lo = self.own_start(d)
         if any(off < lo for off in written):
             self._stat("struct defaults: stores into the base struct")
             return None
-        out, covered = {}, set()
+        out, covered = dict(copied), set()
         for off, spec in members.items():
-            if spec[0] in ("bytes", "engine"):
+            # An engine-declared scalar takes its default from Construct like a reflected one
+            # (MeshReconstructorBase.h: `bool bSendVertexColors = false;`).
+            if spec[0] == "bytes" or (spec[0] == "engine" and not self._scalar(spec[1])):
                 if any(off <= k < off + spec[3] for k in written):
                     return None
                 continue
@@ -684,7 +728,8 @@ class Layouts:
                 body.append(f"\t{spec[1]} {spec[2]}{init};  // +0x{off:X}, reflected property")
             elif spec[0] == "engine":
                 why = f"UE4.20 {spec[4]} declares it" if spec[4].endswith(".h") else spec[4]
-                body.append(f"\t{spec[1]} {spec[2]};  // +0x{off:X}, not reflected; {why}")
+                init = f" = {inits[off]}" if off in inits else ""
+                body.append(f"\t{spec[1]} {spec[2]}{init};  // +0x{off:X}, not reflected; {why}")
             else:
                 unit = "uint8" if spec[1] == 1 else "uint32"
                 bit = 0
@@ -710,6 +755,8 @@ class Layouts:
         elif (ctor := self.out_of_line_constructor(n, members, sup)) is not None:
             self._stat("struct defaults: out-of-line default constructors declared")
             body += ["", f"\t{n}();  // out of line: TCppStructOps<{n}>::Construct calls it (RVA 0x{ctor:08X})"]
+            # No body is compiled here: callers' relocations to it resolve through this record.
+            self.struct_ops_symbols[f"??0{n}@@QEAA@XZ"] = [f"0x{ctor:08X}", "struct-ops-construct"]
         text = head + "\n{\n" + "\n".join(body) + "\n};\n"
         if n in MATH_EXTRAS:
             text = ("#if !FNGC_CORE_MATH_EXTRAS   // MathDecls.h defines it in Core's math units\n"
