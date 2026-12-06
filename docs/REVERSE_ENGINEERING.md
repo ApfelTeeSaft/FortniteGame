@@ -2494,6 +2494,129 @@ map caches for. Modelling it means 4.19's retargeting code in `AnimSequence.cpp`
   no longer appears among the displacement-only near misses (`nearmiss.py --survey`).
   `FAnimInstanceProxy` has 13 exact and 1 relocation-equivalent.
 
+### Twenty-first batch: 4.19's `FGCObject` and the Vulkan RHI root (2026-12-06)
+
+**Choosing it.** After batch 20 the survey's largest groups were `APlayerController` (86 near
+misses, several offsets), `FD3D11DynamicRHI` (71) and `FVulkanDynamicRHI` (51). Ranking each
+class by how many of its displacement changes share one delta picked out the single-member
+cases: `FVulkanDynamicRHI` (-8 from `0x28`, 91 %), `FMediaPlayerFacade` (-0x18), `UAssetManager`
+(-8, 100 %), `FAsyncPackage`, `FAsyncLoadingThread` and `FRepLayout` (-8 from `0x18`–`0x20`),
+and `FViewport` (-8 from `0x68`).
+
+**Measuring it.**
+- **`UAssetManager` and `FStreamableManager`.** The reference's `UAssetManager` constructor
+  (`0x01E4B4C0`) stores the same maps up to `0x170`, calls an out-of-line `FStreamableManager`
+  constructor for the member at `0x178`, and then stores every later member 8 bytes before
+  ours: the manager is 8 bytes smaller. Its constructor (`0x0231C440`) begins with
+  `FGCObject`'s, inlined:
+  - it stores `FGCObject`'s vtable, skips the rest while `GIsRequestingExit` is set, and
+    otherwise calls `StaticInit` and `GGCObjectReferencer->AddObject(this)`;
+  - it stores no flag, and the manager's first map starts at `0x8`.
+
+  4.20's `FGCObject` has a `bool bReferenceAdded` after the vtable pointer (8 bytes with
+  padding), set after `AddObject`.
+- **The destructor.** The reference's inlined `~FGCObject` (for example at `0x00278D96` and
+  `0x002DD550`) tests `GGCObjectReferencer`, then `GIsRequestingExit`, and calls `RemoveObject`
+  only if the first is set and the second is not. 4.20 tests `bReferenceAdded` instead.
+- **Who else shifts.** Every class with an `FGCObject` base or member loses those 8 bytes. Among
+  the survey's single-delta classes, `FAsyncPackage` and `FRepLayout` derive from it (-8 from
+  `0x18` and `0x20`), and `FViewport` holds an `FHitProxyMap`, which does (-8 from `0x68`).
+- **`FVulkanDynamicRHI`.** Its destructor (`0x019A9530`) is ours apart from offsets: it frees
+  `InstanceExtensions`, `InstanceLayers`, `Devices` and `Viewports` at `0x20`, `0x30`, `0x40`
+  and `0x58`, releases `DrawingViewport` at `0x68` and deletes `LockBufferCS` at `0x90`, each 8
+  before ours. `PixelFormatBlockBytes` is still at `0x8`. The only member of ours before
+  `Instance` is 4.20's `uint32 TotalPresentCount` (8 bytes with padding). Its only writer is
+  `FVulkanViewport::Present`, and the reference's (`0x019C5F40`, found through its
+  "Swapchain present failed!" string) ends with the viewport's own `++PresentCount` at `+0xC0`
+  and nothing else; no code in the module increments a dword of the RHI.
+
+**Modelled** (ENGINE_DIFFERENCES #43 and #44), through `layout.py`:
+- `FGCObject` without `bReferenceAdded`; the destructor tests `!GIsRequestingExit`. The
+  constructor's `GIsRequestingExit` test is 4.20's already.
+- `FVulkanDynamicRHI` without `TotalPresentCount`, and `FVulkanViewport::Present` without its
+  increment.
+
+**Measured, not modelled: the Vulkan RHI's tail.** After the change our class is `0xB8` bytes;
+`FVulkanDynamicRHIModule::CreateRHI` (`0x019A0480`) allocates `0xC0`. Before it, the two sizes
+agreed only because the misplaced counter made up for a difference after `0x78`:
+- `Init` (`0x019C2010`) stores only the two pipeline-cache commands, at `0x70` and `0x78`. The
+  image has no `Vulkan.SaveValidationCache`, `VK_EXT_validation_cache` or debug-utils strings.
+- The constructor (`0x019A3780`) zeroes a byte at `0x80` and a qword at `0x88`, where ours
+  zeroes the validation-cache command (a qword) and `bSupportsDebugUtilsExt` (a byte).
+  `SetupDebugLayerCallback` (`0x019D3A20`) tests the byte and creates the
+  `vkCreateDebugReportCallbackEXT` callback into the qword, and `Shutdown` (`0x019D59C0`,
+  vtable slot 3) destroys it with `vkDestroyDebugReportCallbackEXT`. These are 4.20's
+  `bSupportsDebugCallbackExt` and `MsgCallback`, which 4.20 compiles only under
+  `VULKAN_HAS_DEBUGGING_ENABLED`: this shipping build has them.
+- After `LockBufferCS` (`0x90`) the constructor zeroes a dword at `0xB8`. No other code of the
+  module accesses it, so it is not identified.
+
+Modelling the tail means compiling 4.19's debug-report path in shipping and naming that
+dword, so it is left for its own batch.
+
+**Measured, not modelled: the 4.19 RHI command context.** `FD3D11DynamicRHI` is allocated with
+`0x17CB8` bytes (ours `0x17E38`). Its constructor (`0x015F7A80`) and vtables show 4.19's
+`IRHICommandContext`, which touches every RHI, the command list and its renderer callers:
+- the same two vtable pointers at `0x18` and `0x20`, but no `FRHIRenderPassInfo RenderPassInfo`
+  (`0x160` bytes): the lock map starts at `0x28`;
+- the command context vtable has 92 slots (ours 89):
+  - slots 27 and 28 are two no-argument functions, `RHIBeginOcclusionQueryBatch` and
+    `RHIEndOcclusionQueryBatch` by 4.20's leftovers (empty in D3D11). There is no
+    `RHIDiscardRenderTargets`; the RHI's command executors call slot 29 for
+    `BeginDrawingViewport` and slot 84 for `UpdateTextureReference` (ours 28 and 83);
+  - the last seven are 4.19's render pass objects, none overridden by D3D11: a fallback render
+    pass (`0x118` bytes, ended at `0x110`), a parallel pass (ended at `0x120`), a sub-pass
+    (`0x28` bytes) and `RHICopyTexture`, which calls `RHICopyToResolveTarget` with
+    `bKeepOriginalSurface` true;
+- the deprecated context has four slots: no `RHIEnableDepthBoundsTest(bool)`;
+- D3D11 itself has no Aftermath context handle (the image has no Aftermath strings), no
+  depth-bounds fields in its state cache (16 bytes) and no occlusion batch counters, and
+  initializes `PSOPrimitiveType` to `0x25` (ours `0x26`, `PT_Num`), one primitive type fewer:
+  most likely `PT_RectList`.
+
+Together these explain the difference of `0x180`. Modelling them needs 4.19's render pass types
+and the context's signatures across D3D11, D3D12, OpenGL, Vulkan and the null RHI, so it is left
+for its own batch.
+
+**Measured, not modelled: the media player.** `UMediaPlayer`'s constructor (`0x025D4AE0`)
+allocates a `0x160`-byte `FMediaPlayerFacade` (ours `0x180`) and wraps it with `MakeShareable`,
+where ours uses `MakeShared`; it inlines `FTimespan::FromMilliseconds`, which ours calls. The
+facade's members are 8 bytes earlier from `0x28`, 16 from `LastRate` and 24 from `Player`, so
+its 4.19 constructor and member list are needed, not a layout patch alone.
+
+**Results.**
+- 59,475 exact (59,255 before), 220 more and none lost. 185 of them were not placed before and
+  35 were relocation-equivalent.
+- **The 220:**
+  - Engine 137: `FSceneViewport` 39, `UAssetManager` 21, `FRepLayout` 19, free functions 9,
+    `FViewport` 8, `UKismetSystemLibrary` 5, `FForceFeedbackManager`, `FStringTableEngineBridge`
+    and `FStreamableManager` 4 each, 12 in the replication and asset-loading helpers, and 12 in
+    11 other classes (among them `FPreviewScene` 2, `UGameViewportClient`, `FDummyViewport`,
+    `FScreenshotRequest`, `UWorld` and `UTextRenderComponent`).
+  - UMG 30: `SListView<UObject*>` 12, `UWidgetBlueprintLibrary` 4, `SObjectWidget`,
+    `SComboBox<UObject*>`, `UViewport` and `FUMGDragDropOp` 2 each, and six others.
+  - CoreUObject 19: `FAsyncPackage` 6, `FAsyncLoadingThread` 4, free functions 4, and the
+    loader's event graph and localization cache.
+  - MovieSceneCapture 10 (`FMovieSceneCaptureModule` 5, `FActiveMovieSceneCaptures` 2), VulkanRHI
+    9 (all `FVulkanDynamicRHI`), SlateCore 7, GameplayTags 3, NavigationSystem 2, and Slate,
+    AssetRegistry and SlateRHIRenderer 1 each.
+- 101 more functions are placed as relocation-equivalent: Engine 55, CoreUObject 30, SlateCore 6,
+  VulkanRHI 5, MovieSceneCapture and UMG 2 each, and AnimGraphRuntime 1.
+- Three relocation-equivalent placements are gone, none of them exact:
+  - `FVulkanDynamicRHIModule::CreateRHI`: the allocation size (above).
+  - `FActiveMovieSceneCaptures::Add` at `0x008D1160`: a look-alike from another module, whose
+    array is at `0x18`. The class's own functions are at `0x01D5xxxx`, and its constructor,
+    destructor, `Get` and `AddReferencedObjects` now match with the array at `0x10`.
+  - `SInvalidationPanel::CreateCacheNode` (`0x015665D0`): at HEAD the flag put `ILayoutCache` at
+    `0x520` while a later member's 16-byte alignment kept `NodePool` at `0x648`. Without the flag
+    the base moves to `0x518` and `NodePool` stays, so from the base our members are 8 bytes
+    later than the reference's. The panel's own 4.19 layout is not measured.
+- `map.py` places 32,861 engine functions (32,578 before).
+- Placed functions by class: `FSceneViewport` 43 exact and 2 relocation-equivalent,
+  `UAssetManager` 37 and 16, `FRepLayout` 22 and 19, `FViewport` 13 and 8, `FVulkanDynamicRHI`
+  11 and 17, `FAsyncLoadingThread` 7 and 9, `FAsyncPackage` 6 and 11, `FStreamableManager` 4
+  and 9.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

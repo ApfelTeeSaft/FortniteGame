@@ -160,6 +160,17 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         1386: ("415ec74840c2", "#define DECLARE_FSTRUCTUREDARCHIVE_SERIALIZER( TClass, API ) "
                                "API void Serialize(FStructuredArchive::FRecord Record);"),
     },
+    # FGCObject is its vtable pointer only, without 4.20's bReferenceAdded. The reference's
+    # FStreamableManager constructor (0x0231C440) inlines FGCObject's: it skips the referencer
+    # while GIsRequestingExit is set, calls AddObject otherwise, and stores no flag; its first
+    # map starts at 0x8 (UAssetManager's constructor, 0x01E4B4C0, places every member after
+    # the manager 8 bytes before ours). The inlined destructors (0x00278D96, 0x002DD550) remove
+    # the object when GGCObjectReferencer is set and GIsRequestingExit is not.
+    "Runtime/CoreUObject/Public/UObject/GCObject.h": {
+        83: ("6512cd47c41c", ""),                                  # bool bReferenceAdded
+        94: ("fe45eee42add", ""),                                  # bReferenceAdded = true
+        145: ("a50ed2122f51", "\t\tif (GGCObjectReferencer && !GIsRequestingExit)"),
+    },
     # IAssetRegistry has no such overload either: in the reference's IAssetRegistry vtable of
     # UAssetRegistryImpl, Tick is followed by one Serialize adjustor thunk, then
     # GetAllocatedSize; ours has a thunk for each overload. (A pure virtual cannot be made
@@ -607,6 +618,15 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         65: ("229ba4e30a18", NONVIRTUAL),
         222: ("07ebfc4a9478", NONVIRTUAL),
         338: ("7ee9f3cad4a7", NONVIRTUAL),
+        # No TotalPresentCount: the reference's destructor (0x019A9530) frees InstanceExtensions,
+        # InstanceLayers, Devices and Viewports at 0x20/0x30/0x40/0x58, DrawingViewport at 0x68 and
+        # LockBufferCS at 0x90, each 8 before ours, with PixelFormatBlockBytes still at 0x8.
+        341: ("236fd3af2a90", ""),                                 # TotalPresentCount
+    },
+    # The reference's Present (0x019C5F40) ends with the viewport's own ++PresentCount (+0xC0);
+    # no code in the module increments a dword of the RHI.
+    "Runtime/VulkanRHI/Private/VulkanViewport.cpp": {
+        706: ("142f6b07b9cb", ""),                                 # ++TotalPresentCount in Present
     },
     "Runtime/NullDrv/Public/NullRHI.h": {
         199: ("0ad8584e0d8a", NONVIRTUAL),
