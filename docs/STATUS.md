@@ -9,11 +9,11 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
 | Decrypted reference | Owner-supplied PE dump, SHA-256 `c81fe58a…2f97370`, local only. After un-rebasing all 788,029 DIR64 sites it is byte-identical to the original over 23.5 MB of linker-produced plaintext. Prologues verify for 157,439 of 157,632 primary functions with unwind codes (99.88 %). See `analysis/decrypted-reference.json` |
 | Compiler evidence | Rich header: Utc1900 C/C++ build 24215, Linker 14.00.24215, no LTCG product ids. The local v140 `cl.exe` is 19.00.24215.1 and its objects carry `@comp.id` prodid 261, build 24215 |
 | VS2019 solution | `FortniteGameCode.sln` `ClientShipping\|x64` (toolset v140) builds with 0 errors and 0 warnings |
-| Exact functions | **60,309 / 157,719** primary `.pdata` functions (38.24 %, 8,439,404 bytes):
+| Exact functions | **60,523 / 157,719** primary `.pdata` functions (38.37 %, 8,496,466 bytes):
 - 2 matching on-disk plaintext (SEH filter funclets);
 - 190 hand-reconstructed functions matching the decrypted image;
 - 53 generated GameplayAbilities attribute getters (`tools/codegen/attribute_getters.py`);
-- 22,952 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
+- 23,166 engine functions compiled from the local UE4.20 tree (`tools/engine/`;
   `docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction", "Engine line numbers" and
   "Engine class layouts");
 - 37,093 generated UHT functions:
@@ -29,15 +29,15 @@ the reference build now supplies plaintext function bodies. Stages 2–4 have no
 
 Generated code is compiled in 224 unity units in the reference's recovered source order (`docs/REVERSE_ENGINEERING.md`, "Module layout model"). Every relocation is resolved from independent or leave-one-out evidence. Also exact, outside the denominator: 1,216 `StaticClass` thunks, 3,174 `AutoInitialize` initializers, 212 leaf exec thunks, 254 native accessors, 200 vector-constant initializers, a leaf helper (`FFortMultiSizeBrush`'s constructor), `FCommandLine::IsInitialized`, 50 hand-written leaves without `.pdata` (Kismet math, Core date, colour and string helpers, `FmodReportError`) and 41 dynamic initializers of the Kismet and UnrealMath units |
 | Engine and game | By module (`python tools/analysis/module_split.py`, `analysis/module-split.json`):
-- engine (modules of the local UE4.20 tree, engine plugins included): **40,389 exact of 87,412** (46.21 %);
-- game (`FortniteGame`, `FortniteUI` and the game's own plugins): 19,918 of 51,885 (38.39 %);
+- engine (modules of the local UE4.20 tree, engine plugins included): **40,603 exact of 87,414** (46.45 %);
+- game (`FortniteGame`, `FortniteUI` and the game's own plugins): 19,918 of 51,883 (38.39 %);
 - prebuilt third-party libraries (PhysX, ICU, FreeType, libcurl, OpenSSL, WebRTC, OpenEXR, ...): 0 of 13,622;
 - unwind funclets and exit-time destructors: 2 of 4,800.
 
 1,221 unplaced functions lie between anchors of different groups (682 classed engine, 539 game) |
-| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 71,839 reconstructed and compiled; 60,309 exact; 11,530 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
-| Relocation-equivalent | 11,240 in the denominator, mostly:
-- 10,551 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
+| Pipeline stages | Tracked apart (`python tools/progress/generate.py`, `pipeline`): 157,719 identified; 72,058 reconstructed and compiled; 60,523 exact; 11,535 needing investigation, queued by cause in `analysis/match-queue.json` (`tools/matching/match_queue.py`). `tools/matching/regressions.py` reports exact matches lost against `HEAD` |
+| Relocation-equivalent | 11,245 in the denominator, mostly:
+- 10,556 engine functions (`tools/engine/`): each still has a field no independent evidence resolves;
 - 487 `GetPrivateStaticClass` bodies, 453 of them waiting only on `InternalConstructor<C>`;
 - 25 registrars and `StaticStruct`s waiting on string-literal copies;
 - statics next to items not modelled yet.
@@ -79,7 +79,7 @@ Work follows `CLAUDE.md`'s adaptive workflow:
 - `tools/matching/regressions.py` gates each commit.
 
 Largest queue groups (2026-11-24):
-- Engine (bulk, `tools/engine/`): 10,551 relocation-equivalent engine functions; 32,701 compiled
+- Engine (bulk, `tools/engine/`): 10,556 relocation-equivalent engine functions; 32,701 compiled
   functions match several reference functions and 93,543 none (per-module symbol counts). Systematic
   fixes next (`docs/REVERSE_ENGINEERING.md`, "Bulk engine reconstruction"): the internal fork's
   remaining class layouts. Modelled ("Engine class layouts"): the vtables of `UObject`,
@@ -101,7 +101,11 @@ Largest queue groups (2026-11-24):
   (no stored init options, a second view uniform buffer), `FPostProcessSettings` and
   `FCameraLensSettings` without diaphragm DOF, and `UCineCameraComponent`'s editor-only focus
   plane; `FFontOutlineSettings`' 4.19 member order, `FSlateBrush` without 4.20's cached resource
-  handle and `UGameViewportClient`'s 4.19 title safe zone; seven post-process pass inputs; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
+  handle and `UGameViewportClient`'s 4.19 title safe zone; the gameplay framework's 4.19
+  vtables (`APlayerController` without `SetDisableHaptics`, `AGameModeBase` without the seamless
+  travel class getter, `APlayerCameraManager` without photography post-processing, non-virtual
+  K2 floor and anim-instance-class functions, no `UpdateVisualizeLODString`) and
+  `ULocalPlayer`'s shared-pointer net id; seven post-process pass inputs; the per-platform uniform buffer cache of `FShaderType` and `FVertexFactoryType`,
   28 shader platforms (no Lumin), and native delegates' inline storage (a target setting).
   Measured but not modelled: `UMaterialInterface`'s vtable,
   `UPrimitiveComponent`'s streaming flags (one bit fewer), `UPhysicsSettings` (4.19's
@@ -116,8 +120,12 @@ Largest queue groups (2026-11-24):
   unidentified dword at `0xB8`), `FSceneView` and `FMinimalViewInfo` without 4.20's `StereoIPD`,
   `FOV` and `DesiredFOV` (FOV view-distance scaling and stereo capture), `FViewInfo` (`0x26E0`
   bytes, ours `0x2700`), `UPathFollowingComponent`'s members (0xE0 later),
-  `FConsoleVariable*` data, `FText` histories, `IFileManager`'s vtable and Slate's `FArguments`
-  (`python tools/engine/nearmiss.py --survey` ranks them). Eight functions are
+  `FConsoleVariable*` data, `FText` histories, `IFileManager`'s vtable and Slate's `FArguments`,
+  the vtables of `UNetDriver`, `USoundWave`, `UMaterialExpression`, `UNavArea`,
+  `UOnlineEngineInterface`, `UWidgetAnimation`, `UMovieSceneSection` and the instanced static mesh
+  components, `UMaterialInstance`'s getter order and `FAudioDevice`'s members
+  (`python tools/engine/nearmiss.py --survey` ranks them; `python tools/engine/vtable_shifts.py`
+  lists the shifted vtables). Eight functions are
   relocation-equivalent or unplaced that were exact before the class layouts. Three are
   `FExternalTextureRegistry::Get`, `TShadowDepthVS<2,0,1,0>::ShouldCompilePermutation` and
   `FVoiceModule`'s registrant: declaring the cache's 28-entry array reorders their units' data
@@ -163,7 +171,12 @@ Largest queue groups (2026-11-24):
   sizes. All but `SRetainerWidget`'s controller are now exact at other addresses; no body of
   the reference deletes our new `SRetainerWidget` size.
 
-  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" to "Twenty-third batch". Identical-COMDAT
+  With the gameplay framework's vtables 3 more, all relocation-equivalent with matching bytes:
+  `IStreamingManager::Tick`, `UGameplayStatics::GetKeyValue` and
+  `UGameViewportClient::HandleSetResCommand`. The rebuilt units order their data differently,
+  and neither neighbour of the field predicts the reference's address.
+
+  See `docs/REVERSE_ENGINEERING.md`, "Sixth batch" to "Twenty-fourth batch". Identical-COMDAT
   folding and discarded COMDAT copies are not in the layout model (a first-definer rule was tried; it cost
   more than it gave). Then the build root
   `D:\Build\++FN25\Sync\` for `__FILE__` literals (with a fix for what it does to data layout
@@ -201,6 +214,20 @@ Largest queue groups (2026-11-24):
   are single objects whose data comes in batches; that is not modelled.
 
 Done (2026-12-07):
+- 4.19's gameplay framework vtables and the local player's cached id (`tools/engine/layout.py`;
+  ENGINE_DIFFERENCES #51–#56):
+  - `APlayerController` without `SetDisableHaptics`;
+  - `AGameModeBase` without `GetPlayerControllerClassToSpawnForSeamlessTravel`;
+  - `APlayerCameraManager` without `UpdatePhotographyPostProcessing`;
+  - non-virtual `K2_FindFloor`, `K2_ComputeFloorDist` and `K2_SetAnimInstanceClass`;
+  - no `UpdateVisualizeLODString`;
+  - `ULocalPlayer::CachedUniqueNetId` as a shared pointer.
+
+  `tools/engine/vtable_shifts.py` (new) finds where our vtables' slots stop lining up with the
+  reference's. 34,006 engine functions placed (33,787 before), 217 more exact (Engine 198, UMG
+  16) and 3 lost to data layout. An `APawn` input-order patch was based on misnamed manifest
+  entries; the regression check caught it and it was removed (REVERSE_ENGINEERING,
+  "Twenty-fourth batch").
 - 4.19's Slate brush and font outline, and the viewport client's title safe zone
   (`tools/engine/layout.py`; ENGINE_DIFFERENCES #48–#50). `FSlateBrush` has no cached
   `FSlateResourceHandle` (`0x78` bytes; 4.20's is `0x88`), `FFontOutlineSettings` keeps

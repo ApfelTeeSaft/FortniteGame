@@ -2788,6 +2788,146 @@ parameter at `0x708`: the reference's widget is about `0x50` larger.
   at `0x00B18430`.
 - `map.py` places 33,787 engine functions (33,060 before).
 
+### Twenty-fourth batch: 4.19's gameplay framework vtables and the local player's cached id (2026-12-07)
+
+**Choosing it.** After batch 23, the survey's largest group by distinct reference functions was
+still `APlayerController`: 84 near misses with 82 different reference functions. 60 of them
+differ in virtual calls, and in 54 the calls are the only difference: most often `-8` from slot
+`0xB18`. Grouping the survey's call changes by class gave the same pattern elsewhere, for example
+`AGameModeBase` (-8), `UCharacterMovementComponent` (-0x10) and `USkeletalMeshComponent` (-8 and
+-0x10). A virtual call that is 8 bytes lower means the reference's vtable lacks one virtual that
+4.20 declares before that slot.
+
+**Finding the slots.** `tools/engine/vtable_shifts.py` (new) compares, slot by slot, the primary
+vtable of each reflected class that our engine objects define with the reference's
+(`analysis/vtables.json`). A slot whose function is placed gives the reference address it should
+hold. If that address is the reference's slot k-1 rather than k, the class has one virtual fewer
+before it. With the batch-23 survey's best matches added for unplaced slots (`--nearmiss`), 1,452
+classes were compared and 55 had shifted slots. The run of equal slots before each change brackets
+the missing virtual. The reference functions in the bracket (placed names, folded trivial bodies,
+the image's name order) then identify it.
+
+**Measuring it** (ENGINE_DIFFERENCES #51–#56):
+- **`APlayerController`.** In the vtable at `0x0382F458`, our slot 355 (`SafeRetryClientRestart`,
+  `0x0221F9A0`) is slot 354, and every later slot is one lower. Between them, 4.20 declares
+  `SetDisableHaptics`, a UFunction. The image holds no `SetDisableHaptics` string, but it does
+  hold `input.DisableHaptics`. `SetHapticsByValue` (`0x022228A0`) returns when that variable is
+  above 0 and reads no `bDisableHaptics`.
+- **`AGameModeBase`.** In the vtable at `0x037ABCA8`, our `Logout` (slot 228, `0x02001950`) is
+  slot 227.
+  - `PreLogin(FUniqueNetIdRepl)` (`0x02005B00`, slot 223) calls the deprecated
+    `TSharedPtr` overload at `+0x6F0`, slot 222. That overload is empty and folded
+    (`0x0126F320`), so the missing slot lies before 222.
+  - Slots 217–219 hold, in the image's name order, `SwapPlayerControllers`,
+    `HandleSeamlessTravelPlayer` and `PostSeamlessTravel`. 4.20's
+    `GetPlayerControllerClassToSpawnForSeamlessTravel` is not among them.
+  - Both `HandleSeamlessTravelPlayer`s pass the old controller's class (`[PC+0x10]`) to
+    `SpawnPlayerControllerCommon` (`+0x7C8`): `AGameModeBase`'s (`0x01FFCE20`) and `AGameMode`'s
+    (`0x01FFCA70`). `AGameMode`'s first compares that class with `PlayerControllerClass`
+    (`+0x338`) through `TSubclassOf`'s `IsChildOf` test.
+- **`APlayerCameraManager`.** In the vtable at `0x0382ECC0`, slot 217 holds a folded
+  `return true` (`AllowPhotographyMode`), and our `ApplyAudioFade` (slot 219, `0x022047E0`) is
+  slot 218. 4.20's `UpdatePhotographyPostProcessing` is the missing virtual.
+  `FCameraPhotographyManager::Get` (`0x01E9E3E0`) is the only reader of the manager's singleton
+  apart from `Destroy`. Only `UpdatePhotographyCamera` and the photography support test
+  (`0x01EA5AA0`) call it, so `ULocalPlayer::CalcSceneView` does no photography post-processing.
+- **`UCharacterMovementComponent`.** In the vtable at `0x0375F5B0`, `ComputeFloorDist` is
+  slot 262 (ours 263) and `FloorSweepTest` is slot 263 (ours 265). `K2_FindFloor` and
+  `K2_ComputeFloorDist` are therefore not virtual. `execK2_FindFloor` (`0x023F2DD0`) calls
+  `0x01EE8370` directly.
+- **The skinned and skeletal mesh components.** In `USkeletalMeshComponent`'s vtable at
+  `0x037723B8`, `FinalizeBoneTransform` is slot 276 (ours 277): there is no
+  `UpdateVisualizeLODString`, whose only caller is non-shipping. Our
+  `SkelMeshCompOnParticleSystemFinished` (slot 292) is slot 290: `K2_SetAnimInstanceClass` is
+  not virtual either. The image names the UFunction `SetAnimInstanceClass`, 4.19's name, and holds
+  no `K2_SetAnimInstanceClass`.
+- **`ULocalPlayer`.** Its records put `ViewportClient` at `0x58` (ours `0x70`) and `ControllerId`
+  at `0xF0` (ours `0x108`). `GetPreferredUniqueNetId` (`0x020A5250`):
+  - copies a non-thread-safe shared pointer from `0x48`/`0x50`;
+  - tests it and `FUniqueNetId::IsValid`;
+  - returns 16 bytes.
+
+  The cached id is 4.19's `TSharedPtr<const FUniqueNetId>` (`0x10` bytes), not 4.20's
+  `FUniqueNetIdRepl` (`0x28` bytes). This accounts for 16 of `APlayerController`'s near misses
+  (`ViewportClient`, `0x70` → `0x58`).
+
+**Modelled**, through `layout.py`:
+- `SetDisableHaptics` is non-virtual: the generated header's exec thunk names it, but nothing
+  references the thunk once its natives entry is blanked. Its records, its definition,
+  `bDisableHaptics` and the member's two tests are removed.
+- `GetPlayerControllerClassToSpawnForSeamlessTravel` and its definition are removed, and both
+  `HandleSeamlessTravelPlayer`s spawn the old controller's class.
+- `UpdatePhotographyPostProcessing` and its call in `CalcSceneView` are removed.
+- `K2_FindFloor`, `K2_ComputeFloorDist` and `K2_SetAnimInstanceClass` are non-virtual.
+- Both `UpdateVisualizeLODString`s are removed.
+- `CachedUniqueNetId` is a shared pointer. The getters keep 4.20's `FUniqueNetIdRepl` return
+  types; the reference's return the shared pointer, which is measured but not modelled.
+
+**A wrong `APawn` order, found by the regression check.** The first cycle also declared
+`AddControllerRollInput` before `AddControllerPitchInput` and `AddControllerYawInput`. The
+committed manifests had named the reference's `0x021B79F0` `Pitch` and `0x021B7990` `Yaw`, and
+the survey matched our `Roll` to `0x021B7930`. Together they put `Roll` at slot 222. The cycle
+lost `ADefaultPawn::LookUpAtRate` (`0x01FB69E0`) and `TurnAtRate` (`0x01FC0650`). Those call
+`Pitch` at `+0x6F0` and `Yaw` at `+0x6F8` (slots 222 and 223), where ours now called `+0x6F8`
+and `+0x700`. The three input bodies differ only in which `APlayerController` virtual they call
+(`AddPitchInput`, `AddYawInput`, `AddRollInput`). While our controller's vtable had the extra
+`SetDisableHaptics`, each body matched the reference body that calls the next slot. So the old
+names were rotated: our `Pitch` was placed at the reference's `Yaw` and our `Yaw` at its `Roll`.
+With the controller modelled, the compare placed them at `Pitch` `0x021B7930`, `Yaw`
+`0x021B79F0` and `Roll` `0x021B7990`: slots 222–224, 4.20's order. The patch was removed and
+the cycle run again. `vtable_shifts.py` now warns about such bodies.
+
+**Measured, not modelled.** The same survey and `vtable_shifts.py` also measured:
+- `UNetDriver`'s vtable: one slot fewer after `InitConnectionClass` and three after
+  `ReplicateVoicePacket`;
+- `USoundWave` without `OnBeginGenerate` and `OnEndGenerate` (2 slots);
+- `UMaterialExpression` (1 slot fewer), `UNavArea` (3), `UOnlineEngineInterface` (2),
+  `UWidgetAnimation` (1), `UAsyncActionLoadPrimaryAsset*` (2), the instanced and hierarchical
+  instanced static mesh components (1), and `UMovieSceneSection` (3 more);
+- `UMaterialInstance`'s parameter getters in another order;
+- `ACharacter` with two more virtuals at its end (no shift);
+- `FAudioDevice`'s members. From `0x20`, most of ours are 8 bytes lower in the reference, and
+  several move further (55 near misses);
+- `ULocalPlayer`'s net id getters returning the shared pointer (above).
+
+**Results.**
+- 60,523 exact (60,309 before): 217 more and 3 lost. 174 of the 217 were not placed before; 43
+  were relocation-equivalent.
+- **The 217:**
+  - Engine 198: `APlayerController` 64, `ACharacter` 26, `UCharacterMovementComponent` 17,
+    `AGameMode` 13, `AGameModeBase` 10, `USkeletalMeshComponent` 8, `ULocalPlayer` 7, `UEngine`,
+    `USkinnedMeshComponent` and `UKismetSystemLibrary` 6 each, `ADebugCameraController` 5, and
+    30 in other classes;
+  - UMG 16: `UWidgetBlueprintLibrary` and `UWidget` 6 each, `UUserWidget` and
+    `UWidgetLayoutLibrary` 2 each;
+  - AIModule, Slate and LevelSequence 1 each.
+- **The 3 lost** are now relocation-equivalent. Their bytes still match, but one data field
+  each no longer resolves: the rebuilt units order their data differently, and the
+  section-relative log finds neither neighbour predicting the reference's address.
+  - `IStreamingManager::Tick` (`0x01F76600`) reads `bPendingRemoveViews`. The reference keeps
+    it at `0x0488E8F4`, between `GLevelStreamingMaxLevelRequestsAtOnceWhileInMatch`
+    (`0x0488E8F0`) and `FTextRenderComponentMIDCache::InstancePtr` (`0x0488E8F8`). The rebuilt
+    unit puts `GAsyncLoadingUseFullTimeLimit` (the reference's `0x0488E900`) first and
+    `bPendingRemoveViews` after `InstancePtr`.
+  - `UGameplayStatics::GetKeyValue` (`0x01FF7700`) and
+    `UGameViewportClient::HandleSetResCommand` (`0x01FFD060`) each use a short string literal
+    with several copies in the image. Both are in the unit that also holds `GameMode.cpp` and
+    `GameModeBase.cpp`, and their literals' neighbours now predict other copies.
+- 45 more functions are placed as relocation-equivalent: Engine 44 (`APlayerController` 15,
+  `UCharacterMovementComponent` 6, `AGameModeBase` 4, `AGameMode` and `ULocalPlayer` 3 each,
+  and 13 in other classes) and UMG 1. None was lost.
+- `map.py` places 34,006 engine functions (33,787 before).
+- `vtable_shifts.py` on the compared manifests: of 1,438 classes, 22 still have shifted slots,
+  none of them modelled. They are:
+  - `ARecastNavMesh`, `UCheatManager` and `UNavFilter_AIControllerDefault`;
+  - the three instanced static mesh components;
+  - `UMaterialInterface`, `UMaterial`, `UMaterialInstance`, `UMaterialInstanceConstant`,
+    `UMaterialInstanceDynamic` and `ULandscapeMaterialInstanceConstant`;
+  - eight `UMaterialExpression` classes;
+  - `UOnlineEngineInterface` and `UWidgetAnimation`.
+- The engine share (`module_split.py`): 40,603 of 87,414 functions (46.45 %), 40,389 of 87,412
+  before.
+
 ## Engine and game shares (`tools/analysis/module_split.py`, 2026-12-07)
 
 The progress denominator mixes engine code, game code and prebuilt libraries. `module_split.py`
@@ -2837,19 +2977,20 @@ SubtitlesWidgets, TencentTSS, UACCommon and Vivox.
   identical to a library's) still place a few anchors among the libraries; without the density
   rule the libraries would start at `0x029885C0`.
 
-**Results** (after the twenty-third batch):
+**Results** (after the twenty-fourth batch):
 
 | Group | Functions | Exact | % | Relocation-equivalent | Partial | Not placed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| engine | 87,412 | 40,389 | 46.21 | 10,936 | 289 | 35,798 |
-| game | 51,885 | 19,918 | 38.39 | 304 | 1 | 31,662 |
+| engine | 87,414 | 40,603 | 46.45 | 10,941 | 289 | 35,581 |
+| game | 51,883 | 19,918 | 38.39 | 304 | 1 | 31,660 |
 | third-party | 13,622 | 0 | 0.00 | 0 | 0 | 13,622 |
 | eh-tail | 4,800 | 2 | 0.04 | 0 | 0 | 4,798 |
-| all | 157,719 | 60,309 | 38.24 | 11,240 | 290 | 85,880 |
+| all | 157,719 | 60,523 | 38.37 | 11,245 | 290 | 85,661 |
 
 1,221 functions lie between anchors of different groups: 682 were classed engine and 539 game.
-The engine share is the one to quote for engine code that is not part of the game: 40,389 of
-87,412 functions (46.21 %). Before the twenty-third batch it was 39,715 of 87,450 (45.41 %).
+The engine share is the one to quote for engine code that is not part of the game: 40,603 of
+87,414 functions (46.45 %). After the twenty-third batch it was 40,389 of 87,412 (46.21 %), and
+before it 39,715 of 87,450 (45.41 %).
 
 **Limits.**
 - The split is by region, not by symbol: an engine inline or template copy that `map.py` has not

@@ -1085,6 +1085,12 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     # ActiveForceFeedbackEffects loop, and the records of every later member are 0x30 higher than
     # 4.20's less the controller's 0x78 (NetPlayerIndex 0x4EC, ours 0x534). Controller.h's two
     # lines are in its entry above, with ENGINE_DIFFERENCES #16.
+    # APlayerController has no SetDisableHaptics and no bDisableHaptics (ENGINE_DIFFERENCES #51):
+    # in the vtable at 0x0382F458 our slot 355 (SafeRetryClientRestart, 0x0221F9A0) is slot 354
+    # and every later slot one lower, the image holds no "SetDisableHaptics" (UHT's name), and
+    # SetHapticsByValue (0x022228A0) returns on input.DisableHaptics alone. The declaration stays,
+    # non-virtual, for the generated header's exec thunk, which nothing references once the
+    # natives entry is gone.
     "Runtime/Engine/Private/Controller.cpp": {
         311: ("18b80a948646", Blank(314)),                             # OnNewPawn.Broadcast
     },
@@ -1092,10 +1098,22 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         369: ("d7fce565491d", ""),                                     # DynamicForceFeedbacks
         372: ("4974b1ae3a2e", "\tTMap<int32, FDynamicForceFeedbackDetails*> LatentDynamicForceFeedbacks;"),
         1085: ("2cbb9c54d680", ""),                                    # the handle-based PlayDynamicForceFeedback
+        1121: ("95479a4c0b5d", NONVIRTUAL),                            # SetDisableHaptics
+        1898: ("324b4fa9a26f", ""),                                    # bDisableHaptics
     },
     "Runtime/Engine/Private/PlayerController.cpp": {
+        121: ("93c9b9529d63", ""),                                     # bDisableHaptics = false
         3862: ("ee1daaececa8", Blank(3918)),
+        3949: ("f85ffa9a1213", Blank(3959)),                           # SetDisableHaptics
+        3965: ("fee2aabbc5ec", "\tbool bAreHapticsDisabled = (CVarDisableHaptics.GetValueOnGameThread() > 0);"),
         4061: ("e99d1c2c2aa7", Blank(4067)),                           # the handle-based actions' update
+        4140: ("968ba43232e8", "\t\t\t\tconst bool bAreHapticsDisabled = (CVarDisableHaptics.GetValueOnGameThread() > 0);"),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/PlayerController.gen.cpp": {
+        174: ("8148a1274d1f", ""),                                     # SetDisableHaptics' record
+        1121: ("2f3dc01b26b6", ""),                                    # natives
+        5441: ("ec41d98f4321", Blank(5479)),
+        6356: ("e72e25aabccd", ""),                                    # function links
     },
     # Skinned and skeletal mesh components are 4.19's. USkinnedMeshComponent has no socket
     # overrides: its records agree to MasterPoseComponent (0x690), and from PhysicsAssetOverride
@@ -1106,8 +1124,14 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     # five cloth bools after ClothBlendWeight (none is reflected; BodySetup follows ClothBlendWeight
     # at 0x910, ours 0x980), nor ClothCollisionSources (ParallelClothTask follows ClothingInteractor
     # at 0xAA8, ours 0xB28), and UpdateClothTransformImp (0x0228FB50) copies no collision sources.
+    # Their vtables (ENGINE_DIFFERENCES #56) have no UpdateVisualizeLODString (USkeletalMeshComponent's
+    # at 0x037723B8: our FinalizeBoneTransform, slot 277, is slot 276; its only caller is
+    # non-shipping) and no virtual K2_SetAnimInstanceClass (our SkelMeshCompOnParticleSystemFinished,
+    # slot 292, is slot 290). The image names the UFunction SetAnimInstanceClass, 4.19's; the
+    # 4.20 name of the generated code stays.
     "Runtime/Engine/Classes/Components/SkinnedMeshComponent.h": {
         255: ("777c9c99c5d3", ""),                                     # SocketOverrideLookup
+        816: ("daf83d7428ad", ""),                                     # UpdateVisualizeLODString
         961: ("ea167b23dc2a", ""),                                     # the override API
         962: ("6a383961b4fb", ""),
         963: ("46fbfc8fd689", ""),
@@ -1128,7 +1152,9 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     },
     "Runtime/Engine/Classes/Components/SkeletalMeshComponent.h": {
         559: ("5fd61f671e41", Blank(590)),                             # the stiffness floats and cloth bools
+        656: ("22ae0884ac2e", NONVIRTUAL),                             # K2_SetAnimInstanceClass
         1127: ("6e04b929d09d", ""),                                    # ClothCollisionSources
+        1453: ("e1b79eef4c26", ""),                                    # UpdateVisualizeLODString
         1769: ("178364a7a945", ""),                                    # and its functions
         1772: ("62849ee81629", ""),
         1775: ("7d57ae99b54a", ""),
@@ -1140,6 +1166,7 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     },
     "Runtime/Engine/Private/Components/SkeletalMeshComponent.cpp": {
         197: ("2098d1272479", Blank(207)),                             # their initializers
+        1034: ("948e2d29cfb8", Blank(1052)),                           # UpdateVisualizeLODString
     },
     "Runtime/Engine/Private/SkeletalMeshComponentPhysics.cpp": {
         2389: ("2cbb15276044", Blank(2460)),                           # ExtractCollisionsForCloth
@@ -1430,6 +1457,61 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     "Runtime/Engine/Private/GameViewportClient.cpp": {
         164: ("da39a3ee5e6b", "\tTitleSafeZone.MaxPercentX = 0.9f; TitleSafeZone.MaxPercentY = 0.9f; "
                               "TitleSafeZone.RecommendedPercentX = 0.8f; TitleSafeZone.RecommendedPercentY = 0.8f;"),
+    },
+    # 4.19's gameplay framework vtables (ENGINE_DIFFERENCES #51-#56; APlayerController's and the
+    # mesh components' lines are in their entries above). AGameModeBase has no
+    # GetPlayerControllerClassToSpawnForSeamlessTravel: in the vtable at 0x037ABCA8 our Logout
+    # (slot 228, 0x02001950) is slot 227, the deprecated PreLogin (empty, folded at 0x0126F320) is
+    # slot 222 and PreLogin(FUniqueNetIdRepl) (0x02005B00) calls it at +0x6F0, and the bodies at
+    # slots 217-219 are SwapPlayerControllers, HandleSeamlessTravelPlayer and PostSeamlessTravel in
+    # the image's name order. Both HandleSeamlessTravelPlayers (AGameModeBase's 0x01FFCE20,
+    # AGameMode's 0x01FFCA70) pass the old controller's class ([PC+0x10]) to
+    # SpawnPlayerControllerCommon (+0x7C8); AGameMode's compares it with PlayerControllerClass
+    # (+0x338, through TSubclassOf's IsChildOf test) first.
+    "Runtime/Engine/Classes/GameFramework/GameModeBase.h": {
+        247: ("14376653bbfc", ""),                                     # GetPlayerControllerClassToSpawnForSeamlessTravel
+    },
+    "Runtime/Engine/Private/GameModeBase.cpp": {
+        542: ("459189e6f588", Blank(552)),
+        561: ("e73f34cd5636", "\t\tUClass* PCClassToSpawn = PC->GetClass();"),
+    },
+    "Runtime/Engine/Private/GameMode.cpp": {
+        414: ("e73f34cd5636", ""),
+        416: ("443549d4b04e", "\tif (PC && PC->GetClass() != PlayerControllerClass)"),
+        421: ("3b939015abb1", "\t\t\tAPlayerController* const NewPC = SpawnPlayerControllerCommon(PC->IsLocalPlayerController() ? "
+                              "ROLE_SimulatedProxy : ROLE_AutonomousProxy, PC->GetFocalLocation(), PC->GetControlRotation(), "
+                              "PC->GetClass());"),
+    },
+    # APlayerCameraManager has no UpdatePhotographyPostProcessing: in the vtable at 0x0382ECC0 slot
+    # 217 holds a folded `return true` (AllowPhotographyMode) and our ApplyAudioFade (slot 219,
+    # 0x022047E0) is slot 218. FCameraPhotographyManager::Get (0x01E9E3E0), the only reader of its
+    # singleton besides Destroy, is called from UpdatePhotographyCamera and the photography
+    # support test alone, so ULocalPlayer::CalcSceneView applies no photography post-processing.
+    "Runtime/Engine/Classes/Camera/PlayerCameraManager.h": {
+        672: ("fde27eaa3a9c", ""),
+    },
+    "Runtime/Engine/Private/PlayerCameraManager.cpp": {
+        1027: ("e677608d3fa1", Blank(1030)),
+    },
+    # ULocalPlayer caches a TSharedPtr<const FUniqueNetId>, 4.19's, not 4.20's FUniqueNetIdRepl:
+    # the records put ViewportClient at 0x58 (ours 0x70) and ControllerId at 0xF0, and
+    # GetPreferredUniqueNetId (0x020A5250) copies a shared pointer from 0x48/0x50, tests it and
+    # FUniqueNetId::IsValid, and returns 16 bytes. The getters keep 4.20's FUniqueNetIdRepl
+    # return types (the reference's return the shared pointer: measured, not modelled).
+    "Runtime/Engine/Classes/Engine/LocalPlayer.h": {
+        169: ("d2feea31d916", "\tTSharedPtr<const FUniqueNetId> CachedUniqueNetId;"),
+    },
+    "Runtime/Engine/Private/LocalPlayer.cpp": {
+        850: ("12b0902ff876", Blank(853)),                             # UpdatePhotographyPostProcessing
+        1588: ("f961fbeef18d", "\treturn (FUniqueNetIdRepl(CachedUniqueNetId) == UniqueIdFromController);"),
+    },
+    # UCharacterMovementComponent's K2_FindFloor and K2_ComputeFloorDist are not virtual: in the
+    # vtable at 0x0375F5B0 ComputeFloorDist (ours slot 263) is slot 262 (0x01EE0AF0) and
+    # FloorSweepTest (ours 265, 0x01EE4910) slot 263; execK2_FindFloor (0x023F2DD0) calls
+    # 0x01EE8370 directly.
+    "Runtime/Engine/Classes/GameFramework/CharacterMovementComponent.h": {
+        1813: ("2fab58fef1f4", NONVIRTUAL),
+        1842: ("5a2498819f78", NONVIRTUAL),
     },
 }
 

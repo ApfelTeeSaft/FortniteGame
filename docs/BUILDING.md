@@ -172,6 +172,7 @@ python tools/matching/check_layouts.py      # Classes.gen.h class and struct siz
 python tools/matching/map_callees.py        # after a build: helpers the generated code calls (analysis/functions-uht-callees.json)
 python tools/matching/match_queue.py        # analysis/match-queue.json: non-exact functions grouped by cause
 python tools/analysis/module_split.py       # analysis/module-split.json: engine, game, third-party and EH-tail shares
+python tools/engine/vtable_shifts.py        # where our engine vtables' slots stop lining up with the reference's
 ```
 
 Re-running a generator that only changes evidence (`analysis/uht-*-symbols.json`) needs no

@@ -10,18 +10,18 @@
  },
  "groups": {
   "engine": {
-   "functions": 87412,
-   "exact": 40389,
-   "relocation-equivalent": 10936,
+   "functions": 87414,
+   "exact": 40603,
+   "relocation-equivalent": 10941,
    "partial": 289,
-   "unplaced": 35798
+   "unplaced": 35581
   },
   "game": {
-   "functions": 51885,
+   "functions": 51883,
    "exact": 19918,
    "relocation-equivalent": 304,
    "partial": 1,
-   "unplaced": 31662
+   "unplaced": 31660
   },
   "third-party": {
    "functions": 13622,
