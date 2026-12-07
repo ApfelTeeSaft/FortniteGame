@@ -721,6 +721,100 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         1800: ("5b1e03473b50", ""),
         1822: ("cc072705f712", "\t\tFIntPoint DOFGatherBufferSize = GetInputDesc(ePId_Input3)->Extent;"),
     },
+    # FSceneView's 4.19 head (ENGINE_DIFFERENCES #45). The reference's constructor (0x02252BE0)
+    # zeroes seven qwords from 0x10 to 0x40, stores PreShadowTranslation at 0x48, ViewActor (from
+    # the options' 0xC0) at 0x58, MaxShadowCascades = 10 at 0x90 and constructs ViewMatrices at
+    # 0xA0; ours stores the init options (0x1F0 bytes) at 0x50 and ViewMatrices at 0x280. No
+    # FSceneViewInitOptions member: 4.20 keeps one only for UpdateProjectionMatrix, which only
+    # Magic Leap's Lumin plugin calls (the reference has no Lumin). The extra qword is a second
+    # view uniform buffer after ViewUniformBuffer: FViewInfo::CreateSnapshot (0x0190CF90, which
+    # copies 0x26E0 bytes) nulls 0x10 and 0x18 together from its null view buffer, then the four
+    # mobile directional light buffers from 0x20; FProjectedShadowInfo::GatherDynamicMeshElements
+    # sets the shadow cull frustum at 0x40 and PreShadowTranslation at 0x48. Its name is 4.20's
+    # local for the downsampled separate translucency view buffer (inferred).
+    "Runtime/Engine/Public/SceneView.h": {
+        851: ("da39a3ee5e6b", "\tTUniformBufferRef<FViewUniformShaderParameters> DownsampledTranslucencyViewUniformBuffer;"),
+        865: ("23026a17a34d", ""),                                     # SceneViewInitOptions
+        1197: ("76a58940b1db", ""),                                    # UpdateProjectionMatrix
+    },
+    "Runtime/Engine/Private/SceneView.cpp": {
+        613: ("62058b3c7a8e", ""),                                     # SceneViewInitOptions = ...
+        858: ("a6da4480ebd2", Blank(869)),                             # UpdateProjectionMatrix
+        1333: ("95d6f6cf1d0f", ""),                                    # LERP_PP(DepthOfFieldMinFstop)
+        1357: ("960d23bd47db", Blank(1360)),                           # the blade count's override
+    },
+    "Runtime/Renderer/Private/SceneRendering.cpp": {
+        1421: ("30e66c41b94f", "\tFMemory::Memcpy(Result->ViewUniformBuffer, NullViewUniformBuffer); "
+                               "FMemory::Memcpy(Result->DownsampledTranslucencyViewUniformBuffer, NullViewUniformBuffer);"),
+    },
+    # FPostProcessSettings and FCameraLensSettings without 4.20's diaphragm DOF settings
+    # (ENGINE_DIFFERENCES #46). The reference's FStructParams of FPostProcessSettings (0x045074D0)
+    # list 317 properties, ours less DepthOfFieldMinFstop, DepthOfFieldBladeCount and their two
+    # override bits, in our order: AutoExposureBias at 0x314 (ours 0x31C) and every later member 8
+    # earlier, and the override bits from bOverride_DepthOfFieldSensorWidth (SetBit functions) two
+    # lower. Its size is still 0x520 (alignment 16), but its data ends at 0x518, where
+    # FFinalPostProcessSettings' members begin. FCameraLensSettings' (0x043DB140) has five floats,
+    # 0x14 bytes, no DiaphragmBladeCount; the image holds neither name, nor any r.DOF.Gather or
+    # r.DOF.Kernel variable. Diaphragm DOF's bokeh model, which the reference does not have, stops
+    # reading them, to compile.
+    "Runtime/Engine/Classes/Engine/Scene.h": {
+        952: ("3ea57a6bc90b", ""),                                     # bOverride_DepthOfFieldMinFstop
+        955: ("2b75f42610d2", ""),                                     # bOverride_DepthOfFieldBladeCount
+        1305: ("a3f62ab54deb", ""),                                    # DepthOfFieldMinFstop
+        1309: ("1df41a4cc870", ""),                                    # DepthOfFieldBladeCount
+    },
+    "Runtime/Engine/Private/Scene.cpp": {
+        465: ("464b4473ef35", ""),
+        466: ("ec6578403a4e", ""),
+    },
+    "Runtime/Renderer/Private/PostProcess/DiaphragmDOFUtils.cpp": {
+        91: ("2192b791f311", "\t\tDiaphragmBladeCount = FPostProcessSettings::kDefaultDepthOfFieldBladeCount;"),
+        95: ("df4ada60af2e", "\tfloat MinFstop = 0;"),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/Scene.gen.cpp": {
+        653: ("648da7d7ab96", Blank(660)),                             # the four records' declarations
+        1107: ("72b39f05e089", Blank(1116)),
+        2722: ("d2bfe2a9200c", Blank(2745)),                           # the two members' records
+        4047: ("b701fd735b9b", Blank(4072)),                           # the two bits' SetBit and records
+        5848: ("c4c43ffa8826", ""), 5849: ("aede7c46a5b6", ""),
+        5955: ("336bc0683c85", ""), 5956: ("c905b6b8ddd5", ""),
+    },
+    # UCineCameraComponent's debug focus plane is editor-only, as before 4.20 (ENGINE_DIFFERENCES
+    # #47). The reference's ClassParams (0x036AEEA0) list 14 properties, CurrentFocusDistance at
+    # 0x890 and FilmbackPresets at 0x8A0, with no FocusPlaneVisualizationMesh, -Material,
+    # DebugFocusPlaneComponent or DebugFocusPlaneMID between them; its constructor (0x01C08FF0)
+    # zeroes 0x8A0-0x8E0 for the preset arrays and strings and loads no plane mesh or material (the
+    # image holds neither S_1_Unit_Plane nor M_SimpleTranslucent). Its vtable's TickComponent (slot
+    # 97) is 0x00A69FE0, a folded tail jump to the parent's, so the tick neither creates, updates
+    # nor destroys the plane, and the module has no Create-, Destroy- or UpdateDebugFocusPlane.
+    "Runtime/CinematicCamera/Public/CineCameraComponent.h": {
+        85: ("d6cdf4511370", ""),                                      # DiaphragmBladeCount
+        94: ("073835f29cf1", "\t\t\t;"),                               # its comparison
+        # the four plane members, as static declarations without storage: UHT's generated header
+        # (not patched) names them in its private-offset accessors
+        305: ("a9ace3ac0db9", "\tstatic UStaticMesh* FocusPlaneVisualizationMesh;"),
+        309: ("45e1e609d29d", "\tstatic UMaterial* FocusPlaneVisualizationMaterial;"),
+        313: ("a925ee2164e7", "\tstatic UStaticMeshComponent* DebugFocusPlaneComponent;"),
+        317: ("253c895bea1d", "\tstatic UMaterialInstanceDynamic* DebugFocusPlaneMID;"),
+    },
+    "Runtime/CinematicCamera/Private/CineCameraComponent.cpp": {
+        34: ("c3273eceec67", ""),                                      # its default
+        59: ("c246a24a510b", Blank(63)),                               # the plane's mesh and material
+        93: ("82151fdc899a", Blank(109)),                              # TickComponent's plane upkeep
+        340: ("831008580181", Blank(353)),                             # UpdateDebugFocusPlane
+        361: ("aef363cad580", ""), 362: ("a461961ef788", ""),          # UpdateCameraLens's overrides
+        376: ("e56ff2ddbbe1", ""), 377: ("d5a63d5b75c8", ""),
+        379: ("9ec44211050b", ""), 380: ("41db327accd2", ""),
+        414: ("f210f6f8ca79", Blank(454)),                             # Create- and DestroyDebugFocusPlane
+    },
+    GENERATED + "Build/Win64/UE4/Inc/CinematicCamera/CineCameraComponent.gen.cpp": {
+        506: ("27d6c7368c76", Blank(509)),                             # DiaphragmBladeCount's record
+        544: ("fa6e480d89e5", Blank(553)),
+        598: ("34cef68c27f5", ""),
+        1104: ("acae1ba1477d", Blank(1119)),                           # the plane members' records
+        1225: ("56da7d3add47", Blank(1253)),
+        1321: ("e55c1360d4ca", Blank(1324)),
+    },
     # SWidget without 4.20's layout caching (ENGINE_DIFFERENCES #32). The reference's constructor
     # (0x013EC2E0) stores a plain FVector2D DesiredSize at 0x2C (from FVector2D::ZeroVector) and
     # CachedGeometry at 0x34, where ours has the two optional sizes, the prepass scale and four

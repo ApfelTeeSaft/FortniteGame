@@ -2617,6 +2617,99 @@ its 4.19 constructor and member list are needed, not a layout patch alone.
   11 and 17, `FAsyncLoadingThread` 7 and 9, `FAsyncPackage` 6 and 11, `FStreamableManager` 4
   and 9.
 
+### Twenty-second batch: 4.19's `FSceneView` head, no diaphragm DOF, an editor-only focus plane (2026-12-06)
+
+**Choosing it.** After batch 21 the survey's most consistent group was `FViewInfo`: 16 near
+misses with 95 displacement changes, 87 % of them -0x1E0 from our `0x280`. `APlayerCameraManager`
+followed (27 near misses, -8 from `0xF0` at 81 %, and four changes of -4). A survey after the
+first half of the batch added `UCineCameraComponent` (8 near misses, -0x20 from `0x8C0` at 87 %).
+
+**Measuring it.**
+- **`FSceneView`'s head.** Our `ViewMatrices` was at `0x280`. The reference's constructor
+  (`0x02252BE0`) zeroes seven qwords from `0x10` to `0x40`, stores `PreShadowTranslation` at
+  `0x48`, `ViewActor` (read from the options' `0xC0`) at `0x58` and `MaxShadowCascades` = 10 at
+  `0x90`, and constructs `ViewMatrices` at `0xA0`. The 4.20 member in between is
+  `FSceneViewInitOptions SceneViewInitOptions` (`0x1F0` bytes), stored for
+  `UpdateProjectionMatrix`, which only Magic Leap's Lumin plugin calls; the image has no Lumin
+  plugin.
+- **The second uniform buffer.** `FViewInfo::CreateSnapshot` (`0x0190CF90`) nulls `0x10` and
+  `0x18` together from its null view buffer, then the four mobile directional light buffers from
+  `0x20`: a second view uniform buffer follows `ViewUniformBuffer`. 4.20 has no such member, but
+  its renderer creates a local view buffer for downsampled translucency, so the member is named
+  `DownsampledTranslucencyViewUniformBuffer` (inferred). `FProjectedShadowInfo::
+  GatherDynamicMeshElements` writes the shadow cull frustum at `0x40` and `PreShadowTranslation`
+  at `0x48`, which agrees.
+- **`FPostProcessSettings`.** Its property records (`0x045074D0`) list 317 properties, ours less
+  four: 4.20's diaphragm DOF settings `DepthOfFieldMinFstop` and `DepthOfFieldBladeCount` and
+  their override bits. `AutoExposureBias` is at `0x314` (ours `0x31C`), every later member 8
+  earlier, and the override bits from `bOverride_DepthOfFieldSensorWidth` two lower (their
+  `SetBit` functions). The struct is still `0x520` bytes (alignment 16), so its size never showed
+  the difference; its data ends at `0x518`, where `FFinalPostProcessSettings`' members begin.
+  `FCameraLensSettings`' records (`0x043DB140`) are five floats (`0x14` bytes), without
+  `DiaphragmBladeCount`. The image holds none of these names and no `r.DOF.Gather` or
+  `r.DOF.Kernel` variable.
+- **`UCineCameraComponent`.** The class's records (`0x036AEEA0`) list 14 properties, with
+  `CurrentFocusDistance` at `0x890` and `FilmbackPresets` at `0x8A0` and nothing between. 4.20
+  puts the debug focus plane there: `FocusPlaneVisualizationMesh`, `-Material`,
+  `DebugFocusPlaneComponent` and `DebugFocusPlaneMID`. The reference's constructor
+  (`0x01C08FF0`) zeroes `0x8A0`–`0x8E0` for the preset arrays and strings and loads no plane
+  assets (the image holds neither `S_1_Unit_Plane` nor `M_SimpleTranslucent`). Its vtable's
+  `TickComponent` (slot 97, `0x00A69FE0`) is a folded tail jump to the parent's, and the module
+  has no `Create-`, `Destroy-` or `UpdateDebugFocusPlane`: the plane is editor-only, as before
+  4.20.
+
+**Modelled** (ENGINE_DIFFERENCES #45–#47), through `layout.py`:
+- `FSceneView` without the stored options and `UpdateProjectionMatrix`, and with the second view
+  buffer.
+- `FPostProcessSettings` and `FCameraLensSettings` without the diaphragm DOF settings; the
+  diaphragm DOF's bokeh model, which the reference does not have, stops reading them so that it
+  compiles.
+- `UCineCameraComponent`'s four plane members declared static without storage, because UHT's
+  generated header (not patched) names them in its private-offset accessors; the constructor and
+  `TickComponent` lose the plane, and the generated property records lose its four entries. Our
+  class is now `0x8E8` bytes, the reference's size.
+
+**Measured, not modelled: FOV view-distance scaling and stereo IPD.** Our `FSceneView` is now
+`0x12B0` bytes, and its tail differs:
+- the reference's constructor stores `bRenderFirstInstanceOnly` at `0x8B4`,
+  `bUseFieldOfViewForLOD` at `0x8B5` and `DrawDynamicFlags` at `0x8B8` (ours `0x8B8`, `0x8B9`
+  and `0x8C4`), and nothing for 4.20's `StereoIPD`, `FOV` or `DesiredFOV`;
+- the image has no `StereoIPD` view uniform member, no omni-directional stereo capture properties
+  and no `r.ViewDistanceScale.FieldOfView*` or `.SecondaryScale` variables;
+- `FMinimalViewInfo`'s records (`0x0442FC00`) have no `DesiredFOV` either: `OrthoWidth` is at
+  `0x1C` and `PostProcessBlendWeight` at `0x34`. The camera manager's remaining changes of -4
+  (from our `0x3C` to `0x4C`) fit this.
+
+Removing them takes 4.20's FOV-based view distance scaling and stereo capture out of the view
+init options, the cached scalability variables, scene visibility and the scene capture
+components, so it is left for its own batch.
+
+**Measured, not modelled: `FViewInfo`.** Our `FViewInfo` is `0x2700` bytes and the reference's
+`CreateSnapshot` copies `0x26E0`. The three floats above account for part of it; the rest of
+`FViewInfo`'s tail is not measured. The survey's remaining Renderer groups, `FViewInfo` (10 near
+misses, -0x58 from `0x46C`) and `FSceneViewState` (9, -0x58 from `0x460`), are not measured
+either.
+
+**Results.**
+- 59,635 exact (59,475 before), 160 more and none lost. 140 of them were not placed before and
+  20 were relocation-equivalent.
+- **The 160:**
+  - Engine 74: free functions 13, `APlayerCameraManager` 9, `FSceneView` and
+    `FPostProcessSettings` 7 each, `FDynamicBeam2EmitterData` 5, `FDirectionalLightSceneProxy`
+    4, `UScriptStruct` and `FFinalPostProcessSettings` 3 each, and 23 in 20 other classes (most
+    of them scene proxies and particle emitter data; `APlayerController` 2).
+  - Renderer 47: free functions 18, `FViewInfo` 3, and 26 in 24 other classes, most of them
+    post-process passes and shaders (`FRCPassPostProcessUpscaleES2` 2).
+  - CinematicCamera 23: `UCineCameraComponent` 17, `ACineCameraActor` 2, free functions 2, and
+    two post-process settings helpers.
+  - MovieSceneTracks 9 (blended post-process settings arrays 4, `FPersistentEvaluationData` and
+    `FMovieSceneAdditiveCameraData` 2 each, one free function), MovieSceneCapture, Landscape and
+    UMG 2 each, and HeadMountedDisplay 1.
+- 58 more functions are placed as relocation-equivalent: Renderer 32, Engine 19,
+  MovieSceneTracks 4, and CinematicCamera, HeadMountedDisplay and UMG 1 each. One is placed as
+  `partial`: `FNavTestSceneProxy::GetDynamicMeshElements` (`0x01DBCB90`).
+- `map.py` places 33,060 engine functions (32,861 before).
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is
