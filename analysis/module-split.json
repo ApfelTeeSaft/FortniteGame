@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "generated_by": "tools/analysis/module_split.py",
+ "reference_sha256": "9731a6b5e1fab894c089849713c371182e357dcbefa7d8d4e71dc19eeb449102",
+ "denominator": 157719,
+ "definition": "Primary .pdata functions of the main .text, by module: engine (a module of the local UE4.20 tree), game (any other module), third-party (prebuilt libraries linked after the modules), eh-tail (unwind funclets and exit-time destructors). Placed functions by the module they were compiled from; the rest by the linker region they lie in (see the tool's docstring).",
+ "regions": {
+  "third_party_start": "0x029219D0",
+  "eh_tail_start": "0x02DAE310"
+ },
+ "groups": {
+  "engine": {
+   "functions": 87412,
+   "exact": 40389,
+   "relocation-equivalent": 10936,
+   "partial": 289,
+   "unplaced": 35798
+  },
+  "game": {
+   "functions": 51885,
+   "exact": 19918,
+   "relocation-equivalent": 304,
+   "partial": 1,
+   "unplaced": 31662
+  },
+  "third-party": {
+   "functions": 13622,
+   "exact": 0,
+   "relocation-equivalent": 0,
+   "partial": 0,
+   "unplaced": 13622
+  },
+  "eh-tail": {
+   "functions": 4800,
+   "exact": 2,
+   "relocation-equivalent": 0,
+   "partial": 0,
+   "unplaced": 4798
+  }
+ },
+ "boundary_functions": {
+  "classed_engine": 682,
+  "classed_game": 539
+ }
+}

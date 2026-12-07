@@ -2710,6 +2710,154 @@ either.
   `partial`: `FNavTestSceneProxy::GetDynamicMeshElements` (`0x01DBCB90`).
 - `map.py` places 33,060 engine functions (32,861 before).
 
+### Twenty-third batch: 4.19's Slate brush and font outline, the viewport client's title safe zone (2026-12-07)
+
+**Choosing it.** After batch 22 the survey's largest group was `FSlateEditableTextLayout`: 49
+near misses with 192 displacement changes, 91 % of them -0x30 from our `0x460`. The class holds
+two `FTextBlockStyle`s, and each is `0x18` bytes smaller in the reference: its two brushes are
+`0x10` smaller each and its font is 8 bytes larger. `UGameViewportClient` followed (35 near
+misses, +0x10 from `0x48` at 91 %).
+
+**Measuring it.**
+- **`FSlateBrush`.** Its property records (`0x04379060`) give it `0x78` bytes (ours `0x88`).
+  The `SetBit` functions of `bIsDynamicallyLoaded` and `bHasUObject` (`0x0145AC40`,
+  `0x0145AC20`) set bits of `0x70`, where 4.20 puts its cached `FSlateResourceHandle
+  ResourceHandle`. 4.20 deprecated `FSlateDrawElement::MakeBox`'s handle argument along with
+  that cache; the reference still has the handle overload (`0x021A4870`). `FTextBlockStyle` is
+  `0x1C8` bytes (ours `0x1E0`).
+- **`FFontOutlineSettings`.** Its records (`0x043798C0`) give it `0x28` bytes, with
+  `OutlineMaterial` at `0x8` and `OutlineColor` at `0x10`, and list `bSeparateFillAlpha` first
+  (UHT lists the last member first). Its `SetBit` (`0x02452A50`) stores to `0x20`: the bool
+  follows `OutlineColor`, where 4.20 packs it after `OutlineSize`. `FSlateFontInfo` is `0x58`
+  bytes with `TypefaceFontName` at `0x48` (ours `0x50` and `0x40`).
+- **`UGameViewportClient`.** Its records put `DebugProperties` at `0x48` and `World` at `0x88`
+  (ours `0x78`). The constructor (`0x01FE85E0`) zeroes `DebugProperties` and `SplitscreenInfo`
+  (`0x68`), stores 0.9, 0.9, 0.8 and 0.8 to `0x58`–`0x64`, then sets `ViewModeIndex` (`0x9C`)
+  and calls `SplitscreenInfo.Init` with 6. These are 4.19's `FTitleSafeZoneArea TitleSafeZone`
+  and its defaults; 4.20 still has the struct in `TitleSafeZone.h` but no member.
+
+**Modelled** (ENGINE_DIFFERENCES #48–#50), through `layout.py`:
+- `FSlateBrush` without the cached handle. `GetRenderingResource` asks the renderer for the
+  handle each time, as 4.20's `UpdateRenderingResource` does (inferred: the reference's callers
+  are not measured). The resets in `SetResourceObject`,
+  `FSlateDynamicImageBrush::ReleaseResourceInternal` and
+  `FSlateRHIResourceManager::ReleaseDynamicResource` go with it.
+- `FFontOutlineSettings` with `bSeparateFillAlpha` last, its initializers in that order, and its
+  generated property records reordered.
+- `UGameViewportClient` with `TitleSafeZone` after `DebugProperties` and its four stores in the
+  constructor.
+
+**Measured, not modelled: `SRetainerWidget`.** The reference's `URetainerBox` natives read the
+widget's `bRenderRequested` at `0x6AE`, a dynamic material at `0x750` and the texture parameter
+at `0x758` (`GetEffectMaterial` `0x01BA7640`, `RequestRender` `0x01BCE4B0`,
+`SetTextureParameter` `0x01BD7510`). Ours keeps the material in its rendering resources and the
+parameter at `0x708`: the reference's widget is about `0x50` larger.
+
+**Results.**
+- 60,309 exact (59,635 before), 678 more and 4 lost. 589 of the 678 were not placed before, 87
+  were relocation-equivalent and 2 partial.
+- **The 678:**
+  - SlateCore 224: style structs' members (`FWindowStyle` 16, `FDockTabStyle` and
+    `FTableRowStyle` 12 each, `FVolumeControlStyle` 11, `FSearchBoxStyle` 10, `FHeaderRowStyle`
+    9, and 68 of 19 other styles), `UScriptStruct` 27, free functions 9, font code
+    (`FShapedGlyphSequence` 6, `FSlateFontRenderer` and `FCharacterList` 4 each,
+    `FSlateFontMeasure` 3), and 33 in other classes.
+  - Slate 180: `FSlateEditableTextLayout` 43, free functions 18, `FSlateTextRun` 12, `SDockTab`
+    9, `SMultiLineEditableTextBox` and `SRichTextBlock` 7 each, `FSlatePasswordRun` 6, and 78
+    in other classes.
+  - UMG 148: free functions 19, `UWidgetBlueprintLibrary` 13, `UImage` and `UComboBoxString`
+    12 each, `UInputKeySelector` 10, `UWidgetLayoutLibrary` and `UScrollBox` 8 each, and 66 in
+    other classes.
+  - Engine 109: `UCanvas` 25, `UGameViewportClient` 23, `AHUD` and free functions 9 each,
+    `UGameUserSettings` 5, and 38 in other classes.
+  - AppFramework 14, GameplayTags 2 and LevelSequence 1.
+- **The 4 lost** are bodies that matched while our classes had 4.20's brush sizes:
+  - the `TIntrusiveReferenceController` deleting destructors of `STextBlock` (`0x01510F00`) and
+    `SRichTextBlock` (`0x005D9910`), now exact at `0x0028C7E0` and `0x00780960`;
+  - `UBorder::ReleaseSlateResources` (`0x027A8340`, in `FortniteUI`'s code), now exact at
+    `0x01BCC960`;
+  - `SRetainerWidget`'s controller (`0x0028C6C0`). That body deletes `0x760` bytes, our old
+    size. Our controller now deletes `0x740`, and no deleting destructor of its shape in the
+    reference deletes `0x740` or `0x750` bytes. The reference's widget is larger (above), so
+    `0x0028C6C0` is most likely another class's.
+- 152 more functions are placed as relocation-equivalent: SlateCore 57, UMG 39, Slate 37,
+  Engine 18, and AppFramework and SlateNullRenderer 1 each. 11 that were relocation-equivalent
+  are no longer placed (SlateCore 6, UMG 3, Slate and AppFramework 1 each). Three Slate
+  functions are now `partial`: `SSlider::OnPaint` (`0x0153E390`),
+  `FSlateTextUnderlineLineHighlighter`'s destructor (`0x0150F110`) and a deleting destructor
+  at `0x00B18430`.
+- `map.py` places 33,787 engine functions (33,060 before).
+
+## Engine and game shares (`tools/analysis/module_split.py`, 2026-12-07)
+
+The progress denominator mixes engine code, game code and prebuilt libraries. `module_split.py`
+puts each of its primary `.pdata` functions in one of four groups and writes the counts to
+`analysis/module-split.json`:
+
+- **engine**: code of a module the local UE4.20 tree has (a `*.Build.cs` under `Engine/Source`
+  or `Engine/Plugins`): runtime modules and engine plugins, GameplayAbilities included;
+- **game**: code of any other module: `FortniteGame`, `FortniteUI` and the game's own plugins;
+- **third-party**: the prebuilt libraries linked after every module;
+- **eh-tail**: the unwind funclets and exit-time destructors that follow them.
+
+**The image's order.** A monolithic link keeps each object's code together and the objects in
+module order, in the initializer group, the code and the destructor group alike. The reference's
+`.text` is:
+- the `.text$di` dynamic initializers, below about `0x00270000`;
+- module code up to `0x029219D0`: Launch and the plugins first, `FortniteGame` at about
+  `0x00810000`–`0x01110000`, the engine modules, and `FortniteUI` last (about
+  `0x02670000`–`0x02910000`);
+- prebuilt libraries from `0x029219D0`: the image's strings name PhysX (built under
+  `D:\Build\++FNS\Sync`), ICU (`icudt53l`), FreeType, libcurl 7.55.1-DEV with OpenSSL 1.0.2h and
+  zlib 1.2.8, WebRTC and OpenEXR;
+- unwind funclets from `0x02DAE310`: 1,584 functions with the `push rbp; sub rsp, n; mov rbp,
+  rdx` prologue (4 more lie elsewhere), then the exit-time destructors from about `0x02DBE970`,
+  Launch's `GEngineLoop` destructor first.
+
+**Packages.** The UHT manifests name 86 packages. 66 are modules of the local tree. The other
+20 are the game's: Account, BlueprintContext, CommonUI, Crashlytics, EpicCMSUIFramework,
+EpicGameplayStatsRuntime, FortniteGame, FortniteUI, GameSubCatalog, McpProfileSys,
+NVIDIAGfeSDK, NetUI, PurchaseFlow, ScheduledEvents, SocialDefaults, SocialTypes,
+SubtitlesWidgets, TencentTSS, UACCommon and Vivox.
+
+**Method.**
+- A placed function (exact, relocation-equivalent or partial) is classed by the module it was
+  compiled from.
+- Every other function takes the class of its region. Anchors mark the regions: UHT-generated
+  functions (their package, weight 3), other placed functions of a reflected class (weight 3),
+  high-confidence natives and vtable implementations (weight 2), and placed engine-source
+  functions (weight 1, because an inline or template copy lands with the first object that uses
+  it, which may be another module's). A function between two anchors takes the majority of the
+  21 anchors around it.
+- Where the two anchors next to a function disagree, the nearer one decides, and the function is
+  counted as a boundary function.
+- The tail starts at the first function of the longest run of funclet prologues with gaps of at
+  most `0x4000`. The libraries start after the last anchor below the tail whose next 2,000
+  functions hold more than 10 anchors. Folded copies (an ICF-folded trivial virtual, a body
+  identical to a library's) still place a few anchors among the libraries; without the density
+  rule the libraries would start at `0x029885C0`.
+
+**Results** (after the twenty-third batch):
+
+| Group | Functions | Exact | % | Relocation-equivalent | Partial | Not placed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| engine | 87,412 | 40,389 | 46.21 | 10,936 | 289 | 35,798 |
+| game | 51,885 | 19,918 | 38.39 | 304 | 1 | 31,662 |
+| third-party | 13,622 | 0 | 0.00 | 0 | 0 | 13,622 |
+| eh-tail | 4,800 | 2 | 0.04 | 0 | 0 | 4,798 |
+| all | 157,719 | 60,309 | 38.24 | 11,240 | 290 | 85,880 |
+
+1,221 functions lie between anchors of different groups: 682 were classed engine and 539 game.
+The engine share is the one to quote for engine code that is not part of the game: 40,389 of
+87,412 functions (46.21 %). Before the twenty-third batch it was 39,715 of 87,450 (45.41 %).
+
+**Limits.**
+- The split is by region, not by symbol: an engine inline or template copy that `map.py` has not
+  placed and that lies in a game object is counted as game, and the reverse.
+- The eh-tail is not split by module, though its destructors are in module order.
+- Third-party code is counted apart even where the engine ships it (`Engine/Source/ThirdParty`):
+  none of it is compiled from the tree.
+
 ## Reflection registration data (`tools/analysis/reflection.py`)
 
 UHT-generated tables in plaintext `.rdata` name functions directly. The output is

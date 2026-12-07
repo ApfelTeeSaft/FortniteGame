@@ -1366,6 +1366,71 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         3772: ("fb17e405c8cb", ""),
         3774: ("c8ca52413f3b", (3774, 3771)),
     },
+    # 4.19's FFontOutlineSettings (ENGINE_DIFFERENCES #48): bSeparateFillAlpha after OutlineColor.
+    # The reference's records (0x043798C0) give the struct 0x28 bytes (ours 0x20), OutlineMaterial
+    # at 0x8 and OutlineColor at 0x10, and list bSeparateFillAlpha first (UHT lists the last
+    # member first); its SetBit (0x02452A50) stores to 0x20. FSlateFontInfo, which holds it, is
+    # 0x58 bytes with TypefaceFontName at 0x48 (ours 0x50 and 0x40).
+    "Runtime/SlateCore/Public/Fonts/SlateFontInfo.h": {
+        46: ("bf966004ae87", ""),
+        47: ("97994bdd8ea4", ""),
+        55: ("0a36b4a8f774", (55, 47)),
+        59: ("2d848f35899e", "\t\t, OutlineMaterial(nullptr)"),
+        60: ("51d6bf4df0f5", "\t\t, OutlineColor(FLinearColor::Black)"),
+        61: ("2af72dadf968", "\t\t, bSeparateFillAlpha(false)"),
+        66: ("2d848f35899e", "\t\t, OutlineMaterial(nullptr)"),
+        67: ("51d6bf4df0f5", "\t\t, OutlineColor(InColor)"),
+        68: ("b2b584f73717", "\t\t, bSeparateFillAlpha(false)"),
+    },
+    GENERATED + "Build/Win64/UE4/Inc/SlateCore/SlateFontInfo.gen.cpp": {
+        346: ("d0d901525a7d", (348,)),                                 # the records in the reference's order
+        347: ("8109e76a56dd", (346,)),
+        348: ("76bb99b26552", (347,)),
+    },
+    # FSlateBrush without 4.20's cached rendering resource (ENGINE_DIFFERENCES #49). The reference's
+    # records (0x04379060) give the brush 0x78 bytes (ours 0x88), and the SetBit functions of
+    # bIsDynamicallyLoaded and bHasUObject (0x0145AC40, 0x0145AC20) set bits of 0x70, where 4.20
+    # puts the 0x10-byte ResourceHandle. With it 4.20 deprecated FSlateDrawElement::MakeBox's handle
+    # argument ("Storing and passing in a FSlateResourceHandle to MakeBox is no longer
+    # necessary"); the reference still has that overload (0x021A4870). GetRenderingResource asks
+    # the renderer each time, as 4.20's UpdateRenderingResource does (inferred: the reference's
+    # callers are not measured).
+    "Runtime/SlateCore/Public/Styling/SlateBrush.h": {
+        212: ("646b25ddfadd", ""),
+        313: ("cd43c3ae912d", "\tFSlateResourceHandle GetRenderingResource() const"),
+        315: ("b90b904b58a6", ""),
+        316: ("60ba4b2daa4e", ""),
+        317: ("6350d362adf3", "\t\treturn UpdateRenderingResource();"),
+        318: ("c2b7df6201fd", ""),
+        320: ("bdc7d9b77ee8", ""),
+        326: ("646b25ddfadd", ""),
+        331: ("e33bf6d0b864", "\tFSlateResourceHandle UpdateRenderingResource() const;"),
+        373: ("b5899d517142", ""),
+        374: ("9bf266d6017a", ""),
+    },
+    "Runtime/SlateCore/Private/Styling/SlateBrush.cpp": {
+        87: ("823e9b5cd86e", "FSlateResourceHandle FSlateBrush::UpdateRenderingResource() const"),
+        91: ("fea9f5136361", "\t\treturn FSlateApplicationBase::Get().GetRenderer()->GetResourceHandle(*this);"),
+        92: ("c2b7df6201fd", "\t}\treturn FSlateResourceHandle();"),
+    },
+    "Runtime/SlateCore/Private/Brushes/SlateDynamicImageBrush.cpp": {
+        45: ("646b25ddfadd", ""),
+    },
+    "Runtime/SlateRHIRenderer/Private/SlateRHIResourceManager.cpp": {
+        849: ("7d70098d51c0", ""),
+    },
+    # UGameViewportClient's 4.19 title safe zone (ENGINE_DIFFERENCES #50). The reference's records
+    # put DebugProperties at 0x48 and World at 0x88 (ours 0x78). Its constructor (0x01FE85E0)
+    # zeroes DebugProperties and SplitscreenInfo (0x68), stores 0.9, 0.9, 0.8 and 0.8 to
+    # 0x58-0x64, ViewModeIndex at 0x9C and calls SplitscreenInfo.Init with 6: 4.19's
+    # FTitleSafeZoneArea TitleSafeZone, which 4.20 removed (the struct is still in TitleSafeZone.h).
+    "Runtime/Engine/Classes/Engine/GameViewportClient.h": {
+        71: ("3fab6764e9d5", (71, "struct FTitleSafeZoneArea TitleSafeZone;")),
+    },
+    "Runtime/Engine/Private/GameViewportClient.cpp": {
+        164: ("da39a3ee5e6b", "\tTitleSafeZone.MaxPercentX = 0.9f; TitleSafeZone.MaxPercentY = 0.9f; "
+                              "TitleSafeZone.RecommendedPercentX = 0.8f; TitleSafeZone.RecommendedPercentY = 0.8f;"),
+    },
 }
 
 
