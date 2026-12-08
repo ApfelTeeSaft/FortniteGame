@@ -1585,6 +1585,165 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         712: ("c3fac14410e4", NONVIRTUAL),
         737: ("c3fac14410e4", NONVIRTUAL),
     },
+
+    # 4.19's material classes (ENGINE_DIFFERENCES #62-#65).
+
+    # UMaterialInterface implements IBlendableInterface alone (ENGINE_DIFFERENCES #62): its
+    # reflection (Z_Construct_UClass_UMaterialInterface, 0x024869B0) lists one interface and no
+    # AssetUserData; SubsurfaceProfile is at 0x30 (ours 0x38), LightmassSettings at 0x40 and
+    # TextureStreamingData at 0x58 (ours 0x60); UMaterial's one secondary vtable (0x037D9540) has
+    # 3 slots, the last OverrideBlendableSettings; its destructor (0x020BF910) frees
+    # TextureStreamingData at 0x58 and releases ParentRefFence at 0x38, nothing at 0x70. Every
+    # UMaterialInstance property is 0x18 below ours (PhysMaterial 0x70, ours 0x88).
+    # Its vtable has no SaveShaderStableKeysInner and no IsScalarParameterUsedAsAtlasPosition
+    # (ENGINE_DIFFERENCES #63): in UMaterialInstance's (0x037E9A70) AppendReferencedTextures
+    # (slot 106) is followed by the empty GetLightingGuidChain and a false
+    # UpdateLightmassTextureTracking, then GetCastShadowAsMasked (slot 109, ours 110);
+    # GetScalarParameterValue (slot 114, bOveriddenOnly in r9b) is followed by a false
+    # GetScalarCurveParameterValue and GetVectorParameterValue (116), and GetRefractionSettings
+    # (123, ours 125) by GetGroupName; SetForceMipLevelsToBeResident (0x020FA440) is slot 135, ours
+    # 137. The image holds no curve atlas class and no shader stable key string; it holds
+    # UMaterialExpressionChannelMaskParameter, so IsVectorParameterUsedAsChannelMask stays.
+    # The generated header's private property offsets (__PPO__, expanded by GENERATED_UCLASS_BODY)
+    # name AssetUserData; that macro is redefined without it before the class.
+    "Runtime/Engine/Classes/Materials/MaterialInterface.h": {
+        46: ("30bb07d11131", ""),                                      # MATUSAGE_GeometryCache
+        199: ("da39a3ee5e6b", "#undef Engine_Source_Runtime_Engine_Classes_Materials_MaterialInterface_h_207_PRIVATE_PROPERTY_OFFSET"),
+        203: ("da39a3ee5e6b", "#define Engine_Source_Runtime_Engine_Classes_Materials_MaterialInterface_h_207_PRIVATE_PROPERTY_OFFSET "
+                              "FORCEINLINE static uint32 __PPO__LightmassSettings() { return STRUCT_OFFSET(UMaterialInterface, LightmassSettings); } "
+                              "FORCEINLINE static uint32 __PPO__TextureStreamingData() { return STRUCT_OFFSET(UMaterialInterface, TextureStreamingData); }"),
+        205: ("d2db4ade4d58", "class UMaterialInterface : public UObject, public IBlendableInterface"),
+        236: ("ccb98a1cdfa1", ""),
+        237: ("6576c6c08262", ""),                                     # AssetUserData
+        241: ("0298f1a4f1ba", Blank(245)),                             # IInterface_AssetUserData
+        501: ("2bdf54e14910", NONVIRTUAL),                             # SaveShaderStableKeysInner
+        680: ("713181e782e6", NONVIRTUAL),                             # IsScalarParameterUsedAsAtlasPosition
+    },
+    "Runtime/Engine/Private/Materials/MaterialInterface.cpp": {
+        626: ("e8810c5363fc", Blank(663)),                             # the three AssetUserData functions
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/MaterialInterface.gen.cpp": {
+        71: ("cc10d3c0529d", ""),                                      # MATUSAGE_GeometryCache
+        592: ("9f079ae43d68", Blank(599)),                             # AssetUserData's records
+        694: ("0eb3074fb158", Blank(711)),
+        766: ("e9bb59c461d2", ""),
+        767: ("a91d5c3ffe45", ""),
+        779: ("5ffa40f55876", ""),                                     # IInterface_AssetUserData
+    },
+    "Runtime/Engine/Classes/Materials/MaterialInstance.h": {
+        405: ("6f31fc8a091e", NONVIRTUAL),
+        591: ("a9da910baacd", NONVIRTUAL),
+    },
+    # UMaterial's members (ENGINE_DIFFERENCES #64). Its reflection lists no bContactShadows,
+    # bWriteOnlyAlpha, bUsedWithGeometryCache or CachedQualityLevelsUsed (TwoSided is bit 4 of
+    # 0x700, ours bit 5; bGenerateSphericalParticleNormals bit 1 of 0x73C, ours bit 2;
+    # bUsedWithStaticLighting bit 14, ours bit 16), and the image no MATUSAGE_GeometryCache
+    # (MATUSAGE_NiagaraMeshParticles is there). It lists the fork's
+    # MaterialSharedInputCollectionInfos at 0x790, after MaterialParameterCollectionInfos (0x780):
+    # its FMaterialSharedInputCollectionInfo (Z_Construct_UScriptStruct_..., 0x02479460) holds
+    # StateId at 0 and SharedInputCollection at 0x10. The destructor (0x020BF910) frees
+    # ExpressionTextureReferences at 0x8A8, releases ReleaseFence at 0x8A0, destroys
+    # LoadedMaterialResources at 0x830, a set at 0x7E0 (HashSize at 0x828, its hash at 0x820,
+    # bit array at 0x800, elements at 0x7E0: 4.19's EditorParameters, outside
+    # WITH_EDITORONLY_DATA) and the arrays at 0x790 to 0x760; GetMaterialResource (0x020C4D00)
+    # indexes MaterialResources[3][4] at 0x840 (ours 0x808), and the size is 0x8B8. The reference's
+    # GetQualityLevelUsage (0x020C54B0) calls GetQualityLevelNodeUsage and then tests
+    # SP_NumPlatforms: no cache.
+    "Runtime/Engine/Classes/Materials/Material.h": {
+        283: ("da39a3ee5e6b", "struct FMaterialSharedInputCollectionInfo { FGuid StateId; "
+                              "class UMaterialSharedInputCollection* SharedInputCollection; };"),
+        300: ("da39a3ee5e6b", "#undef Engine_Source_Runtime_Engine_Classes_Materials_Material_h_317_PRIVATE_PROPERTY_OFFSET"),
+        307: ("da39a3ee5e6b", "#define Engine_Source_Runtime_Engine_Classes_Materials_Material_h_317_PRIVATE_PROPERTY_OFFSET "
+                              "FORCEINLINE static uint32 __PPO__ShadingModel() { return STRUCT_OFFSET(UMaterial, ShadingModel); } "
+                              "FORCEINLINE static uint32 __PPO__ExpressionTextureReferences() { return STRUCT_OFFSET(UMaterial, ExpressionTextureReferences); }"),
+        466: ("bbec2678f900", ""),
+        467: ("f48ae46445cf", ""),                                     # bContactShadows
+        547: ("d3cde7e9c2c1", ""),
+        548: ("44e91e504cc1", ""),                                     # bWriteOnlyAlpha
+        631: ("3ade51484e16", ""),
+        632: ("74c9176cf6b2", ""),                                     # bUsedWithGeometryCache
+        777: ("da39a3ee5e6b", "\tTArray<FMaterialSharedInputCollectionInfo> MaterialSharedInputCollectionInfos;"),
+        853: ("f6b9602dc7ec", (855,)),                                 # EditorParameters
+        855: ("aff2c61c2d2f", "#if WITH_EDITORONLY_DATA"),
+        863: ("642d942dcd30", ""),
+        864: ("41630733ffdc", ""),                                     # CachedQualityLevelsUsed
+        902: ("5724502368f7", NONVIRTUAL),                             # IsScalarParameterUsedAsAtlasPosition
+        1625: ("a9da910baacd", NONVIRTUAL),                            # SaveShaderStableKeysInner
+    },
+    "Runtime/Engine/Private/Materials/Material.cpp": {
+        836: ("f90444b92afc", ""),                                     # bContactShadows = false
+        1221: ("14277421de03", ""),                                    # MATUSAGE_GeometryCache
+        1572: ("535c8d6a13a5", Blank(1575)),
+        1601: ("8016ae2d0ff8", ""),
+        1673: ("e16debe5c7c1", "\t\t|| Usage == MATUSAGE_Clothing;"),
+        1674: ("4c0b9199da96", ""),
+        3410: ("656f70b61e53", Blank(3415)),                           # CachedMaterialQualityNodeUsage
+        3468: ("586b73ffbc23", ""),
+        3470: ("f4659e38aca0", ""),
+        3471: ("d8445539357e", Blank(3482)),
+        5332: ("d8aa5f1f947a", ""),                                    # CanReferenceTexture
+        5333: ("d88f687d5907", "\t\t\tif (ReferencedTexture)"),
+        5335: ("e4bc469e2b6e", "\t\t\t\tInOutTextures.AddUnique(ReferencedTexture);"),
+    },
+    "Runtime/Engine/Private/Materials/MaterialShared.cpp": {
+        857: ("4d0ae0cf199b", ""),                                     # FMaterialResource::ShouldWriteOnlyAlpha
+        860: ("6bfe83e8fe36", ""),                                     # ::ShouldDoContactShadows
+        887: ("f5cf713e3b9b", Blank(890)),                             # ::IsUsedWithGeometryCache
+    },
+    GENERATED + "Build/Win64/UE4/Inc/Engine/Material.gen.cpp": {
+        1051: ("b00336db391a", Blank(1055)),                           # CachedQualityLevelsUsed
+        1271: ("cd277595dcad", Blank(1275)),                           # bUsedWithGeometryCache
+        1341: ("d24ea9218093", Blank(1345)),                           # bWriteOnlyAlpha
+        1416: ("2ecdfad0f6dc", Blank(1420)),                           # bContactShadows
+        1597: ("46a4e1564f80", Blank(1604)),
+        2070: ("4c45717b77cf", Blank(2080)),
+        2236: ("dcf03df986df", Blank(2247)),
+        2412: ("3b9247c52ad5", Blank(2424)),
+        2689: ("db5cf13a7021", ""),
+        2690: ("9cdd4579523c", ""),
+        2743: ("1d9033185c95", ""),
+        2757: ("7734ac7c5b0e", ""),
+        2774: ("e9a7128411f6", ""),
+    },
+    # UMaterialExpression has no virtual CanReferenceTexture (ENGINE_DIFFERENCES #65): in its
+    # vtable (0x037DCA00) GetReferencedTexture (slot 72, null) is followed by the two id getters
+    # (slots 73 and 74, ours 74 and 75), and the eight shifted expression classes' later slots are
+    # one lower. Its callers are 4.19's: UMaterial::AppendReferencedTextures (0x020C0FF0) and
+    # UMaterialFunction's (0x020C12D0) add each non-null GetReferencedTexture with AddUnique, and
+    # UMaterialExpression::NeedsLoadForClient (0x020C8CA0) returns GetReferencedTexture() != null.
+    "Runtime/Engine/Classes/Materials/MaterialExpression.h": {
+        239: ("a1b0d6d4ed8e", NONVIRTUAL),
+    },
+    "Runtime/Engine/Classes/Materials/MaterialExpressionCurveAtlasRowParameter.h": {
+        28: ("f14edd9c5a43", NONVIRTUAL),
+    },
+    "Runtime/Engine/Classes/Materials/MaterialExpressionFontSample.h": {
+        43: ("db84e2fcecd1", NONVIRTUAL),
+    },
+    "Runtime/Engine/Classes/Materials/MaterialExpressionTextureBase.h": {
+        55: ("db84e2fcecd1", NONVIRTUAL),
+    },
+    "Runtime/Landscape/Classes/Materials/MaterialExpressionLandscapeLayerBlend.h": {
+        93: ("db84e2fcecd1", NONVIRTUAL),
+    },
+    "Runtime/Landscape/Classes/Materials/MaterialExpressionLandscapeLayerSample.h": {
+        38: ("db84e2fcecd1", NONVIRTUAL),
+    },
+    "Runtime/Landscape/Classes/Materials/MaterialExpressionLandscapeLayerSwitch.h": {
+        51: ("db84e2fcecd1", NONVIRTUAL),
+    },
+    "Runtime/Landscape/Classes/Materials/MaterialExpressionLandscapeLayerWeight.h": {
+        50: ("db84e2fcecd1", NONVIRTUAL),
+    },
+    "Runtime/Landscape/Classes/Materials/MaterialExpressionLandscapeVisibilityMask.h": {
+        34: ("db84e2fcecd1", NONVIRTUAL),
+    },
+    "Runtime/Engine/Private/Materials/MaterialExpressions.cpp": {
+        603: ("b9d2b36ba608", "\treturn MutableThis->GetReferencedTexture() != nullptr;"),
+        10054: ("badf07d57517", ""),
+        10055: ("cc971baa799e", "\t\t\tif (ReferencedTexture)"),
+        10057: ("e4bc469e2b6e", "\t\t\t\tInOutTextures.AddUnique(ReferencedTexture);"),
+    },
 }
 
 

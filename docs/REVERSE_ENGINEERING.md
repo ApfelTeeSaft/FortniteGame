@@ -3037,6 +3037,164 @@ pass, from the compared manifests and without rebuilding, named each after the `
   not compare them.
 - The engine share (`module_split.py`): 40,730 of 87,414 functions (46.59 %), 40,603 before.
 
+### Twenty-sixth batch: 4.19's material classes (2026-12-08)
+
+**Choosing it.** After batch 25, `vtable_shifts.py` still found 22 classes with shifted slots.
+Fourteen of them are material classes:
+- `UMaterialInterface` and its five descendants are two slots short between
+  `GetScalarParameterDefault` (slot 82) and `SetForceMipLevelsToBeResident` (ours 137);
+- eight `UMaterialExpression` classes are one slot short after `ProcessConsoleExec`.
+
+The new near-miss survey (3,610 displacement-only near misses) also groups `UMaterial` (31) and
+`UMaterialInstance` (18). Most of their member offsets are `0x18` lower in the reference. The
+members of a shared base class differ, then, and the vtable calls (`+0x3F8` for `+0x408`) are
+two slots lower.
+
+**Measuring it** (ENGINE_DIFFERENCES #62–#66):
+- **The interface.** `UMaterial`'s reflection (`vtables.json`) lists one secondary vtable,
+  `0x037D9540` at `0x28`. Its 3 slots are a destructor thunk, `_getUObject` and a body that
+  saves `xmm6` (`OverrideBlendableSettings`): this is `IBlendableInterface`, so
+  `IInterface_AssetUserData` is absent. `UMaterialInterface`'s own reflection
+  (`Z_Construct_UClass_UMaterialInterface`, `0x024869B0`) lists one interface and no
+  `AssetUserData`. `SubsurfaceProfile` is at `0x30`, `LightmassSettings` at `0x40` and
+  `TextureStreamingData` at `0x58`; ours are `0x38`, `0x48` and `0x60`. Without the
+  interface's vptr and the array, our layout gives those offsets. Every reflected
+  `UMaterialInstance` property is then `0x18` below ours, as measured
+  (`PhysMaterial` `0x70`, `StaticParameters` `0x118`).
+- **Its vtable.** We aligned `UMaterialInstance`'s reference vtable (`0x037E9A70`) by its
+  bodies:
+  - `AppendReferencedTextures` (slot 106) is followed by an empty body, a folded
+    `return false` and `GetCastShadowAsMasked` (slot 109, ours 110). The empty body is
+    `GetLightingGuidChain` and the false one `UpdateLightmassTextureTracking`, whose
+    editor-only contents shipping drops. `UMaterialInterface`'s own slot 107 is the same empty
+    body. 4.20's `SaveShaderStableKeysInner` is a `PURE_VIRTUAL` there, which would be a
+    fatal-error body like its `GetGroupSortPriority` (`0x01A662F0`, line `0x1B9`).
+  - `GetScalarParameterValue` (slot 114, `bOveriddenOnly` in `r9b`) is followed by a false
+    `GetScalarCurveParameterValue`, then `GetVectorParameterValue` (116, `r9b` again):
+    4.20's `IsScalarParameterUsedAsAtlasPosition` is absent.
+  - `GetRefractionSettings` (123, ours 125) compares the linker version with `0x120`
+    (`VER_UE4_REFRACTION_BIAS_TO_REFRACTION_DEPTH_BIAS`, 214 + 74).
+    `SetForceMipLevelsToBeResident` (`0x020FA440`) is slot 135, ours 137.
+
+  The image holds no stable shader key string (`StableInfo`, `scl.csv`), no
+  `UCurveLinearColorAtlas` and no curve atlas expression. It does hold
+  `UMaterialExpressionChannelMaskParameter`, and the slot after `GetVectorParameterValue`
+  takes three arguments: `IsVectorParameterUsedAsChannelMask` is there. The protector rewrote
+  the folded `return false` (`0x013655E0`) as two jumps to `xor al, al`.
+- **`UMaterial`.**
+  - **Bits.** Its reflection lists no `bContactShadows`, `bWriteOnlyAlpha` or
+    `bUsedWithGeometryCache`, the bits whose `FMaterialResource` getters an earlier batch found
+    absent (#20). `TwoSided` is bit 4 of `0x700` (ours bit 5), and `bUsedWithStaticLighting`
+    bit 14 of `0x73C` (ours 16). The image holds no `MATUSAGE_GeometryCache` (it holds
+    `MATUSAGE_NiagaraMeshParticles`).
+  - **Shared input array.** The reflection also lists the fork's
+    `MaterialSharedInputCollectionInfos` at `0x790`, after `MaterialParameterCollectionInfos`.
+    Its struct holds `StateId` and `SharedInputCollection` (`0x10`), and the image has
+    `UMaterialSharedInputCollection` and get/set shared input expressions.
+  - **The destructor** (`0x020BF910`) frees `ExpressionTextureReferences` at `0x8A8`, releases
+    `ReleaseFence` at `0x8A0` and destroys `LoadedMaterialResources` at `0x830`. It then
+    destroys a set at `0x7E0`: it zeroes `HashSize` at `0x828`, frees the hash at `0x820` and
+    the bit array's heap at `0x800`, and empties the elements at `0x7E0`. Last, it frees the
+    four arrays from `0x790` down to `0x760`. A set of `0x50` bytes after
+    `DefaultMaterialInstances` (`0x7C8`) is 4.19's `EditorParameters`, which 4.20 compiles only
+    with editor data.
+  - **No quality cache.** The reflection has no `CachedQualityLevelsUsed`, and the reference's
+    `GetQualityLevelUsage` (`0x020C54B0`) calls `GetQualityLevelNodeUsage` and then tests
+    `SP_NumPlatforms` (28).
+  - **Resources.** `GetMaterialResource` (`0x020C4D00`) indexes `MaterialResources[3][4]` at
+    `0x840` (ours `0x808`). The deleting destructor frees `0x8B8` bytes.
+- **The expression vtable.** In `UMaterialExpression`'s vtable (`0x037DCA00`),
+  `GetReferencedTexture` (slot 72, folded null) is followed by the two id getters (thread-safe
+  statics, slots 73 and 74). 4.20's `CanReferenceTexture` is absent. Its callers are 4.19's:
+  - `UMaterial::AppendReferencedTextures` (`0x020C0FF0`) and `UMaterialFunction`'s
+    (`0x020C12D0`) call `GetReferencedTexture` (`+0x240`) and add a non-null texture with
+    `AddUnique`;
+  - `UMaterialExpression::NeedsLoadForClient` (`0x020C8CA0`) is `GetReferencedTexture() != nullptr`.
+- **The parameter values.** `FScalarParameterValue`, `FVectorParameterValue`,
+  `FTextureParameterValue` and `FFontParameterValue` keep a reflected `FName ParameterName` at
+  0 in shipping, where 4.20 has an editor-only `ParameterName_DEPRECATED`.
+  `FScalarParameterValue` is `0x30` bytes, ours `0x28`.
+
+**Modelled** (`tools/engine/layout.py`):
+- `UMaterialInterface` implements `IBlendableInterface` alone. Its `AssetUserData`, the three
+  overrides, their definitions and their generated records are removed.
+- `SaveShaderStableKeysInner` and `IsScalarParameterUsedAsAtlasPosition` are non-virtual,
+  with their `UMaterial` and `UMaterialInstance` overrides.
+- `UMaterial` without the three bits, `MATUSAGE_GeometryCache` or the quality cache:
+  - their generated records and uses are removed (the constructor's, the usage switches', the
+    serialization's and `GetQualityLevelUsage`'s);
+  - `FMaterialResource`'s three getter definitions, which read the bits, are removed.
+- `EditorParameters` is moved out of `WITH_EDITORONLY_DATA`.
+- `MaterialSharedInputCollectionInfos` is added, unreflected, with a plain struct of the
+  reference's two members.
+- `UMaterialExpression::CanReferenceTexture` is non-virtual, with its eight overrides (five of
+  them landscape expressions), and its three callers are 4.19's.
+- The generated headers declare private property offsets (`__PPO__AssetUserData`,
+  `__PPO__CachedQualityLevelsUsed`) inside `GENERATED_UCLASS_BODY`, and generated headers are
+  not patched. Each header therefore redefines that macro, without the removed member, on
+  blank lines before its class.
+
+**Measured, not modelled.** The four parameter value structs' shipping `ParameterName`. The
+atlas code in `UMaterialInstance` and `FMaterialUniformExpression`s still compiles, now calling
+the non-virtual functions.
+
+**Rotated names.** `UMaterialInterface`'s three asset user data functions were exact at
+`0x01E4F2C0`, `0x01E58290` and `0x01E64C20`. Their bodies are those of every class that keeps
+the array, so `map.py` placed them by name order. Without them, the three addresses carry
+`UAnimationAsset`'s names, still exact.
+
+**Placements corrected.** Two functions were placed at another class's body before this batch,
+both as relocation-equivalent:
+- `UMaterial`'s deleting destructor at `0x00B478E0`, a body that frees `0x880` bytes (our old
+  `UMaterial` size) and lies in the game's region;
+- `UMaterialInstanceConstant`'s `FVTableHelper` constructor at `0x01D52920`, a body that stores
+  three vtable pointers (at `0`, `0x28` and `0x30`), as our 4.20 class did.
+
+Both bodies now differ from ours. `UMaterial`'s destructor (`0x020BF910`) and deleting
+destructor (`0x020C00E0`) are placed where they were measured, as relocation-equivalent.
+`map.py` now gives `0x01D52920` to `UInterpTrackAudioMaster`'s helper constructor, as partial.
+The vtable fields of `UInterpTrackAudioMaster`'s other constructor (`0x02041070`) are then
+resolved to that body's vtables, and it went from relocation-equivalent to partial; its code is
+unchanged. Unplaced, `0x00B478E0` is classed by its region, as game, so the engine count has one
+function fewer.
+
+**Results.**
+- 60,748 exact (60,650 before): 102 more and 4 fewer. 89 of the 102 were not placed before; 13
+  were relocation-equivalent.
+- **The 102:**
+  - Engine 98: `UMaterialInstance` 25, `UMaterial` 22, `FMaterialResource` 9 and
+    `UMaterialInterface` 5. 11 more are free functions and deleting destructors
+    (`AddMaterialRefsForActor`, `AddMaterialRefsForComponent`, `IteratePostProcessMaterialNodes`,
+    `IsStreamingTexture`, ...). The other 26 are in 21 classes: `FMaterialInstanceResource`,
+    `UMaterialInstanceDynamic`, `FDefaultMaterialInstance`, `UStaticMeshComponent`,
+    `UPrimitiveComponent::GetUsedTextures`, `UMaterialExpressionTextureBase`'s constructor, ...;
+  - Landscape 2 (`ULandscapeMaterialInstanceConstant::HasOverridenBaseProperties` and a deleting
+    destructor), CoreUObject 1 and `UMaterial::GetPrivateStaticClass`.
+- **The 4** (exact to relocation-equivalent) differ from the reference in no byte. In each, one
+  data field that `compare.py` resolves from neighbours in the same object's section now takes
+  the other side's prediction, which the reference does not hold. `compare.py` takes no field it
+  cannot confirm, so each field stays unresolved:
+  - the task vtable in `FMaterialInstanceResource::GameThread_SetParent`'s render command
+    `ExecuteTask` (`0x020E4B30`). `FMaterialInstanceResource`'s constructor is newly exact, so
+    its vtable is now an observed neighbour, and the longer run decides. In our object the
+    `GameThread_Destroy` command's task vtable (`0x10` bytes) lies between the two. In the
+    reference it does not: `FMaterialInstanceResource`'s 14-slot vtable (`0x037EA8A0`) is
+    followed directly by the task vtable (`0x037EA910`);
+  - three `.data` statics in `FOpenGLBase::ProcessQueryGLInt` (`0x01A11C40`), where the run of
+    observed neighbours on the wrong side is now the longer;
+  - `GForceDefaultMaterial` in `ToggleForceDefaultMaterial` (`0x02313290`), where both sides
+    now predict wrongly (`+8` and `-0x3C`);
+  - a string literal in `UBaseMediaSource::GetAssetRegistryTags` (`0x025D8790`), which no
+    neighbour now predicts.
+- 32 more functions are placed as relocation-equivalent (Engine 30, Landscape 2).
+- `map.py` places 34,291 engine functions (34,171 before). In the Engine module, functions whose
+  masked bytes match exactly one reference function rose from 16,227 to 16,342.
+- `vtable_shifts.py` on the compared manifests: of 1,438 classes, 8 still have shifted slots
+  (22 before). The 14 material classes line up, with `UMaterialInstance`'s parameter getters,
+  which the twenty-fourth batch had measured in another order.
+- The engine share (`module_split.py`): 40,828 of 87,413 functions (46.71 %), 40,730 of 87,414
+  before.
+
 ## Engine and game shares (`tools/analysis/module_split.py`, 2026-12-08)
 
 The progress denominator mixes engine code, game code and prebuilt libraries. `module_split.py`
@@ -3086,20 +3244,21 @@ SubtitlesWidgets, TencentTSS, UACCommon and Vivox.
   identical to a library's) still place a few anchors among the libraries; without the density
   rule the libraries would start at `0x029885C0`.
 
-**Results** (after the twenty-fifth batch):
+**Results** (after the twenty-sixth batch):
 
 | Group | Functions | Exact | % | Relocation-equivalent | Partial | Not placed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| engine | 87,414 | 40,730 | 46.59 | 10,978 | 290 | 35,416 |
-| game | 51,883 | 19,918 | 38.39 | 304 | 1 | 31,660 |
+| engine | 87,413 | 40,828 | 46.71 | 10,998 | 292 | 35,295 |
+| game | 51,884 | 19,918 | 38.39 | 304 | 1 | 31,661 |
 | third-party | 13,622 | 0 | 0.00 | 0 | 0 | 13,622 |
 | eh-tail | 4,800 | 2 | 0.04 | 0 | 0 | 4,798 |
-| all | 157,719 | 60,650 | 38.45 | 11,282 | 291 | 85,496 |
+| all | 157,719 | 60,748 | 38.52 | 11,302 | 293 | 85,376 |
 
 1,221 functions lie between anchors of different groups: 682 were classed engine and 539 game.
-The engine share is the one to quote for engine code that is not part of the game: 40,730 of
-87,414 functions (46.59 %). After the twenty-fourth batch it was 40,603 (46.45 %), after the
-twenty-third 40,389 of 87,412 (46.21 %), and before it 39,715 of 87,450 (45.41 %).
+The engine share is the one to quote for engine code that is not part of the game: 40,828 of
+87,413 functions (46.71 %). After the twenty-fifth batch it was 40,730 of 87,414 (46.59 %), after
+the twenty-fourth 40,603 (46.45 %), after the twenty-third 40,389 of 87,412 (46.21 %), and before
+it 39,715 of 87,450 (45.41 %).
 
 **Limits.**
 - The split is by region, not by symbol: an engine inline or template copy that `map.py` has not
