@@ -11,10 +11,10 @@
  "groups": {
   "engine": {
    "functions": 87414,
-   "exact": 40603,
-   "relocation-equivalent": 10941,
-   "partial": 289,
-   "unplaced": 35581
+   "exact": 40730,
+   "relocation-equivalent": 10978,
+   "partial": 290,
+   "unplaced": 35416
   },
   "game": {
    "functions": 51883,

@@ -51,8 +51,11 @@ UBT_CONFIG_XML = """<?xml version="1.0" encoding="utf-8" ?>
 # GetPrivateStaticClass, 0x024C64B0), ours 0x238, and its constructor (0x01F2B360) initializes
 # TransformUpdated at 0x260, 0x270 and 0x280 where ours does at 0x220, 0x228 and 0x230. With
 # both set to 0 our constructor equals it apart from relocations.
+# The D3D11 RHI is built without NVIDIA Aftermath (ENGINE_DIFFERENCES #61): the image holds no
+# GFSDK_Aftermath import or string, and the reference's FD3D11DynamicRHI keeps its device at 0x88,
+# right after its device context (0x80), where ours has the Aftermath context handle between them.
 PROJECT_DEFINITIONS = {"USE_LOGGING_IN_SHIPPING": "1", "USE_SMALL_DELEGATES": "0",
-                       "USE_SMALL_MULTICAST_DELEGATES": "0"}
+                       "USE_SMALL_MULTICAST_DELEGATES": "0", "NV_AFTERMATH": "0"}
 
 
 def export(force: bool = False) -> Path:

@@ -598,7 +598,13 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         379: ("229ba4e30a18", NONVIRTUAL),
         447: ("97e86ff7dfaf", NONVIRTUAL),
         448: ("b8c481d81021", NONVIRTUAL),
+        # 4.19's RHI command context (ENGINE_DIFFERENCES #57, #59, #60; see the entries at the end)
+        534: ("6cc28d27bb95", "		if (GSupportsDepthBoundsTest)"),            # no cached depth bounds
+        541: ("21d4e2f23844", "		if (GSupportsDepthBoundsTest)"),
+        568: ("559d0814d8b4", Blank(571)),                               # no stored render pass info
         575: ("7ee9f3cad4a7", NONVIRTUAL),
+        736: ("401c2c7ac969", ""),                                       # RequestedOcclusionQueriesInBatch
+        737: ("dba4895545bd", ""),                                       # ActualOcclusionQueriesInBatch
     },
     "Runtime/D3D12RHI/Private/D3D12RHIPrivate.h": {
         254: ("229ba4e30a18", NONVIRTUAL),
@@ -1512,6 +1518,72 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
     "Runtime/Engine/Classes/GameFramework/CharacterMovementComponent.h": {
         1813: ("2fab58fef1f4", NONVIRTUAL),
         1842: ("5a2498819f78", NONVIRTUAL),
+    },
+    # 4.19's RHI command context (ENGINE_DIFFERENCES #57). The reference's FD3D11DynamicRHI
+    # constructor stores its vtables at 0x03546020 (primary, 202 slots like ours), 0x03546670
+    # (the command context, 92 slots; ours 89) and 0x03546950 (the deprecated context, 4 slots;
+    # ours 5). Its device context is at 0x80 and its device at 0x88 (ours 0x1E0 and 0x1F0; 71 near
+    # misses read them): IRHICommandContext has no FRHIRenderPassInfo (0x160 bytes; 4.19's render
+    # passes were objects, and the context vtable's last 7 slots are their functions, not 4.20's
+    # 5: measured, not modelled), and the Aftermath handle is not compiled (NV_AFTERMATH=0,
+    # tools/engine/ue_target.py). 4.20's RHIEndRenderPass resolves from the stored info; without
+    # it those bodies are empty. The context vtable lines up with ours slot for slot up to
+    # RHIUpdateTextureReference but for one extra empty virtual: the reference's slots 0xD8 and
+    # 0xE0 both hold the folded empty body (0x0126F320) where ours has RHIDiscardRenderTargets
+    # alone, in D3D11's vtable and in OpenGL's (0x035F1980). Its name and which of the two it is
+    # are not known (4.18's RHIPollOcclusionQueries had an empty default there; unconfirmed).
+    "Runtime/RHI/Public/RHIContext.h": {
+        252: ("5f6e258f6ca2", "	virtual void RHIEndRenderQuery(FRenderQueryRHIParamRef RenderQuery) = 0; "
+                              "virtual void RHIUnidentifiedEmptySlot() {}"),
+        581: ("295d3cd7fa9b", ""),
+        586: ("e20256f25e95", Blank(601)),
+        637: ("0bc66f0a4cc9", ""),
+    },
+    "Runtime/D3D12RHI/Private/D3D12CommandContext.h": {
+        334: ("559d0814d8b4", Blank(337)),
+    },
+    "Runtime/OpenGLDrv/Private/OpenGLRenderTarget.cpp": {
+        1141: ("86dbcffecc43", Blank(1145)),
+    },
+    "Runtime/VulkanRHI/Private/VulkanRenderTarget.cpp": {
+        1474: ("295d3cd7fa9b", ""),
+        1502: ("fed8a1768bf7", "	if (false)"),
+    },
+    # 4.19's D3D11 state cache has no depth bounds (ENGINE_DIFFERENCES #59): RHISetViewport
+    # (0x01611490) reads the cached viewport at 0x18F0 (ours 0x1A68), 0x178 below ours where the
+    # device and its context are 0x168 and 0x160 below; StateCache's own device context follows
+    # its vtable pointer directly. The two 4.20 setters test GSupportsDepthBoundsTest alone.
+    "Runtime/Windows/D3D11RHI/Private/D3D11StateCachePrivate.h": {
+        65: ("9ff66865977e", Blank(67)),
+    },
+    "Runtime/Windows/D3D11RHI/Private/D3D11StateCache.cpp": {
+        307: ("41c55d94fc1c", Blank(309)),
+    },
+    "Runtime/Windows/D3D11RHI/Private/D3D11Commands.cpp": {
+        1954: ("9692465f8cac", Blank(1956)),
+    },
+    # FD3D11DynamicRHI without 4.20's occlusion query batch counters (ENGINE_DIFFERENCES #60):
+    # RHIBeginScene (0x01606D70) increments SceneFrameCounter at this+0x3E18 and stores
+    # ResourceTableFrameCounter at this+0x3E20 (its this is the context, 0x18 in; ours 0x3F90 and
+    # 0x3FA0): one int32, PresentCounter, lies between them where ours has three, and the bound
+    # uniform buffers follow at 0x3E40 (ours 0x3FC0).
+    "Runtime/Windows/D3D11RHI/Private/D3D11Query.cpp": {
+        17: ("9bdeb10f4d43", Blank(19)),
+        24: ("869e0896d528", Blank(25)),
+        87: ("41631a82548e", ""),
+    },
+    # 4.19's FRHITexture has no virtual GetSizeXYZ (ENGINE_DIFFERENCES #58): the reference's
+    # FD3D11TextureReference vtable (0x03545C98) has 9 slots, GetTextureReference (0x020EC430) at
+    # 0x28, two folded null getters, then GetTextureBaseRHI (0x01653D60) at 0x40 where ours has it
+    # at 0x48; 28 near misses in the D3D11, D3D12 and Vulkan RHIs call +0x40 for our +0x48. Made
+    # non-virtual, not removed: 4.20's two callers still compile.
+    "Runtime/RHI/Public/RHIResources.h": {
+        462: ("cfdec5ddd644", NONVIRTUAL),
+        613: ("c3fac14410e4", NONVIRTUAL),
+        648: ("c3fac14410e4", NONVIRTUAL),
+        684: ("c3fac14410e4", NONVIRTUAL),
+        712: ("c3fac14410e4", NONVIRTUAL),
+        737: ("c3fac14410e4", NONVIRTUAL),
     },
 }
 

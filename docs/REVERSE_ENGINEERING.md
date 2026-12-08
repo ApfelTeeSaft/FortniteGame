@@ -2928,7 +2928,116 @@ the cycle run again. `vtable_shifts.py` now warns about such bodies.
 - The engine share (`module_split.py`): 40,603 of 87,414 functions (46.45 %), 40,389 of 87,412
   before.
 
-## Engine and game shares (`tools/analysis/module_split.py`, 2026-12-07)
+### Twenty-fifth batch: 4.19's RHI command context and texture vtable (2026-12-08)
+
+**Choosing it.** After batch 24, `vtable_shifts.py` still found 22 shifted classes, mostly the
+material classes. The new survey (3,703 displacement-only near misses) was led by
+`FD3D11DynamicRHI`: 71 near misses. 53 of them read the device context at `0x1E0` where the
+reference reads `0x80`, and 91 accesses read the device at `0x1F0` where the reference reads
+`0x88`. OpenGL's near misses show the same `0x160` (`0x31C` → `0x1BC`).
+`IRHICommandContext` is the base both RHIs share. An earlier batch had measured the reference's
+class size (`0x17CB8` bytes, ours `0x17E38`) without modelling it.
+
+**Measuring it** (ENGINE_DIFFERENCES #57–#61):
+- **The vtables.** `FD3D11DynamicRHI`'s constructor (`0x015F7A80`) and destructor (`0x015F9410`)
+  each store three vtables. They are unplaced, but lie in name order between
+  `FD3D11DynamicBuffer`'s constructor and `FD3D11EventNode`'s, and after `FD3D11DynamicBuffer`'s
+  destructor:
+  - `0x03546020`: 202 slots, like ours, aligned one to one;
+  - `0x03546670`: the command context, 92 slots (ours 89);
+  - `0x03546950`: the deprecated context, 4 slots (ours 5; no `RHIEnableDepthBoundsTest(bool)`).
+
+  RTTI is off, so the vtables follow one another with nothing between them.
+- **The context vtable.** A global alignment of our slots with the reference's (bodies compared
+  by normalised instructions) matches ours up to `RHIUpdateTextureReference`, with one
+  exception. The reference's slots `0xD8` and `0xE0` both hold the folded empty body
+  (`0x0126F320`), where ours has `RHIDiscardRenderTargets` alone. OpenGL's context vtable
+  (`0x035F1980`, located through its near misses) has the same pair. So 4.19 has one more empty
+  virtual there. Its name, and which of the two slots it is, are not known. 4.18's
+  `RHIPollOcclusionQueries` had an empty default at about that place, but nothing in the image
+  confirms it. After `RHIUpdateTextureReference` the reference has 7 slots where 4.20 has 5. They
+  are RHI module bodies, one of which allocates `0x28` bytes: 4.19's render passes were objects.
+  Its slot `0x298` holds a body unlike our `RHISetDepthBounds`, which fits 4.19's single
+  `RHIEnableDepthBoundsTest(bool, float, float)`.
+- **The members.** We compiled `FD3D11DynamicRHI`'s layout (`/d1reportSingleClassLayout`) and
+  tabulated every D3D11 near miss by our offset and delta:
+  - `0x1E0` → −`0x160`: no `FRHIRenderPassInfo` (`0x160` bytes) after the context's two
+    vtable pointers.
+  - `0x1F0` → −`0x168`: no Aftermath context handle. The image holds no `GFSDK_Aftermath`
+    import or string.
+  - From the state cache's members on, −`0x178`: 4.20's `FD3D11StateCacheBase` opens with
+    `bDepthBoundsEnabled`, `DepthBoundsMin` and `DepthBoundsMax` (`0x10` bytes with padding)
+    before its device context. `RHISetViewport` (`0x01611490`) reads the cached viewport at
+    `0x18F0`, ours at `0x1A68`.
+  - From `0x3FC0` on, −`0x180`. The context-vtable functions run with the context's `this`, 0x18
+    bytes into the object. `RHIBeginScene` (`0x01606D70`) increments `SceneFrameCounter` at
+    `+0x3E18` and stores `ResourceTableFrameCounter` at `+0x3E20`; ours are at `+0x3F90` and
+    `+0x3FA0`. The reference has one `int32` between them (`PresentCounter`) where ours has
+    three: 4.19 has no `RequestedOcclusionQueriesInBatch` or `ActualOcclusionQueriesInBatch`.
+- **The texture vtable.** 28 near misses in the D3D11, D3D12 and Vulkan RHIs call `+0x40` on a
+  texture where ours call `+0x48` (`GetTextureBaseRHI`). The reference's
+  `FD3D11TextureReference` vtable (`0x03545C98`) has 9 slots: `GetTextureReference`
+  (`0x020EC430`, `mov rax, rcx`) at `0x28`, two folded null getters (`GetNativeResource`,
+  `GetNativeShaderResourceView`), then `GetTextureBaseRHI` (`0x01653D60`) at `0x40`. 4.20's
+  `GetSizeXYZ` (ours `0x30`) is not virtual in 4.19.
+
+**Modelled** (`tools/engine/layout.py`, and `NV_AFTERMATH=0` in `tools/engine/ue_target.py`):
+- `IRHICommandContext` without `RenderPassInfo`, so 4.20's `RHIEndRenderPass` bodies (the
+  context's, D3D11's, D3D12's, OpenGL's and Vulkan's) do not resolve or end occlusion batches
+  from it;
+- an empty virtual, `RHIUnidentifiedEmptySlot`, after `RHIEndRenderQuery`;
+- `FD3D11StateCacheBase` without the depth bounds; 4.20's two setters test
+  `GSupportsDepthBoundsTest` alone;
+- `FD3D11DynamicRHI` without the batch counters; the batch begin and end functions do nothing;
+- `NV_AFTERMATH=0`;
+- `FRHITexture::GetSizeXYZ` and its five overrides non-virtual.
+
+**Measured, not modelled.** The context vtable's tail: after `RHIUpdateTextureReference` the
+reference has 7 slots where ours has 4.20's 5 render pass slots, its depth bounds function is the
+single `RHIEnableDepthBoundsTest(bool, float, float)`, and its deprecated context has 4 slots
+(ours 5).
+
+Compiled, our `FD3D11DynamicRHI` is `0x17CB8` bytes, the reference's size. Its device context
+(`0x80`), device (`0x88`), state cache (`0x90`), frame counters (`0x3E30`, `0x3E38`) and bound
+uniform buffers (`0x3E40`) lie where the reference's do, and the context vtable lines up slot for
+slot up to the render pass tail. In the map step, functions whose masked bytes match exactly one
+reference function rose from 265 to 387 in the D3D11 RHI and from 369 to 382 in the RHI module.
+The other RHIs gained 3 to 6 each (OpenGL 489 → 495, D3D12 485 → 488, Vulkan 466 → 472).
+
+**Names that were rotated.** The RHI's `FRHICommandSetLocalUniformBuffer` and
+`FRHICommandSetShaderParameter` `Execute` bodies, one per shader type, differ only in which
+context slot they call (that type's `RHISetShaderUniformBuffer` or `RHISetShaderParameter`
+overload). While our context vtable lacked the empty slot, each of ours called the slot one below
+the reference's and matched another type's body, so 8 exact addresses carried rotated names. With
+the slot modelled, each body's masked bytes match one reference body, and `map.py` places them in
+the image's name order: Compute, Domain, Geometry, Hull, Pixel and Vertex (`0x01A25D30`–`0x01A25EC0`
+for the uniform buffers). Both Vertex bodies are newly exact. The Renderer's `ExecuteAndDestruct`
+wrappers differ only in which `Execute` they call, a relocation, so `map.py` decides between them
+by the exact names already in the manifests. The first cycle did that with the committed, rotated
+names and lost 4 of them (exact to partial), standing at 60,645 exact. A second map and compare
+pass, from the compared manifests and without rebuilding, named each after the `Execute` it calls:
+- Pixel's at `0x015EBE50`;
+- Compute, Domain, Geometry, Hull and Vertex at `0x0194D230`–`0x0194D2B0`, Vertex's newly placed.
+
+**Results** (after the second pass).
+- 60,650 exact (60,523 before): 127 more and none lost. 118 of the 127 were not placed before; 9
+  were relocation-equivalent. 12 exact addresses changed name (above).
+- **The 127:**
+  - D3D11 RHI 98: `FD3D11DynamicRHI` 81, `FD3D11EventNode` and `FD3D11EventNodeFrame` 3 each,
+    `FD3DGPUProfiler` 2, 3 free functions, and 6 in other classes;
+  - RHI 11: command `Execute` bodies, each calling one context virtual after the new slot
+    (`FRHICommandDrawPrimitive`, `FRHICommandSetViewport`, `FRHICommandSetRenderTargets`, ...);
+  - Vulkan 6, OpenGL 4, NullDrv 2, SlateRHIRenderer 2, Engine 2, and D3D12 and Renderer 1 each.
+- 46 more functions are placed as relocation-equivalent: D3D11 RHI 39 (`FD3D11DynamicRHI` 29),
+  NullDrv and Vulkan 2 each, and D3D12, OpenGL and RHI 1 each. None was lost.
+  `FD3DGPUProfiler::EndFrame` (`0x015FF900`) is newly placed as partial.
+- `map.py` places 34,171 engine functions (34,006 before).
+- `vtable_shifts.py` on the compared manifests: of 1,438 classes, the same 22 as after the
+  twenty-fourth batch still have shifted slots. The RHI's classes are not reflected, so it does
+  not compare them.
+- The engine share (`module_split.py`): 40,730 of 87,414 functions (46.59 %), 40,603 before.
+
+## Engine and game shares (`tools/analysis/module_split.py`, 2026-12-08)
 
 The progress denominator mixes engine code, game code and prebuilt libraries. `module_split.py`
 puts each of its primary `.pdata` functions in one of four groups and writes the counts to
@@ -2977,20 +3086,20 @@ SubtitlesWidgets, TencentTSS, UACCommon and Vivox.
   identical to a library's) still place a few anchors among the libraries; without the density
   rule the libraries would start at `0x029885C0`.
 
-**Results** (after the twenty-fourth batch):
+**Results** (after the twenty-fifth batch):
 
 | Group | Functions | Exact | % | Relocation-equivalent | Partial | Not placed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| engine | 87,414 | 40,603 | 46.45 | 10,941 | 289 | 35,581 |
+| engine | 87,414 | 40,730 | 46.59 | 10,978 | 290 | 35,416 |
 | game | 51,883 | 19,918 | 38.39 | 304 | 1 | 31,660 |
 | third-party | 13,622 | 0 | 0.00 | 0 | 0 | 13,622 |
 | eh-tail | 4,800 | 2 | 0.04 | 0 | 0 | 4,798 |
-| all | 157,719 | 60,523 | 38.37 | 11,245 | 290 | 85,661 |
+| all | 157,719 | 60,650 | 38.45 | 11,282 | 291 | 85,496 |
 
 1,221 functions lie between anchors of different groups: 682 were classed engine and 539 game.
-The engine share is the one to quote for engine code that is not part of the game: 40,603 of
-87,414 functions (46.45 %). After the twenty-third batch it was 40,389 of 87,412 (46.21 %), and
-before it 39,715 of 87,450 (45.41 %).
+The engine share is the one to quote for engine code that is not part of the game: 40,730 of
+87,414 functions (46.59 %). After the twenty-fourth batch it was 40,603 (46.45 %), after the
+twenty-third 40,389 of 87,412 (46.21 %), and before it 39,715 of 87,450 (45.41 %).
 
 **Limits.**
 - The split is by region, not by symbol: an engine inline or template copy that `map.py` has not
