@@ -1631,6 +1631,16 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         779: ("5ffa40f55876", ""),                                     # IInterface_AssetUserData
     },
     "Runtime/Engine/Classes/Materials/MaterialInstance.h": {
+        # The parameter value structs keep 4.20's ParameterName_DEPRECATED in shipping, reflected as
+        # ParameterName (ENGINE_DIFFERENCES #66; see the twenty-seventh batch's MaterialInstance.gen.cpp).
+        64: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        67: ("da39a3ee5e6b", "#if WITH_EDITORONLY_DATA"),   # 
+        108: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        111: ("236b2c747eac", ""),   # #endif
+        149: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        152: ("236b2c747eac", ""),   # #endif
+        190: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        193: ("236b2c747eac", ""),   # #endif
         405: ("6f31fc8a091e", NONVIRTUAL),
         591: ("a9da910baacd", NONVIRTUAL),
     },
@@ -1743,6 +1753,179 @@ PATCHES: dict[str, dict[int, tuple[str, object]]] = {
         10054: ("badf07d57517", ""),
         10055: ("cc971baa799e", "\t\t\tif (ReferencedTexture)"),
         10057: ("e4bc469e2b6e", "\t\t\t\tInOutTextures.AddUnique(ReferencedTexture);"),
+    },
+    # 4.19's material parameter values (ENGINE_DIFFERENCES #66). The reference's struct records
+    # (Z_Construct_UScriptStruct_FScalarParameterValue 0x02487560, FVectorParameterValue 0x024875C0,
+    # FTextureParameterValue 0x02487590, FFontParameterValue 0x02487380) list ParameterName at 0, flags
+    # 0x0010000020000000 (deprecated, not editor-only), ParameterInfo at 8 and the value at 0x18; sizes
+    # 0x30, 0x38, 0x30 and 0x38. UMaterialInstance::GetScalarParameterValue (0x020EAE40) steps 0x30 through
+    # ScalarParameterValues and reads the value at +0x18. UHT strips _DEPRECATED from a property's name
+    # and sets the deprecated flag, so this is 4.20's ParameterName_DEPRECATED without its editor-only
+    # guard. Its records are compiled in shipping, without the editor-only flag; FScalarParameterValue's
+    # AtlasData stays editor-only, its records moved after ParameterName's.
+    GENERATED + "Build/Win64/UE4/Inc/Engine/MaterialInstance.gen.cpp": {
+        78: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        83: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        127: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        133: ("1340216bb097", "\tconst UE4CodeGen_Private::FNamePropertyParams Z_Construct_UScriptStruct_FFontParameterValue_Statics::NewProp_ParameterName = { UE4CodeGen_Private::EPropertyClass::Name, \"ParameterName\", RF_Public|RF_Transient|RF_MarkAsNative, (EPropertyFlags)0x0010000020000000, 1, nullptr, STRUCT_OFFSET(FFontParameterValue, ParameterName_DEPRECATED), METADATA_PARAMS(Z_Construct_UScriptStruct_FFontParameterValue_Statics::NewProp_ParameterName_MetaData, ARRAY_COUNT(Z_Construct_UScriptStruct_FFontParameterValue_Statics::NewProp_ParameterName_MetaData)) };"),   # const UE4CodeGen_Private::FNamePropertyParams Z_Construct_UScriptStruc
+        134: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        140: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        142: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        208: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        213: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        250: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        256: ("8ed19d260fd3", "\tconst UE4CodeGen_Private::FNamePropertyParams Z_Construct_UScriptStruct_FTextureParameterValue_Statics::NewProp_ParameterName = { UE4CodeGen_Private::EPropertyClass::Name, \"ParameterName\", RF_Public|RF_Transient|RF_MarkAsNative, (EPropertyFlags)0x0010000020000000, 1, nullptr, STRUCT_OFFSET(FTextureParameterValue, ParameterName_DEPRECATED), METADATA_PARAMS(Z_Construct_UScriptStruct_FTextureParameterValue_Statics::NewProp_ParameterName_MetaData, ARRAY_COUNT(Z_Construct_UScriptStruct_FTextureParameterValue_Statics::NewProp_ParameterName_MetaData)) };"),   # const UE4CodeGen_Private::FNamePropertyParams Z_Construct_UScriptStruc
+        257: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        262: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        264: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        330: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        335: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        372: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        378: ("730160d476a4", "\tconst UE4CodeGen_Private::FNamePropertyParams Z_Construct_UScriptStruct_FVectorParameterValue_Statics::NewProp_ParameterName = { UE4CodeGen_Private::EPropertyClass::Name, \"ParameterName\", RF_Public|RF_Transient|RF_MarkAsNative, (EPropertyFlags)0x0010000020000000, 1, nullptr, STRUCT_OFFSET(FVectorParameterValue, ParameterName_DEPRECATED), METADATA_PARAMS(Z_Construct_UScriptStruct_FVectorParameterValue_Statics::NewProp_ParameterName_MetaData, ARRAY_COUNT(Z_Construct_UScriptStruct_FVectorParameterValue_Statics::NewProp_ParameterName_MetaData)) };"),   # const UE4CodeGen_Private::FNamePropertyParams Z_Construct_UScriptStruc
+        379: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        384: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        386: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        452: ("f6b9602dc7ec", ""),   # #if WITH_EDITORONLY_DATA
+        461: ("fb17e405c8cb", ""),   # #endif // WITH_EDITORONLY_DATA
+        497: ("f6b9602dc7ec", "#if WITH_METADATA"),   # #if WITH_EDITORONLY_DATA
+        498: ("68578d26c6fc", (505,)),   # #if WITH_METADATA
+        499: ("91f062e42b6c", (506,)),   # const UE4CodeGen_Private::FMetaDataPairParam Z_Construct_UScriptStruct
+        500: ("e4cc1fab1c1b", (507,)),   # { "ModuleRelativePath", "Classes/Materials/MaterialInstance.h" },
+        501: ("479fc7c06b96", "#endif"),   # };
+        502: ("236b2c747eac", "\tconst UE4CodeGen_Private::FNamePropertyParams Z_Construct_UScriptStruct_FScalarParameterValue_Statics::NewProp_ParameterName = { UE4CodeGen_Private::EPropertyClass::Name, \"ParameterName\", RF_Public|RF_Transient|RF_MarkAsNative, (EPropertyFlags)0x0010000020000000, 1, nullptr, STRUCT_OFFSET(FScalarParameterValue, ParameterName_DEPRECATED), METADATA_PARAMS(Z_Construct_UScriptStruct_FScalarParameterValue_Statics::NewProp_ParameterName_MetaData, ARRAY_COUNT(Z_Construct_UScriptStruct_FScalarParameterValue_Statics::NewProp_ParameterName_MetaData)) };"),   # #endif
+        503: ("5e6e312f82aa", "#if WITH_EDITORONLY_DATA"),   # const UE4CodeGen_Private::FStructPropertyParams Z_Construct_UScriptStr
+        504: ("68578d26c6fc", "#if WITH_METADATA"),   # #if WITH_METADATA
+        505: ("0207511a9068", (499,)),   # const UE4CodeGen_Private::FMetaDataPairParam Z_Construct_UScriptStruct
+        506: ("e4cc1fab1c1b", (500,)),   # { "ModuleRelativePath", "Classes/Materials/MaterialInstance.h" },
+        507: ("479fc7c06b96", (501,)),   # };
+        508: ("236b2c747eac", "#endif"),   # #endif
+        509: ("c731cf3694da", (503,)),   # const UE4CodeGen_Private::FNamePropertyParams Z_Construct_UScriptStruc
+        515: ("f6b9602dc7ec", (517,)),   # #if WITH_EDITORONLY_DATA
+        516: ("2d397907792f", "#if WITH_EDITORONLY_DATA"),   # (const UE4CodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptSt
+        517: ("0c5cab7443da", (516,)),   # (const UE4CodeGen_Private::FPropertyParamsBase*)&Z_Construct_UScriptSt
+    },
+    # 4.19's vtables (ENGINE_DIFFERENCES #67-#70). UOnlineEngineInterface's (0x037FD428, 114 slots, ours
+    # 116): after GetDefaultOnlineSubsystemName (slot 76, NAME_None) come the two shared-pointer getters
+    # (0x00621EB0, slots 77 and 78) and GetPlayerNickname (0x02134C30, "INVALID"): no
+    # GetReplicationHashForSubsystem or GetSubsystemFromReplicationHash (4.20's net id type hashes).
+    # OnlineSubsystemUtils, which overrides them, is not built.
+    "Runtime/Engine/Public/Net/OnlineEngineInterface.h": {
+        78: ("af01d22d4a7b", NONVIRTUAL),   # virtual uint8 GetReplicationHashForSubsystem(FName InSubsystemName) co
+        87: ("c4db42cdb7af", NONVIRTUAL),   # virtual FName GetSubsystemFromReplicationHash(uint8 InHash) const { re
+    },
+    # UInstancedStaticMeshComponent's (0x037BA090): AddInstance (slot 275, 0x02043CD0) is followed by
+    # UpdateInstanceTransform, RemoveInstance and ClearInstances, then GetInstancesOverlappingSphere at
+    # 279 (ours 280): no PreAllocateInstancesMemory. The hierarchical and foliage components follow.
+    "Runtime/Engine/Classes/Components/InstancedStaticMeshComponent.h": {
+        156: ("d767b859c618", NONVIRTUAL),   # virtual void PreAllocateInstancesMemory(int32 AddedInstanceCount);
+    },
+    "Runtime/Engine/Classes/Components/HierarchicalInstancedStaticMeshComponent.h": {
+        214: ("72eca9d73dfd", NONVIRTUAL),   # virtual void PreAllocateInstancesMemory(int32 AddedInstanceCount) over
+    },
+    # UNavFilter_AIControllerDefault's (0x036E7920, 73 or 74 slots, ours 73): slot 71 is the folded empty
+    # body and 72 (0x01D97DB0) the three-argument InitializeFilter (it walks Areas with Filter in r9);
+    # GetSimpleFilterForAgent is 73 (ours 72). 4.19 keeps the deprecated two-argument overload, empty.
+    # MSVC lays overloads out in reverse order of declaration, so it is declared after the other.
+    "Runtime/NavigationSystem/Public/NavFilters/NavigationQueryFilter.h": {
+        155: ("da39a3ee5e6b", "\tvirtual void InitializeFilter(const ANavigationData& NavData, FNavigationQueryFilter& Filter) const {}"),   # 
+    },
+    # UWidgetAnimation's (0x0367D208, 81 slots, ours 84): LocateBoundObjects (73) is followed by
+    # GetMovieScene (74, 0x01BA93F0, returns the member at 0x3C8), GetParentObject (75), the false
+    # AllowsSpawnableObjects, UnbindPossessableObjects, the null MakeSpawnableTemplateFromInstance, the
+    # false CanRebindPossessable and the true CanAnimateObject (80), its last: UMovieSceneSequence has
+    # no GatherExpiredObjects, CreatePossessable or CreateSpawnable. ULevelSequence's overrides follow.
+    "Runtime/MovieScene/Public/MovieSceneSequence.h": {
+        90: ("5312bfa9fe84", NONVIRTUAL),   # virtual void GatherExpiredObjects(const FMovieSceneObjectCache& InObje
+        153: ("3211ef18a899", NONVIRTUAL),   # virtual FGuid CreatePossessable(UObject* ObjectToPossess) { return FGu
+        158: ("f07a07928b7b", NONVIRTUAL),   # virtual FGuid CreateSpawnable(UObject* ObjectToSpawn) { return FGuid()
+    },
+    "Runtime/LevelSequence/Public/LevelSequence.h": {
+        44: ("d4938ca6364d", NONVIRTUAL),   # virtual void GatherExpiredObjects(const FMovieSceneObjectCache& InObje
+        59: ("335e672e9f56", NONVIRTUAL),   # virtual FGuid CreatePossessable(UObject* ObjectToPossess) override;
+        60: ("079ece4f371e", NONVIRTUAL),   # virtual FGuid CreateSpawnable(UObject* ObjectToSpawn) override;
+    },
+    # 4.19's media player (ENGINE_DIFFERENCES #71-#73). FMediaPlayerFacade's constructor (0x025CF080)
+    # stores three vtables, zeroes DesiredPlayerName (0x18) and the five sample sinks (0x20-0x6F), stores
+    # the new FMediaSampleCache (0x178 bytes) at 0x70, initializes CriticalSection at 0x78 (spin count
+    # 4000), zeroes CurrentUrl (0xA0) and LastRate (0xB0), builds MediaEvent (0xC0, compaction threshold
+    # at 0x120), zeroes Player (0x130) and PlayerGuid (0x140) and builds QueuedEvents at 0x150: 0x160
+    # bytes, ours 0x180. No TimeDelay, BlockOnTime or NextVideoSampleTime. Its GetTime (0x025D1A00)
+    # returns the player's time unchanged, TickFetch (0x025D3AC0) processes the caption, subtitle and
+    # video samples once (no block on fetch), and ProcessVideoSamples (0x025D2CD0) has
+    # ProcessSubtitleSamples' form and size (0x175 bytes). TickFetch calls IMediaPlayer::TickFetch at
+    # +0x78 and TickInput (0x025D3CB0) TickInput at +0x80, ours +0x80 and +0x88: IMediaPlayer has no
+    # SetNativeVolume. UMediaPlayer's reflection (Z_Construct_UClass_UMediaPlayer 0x025DE900) lists 62
+    # functions, without GetTimeDelay, SetTimeDelay, SetBlockOnTime or SetNativeVolume, and no TimeDelay:
+    # HorizontalFieldOfView at 0xD4 (ours 0xE0), PlayerGuid at 0x170 (ours 0x180).
+    "Runtime/Media/Public/IMediaPlayer.h": {
+        212: ("1cc10dfd3fd3", NONVIRTUAL),   # virtual bool SetNativeVolume(float Volume)
+    },
+    "Runtime/MediaUtils/Public/MediaPlayerFacade.h": {
+        59: ("a77f21b3fdaa", ""),   # FTimespan TimeDelay;
+        531: ("2458295d816f", ""),   # void SetBlockOnTime(const FTimespan& Time);
+        574: ("8da8d3ffdcf4", ""),   # bool SetNativeVolume(float Volume);
+        662: ("b8cfec5f9625", ""),   # bool BlockOnFetch() const;
+        751: ("ed173bf60e65", ""),   # FTimespan BlockOnTime;
+        769: ("608907f73f7e", ""),   # FTimespan NextVideoSampleTime;
+    },
+    "Runtime/MediaUtils/Private/MediaPlayerFacade.cpp": {
+        70: ("17334db72787", "\t: Cache(new FMediaSampleCache)"),   # : TimeDelay(FTimespan::Zero())
+        71: ("f9e6ea0cbeb9", "\t, LastRate(0.0f)"),   # , BlockOnTime(FTimespan::MinValue())
+        72: ("d29be85fb1f1", ""),   # , Cache(new FMediaSampleCache)
+        73: ("69fd040e810c", ""),   # , LastRate(0.0f)
+        74: ("a1bb2d6187dd", ""),   # , NextVideoSampleTime(FTimespan::MinValue())
+        191: ("27c823398b95", ""),   # BlockOnTime = FTimespan::MinValue();
+        291: ("638353c84f18", "\treturn Player.IsValid() ? Player->GetControls().GetTime() : FTimespan::Zero();"),   # if (!Player.IsValid())
+        292: ("ffebbb4e6ebe", Blank(301)),   # { .. return Result;
+        524: ("beac0399552b", Blank(527)),   # void FMediaPlayerFacade::SetBlockOnTime(const FTim .. }
+        564: ("7992d33acd39", Blank(572)),   # bool FMediaPlayerFacade::SetNativeVolume(float Vol .. }
+        609: ("0e553e6fccc7", Blank(645)),   # bool FMediaPlayerFacade::BlockOnFetch() const .. }
+        665: ("637c82366a49", ""),   # NextVideoSampleTime = FTimespan::MinValue();
+        928: ("c86daa0da77a", "\tProcessCaptionSamples(Samples, TimeRange);"),   # bool Blocked = false;
+        929: ("761f5e37486b", "\tProcessSubtitleSamples(Samples, TimeRange);"),   # FDateTime BlockedTime;
+        930: ("da39a3ee5e6b", "\tProcessVideoSamples(Samples, TimeRange);"),   # 
+        931: ("ee44a5fe61ca", Blank(964)),   # while (true) .. }
+        1112: ("f3426f66f7d6", "\t\tif (Sample.IsValid() && !VideoSampleSinks.Enqueue(Sample.ToSharedRef(), FMediaPlayerQueueDepths::MaxVideoSinkDepth))"),   # if (!Sample.IsValid())
+        1114: ("8adf98dba67d", "\t\t\t#if MEDIAPLAYERFACADE_TRACE_SINKOVERFLOWS"),   # continue;
+        1115: ("c2b7df6201fd", "\t\t\t\tUE_LOG(LogMediaUtils, VeryVerbose, TEXT(\"PlayerFacade %p: Video sample sink overflow\"), this);"),   # }
+        1116: ("da39a3ee5e6b", "\t\t\t#endif"),   # 
+        1117: ("cd833a86ab84", "\t\t}"),   # UE_LOG(LogMediaUtils, VeryVerbose, TEXT("PlayerFacade %p: Fetched vide
+        1118: ("db60b082f996", Blank(1132)),   #  .. }
+    },
+    "Runtime/MediaAssets/Public/MediaPlayer.h": {
+        65: ("da39a3ee5e6b", "#undef Engine_Source_Runtime_MediaAssets_Public_MediaPlayer_h_74_PRIVATE_PROPERTY_OFFSET"),   # 
+        66: ("da39a3ee5e6b", "#define Engine_Source_Runtime_MediaAssets_Public_MediaPlayer_h_74_PRIVATE_PROPERTY_OFFSET FORCEINLINE static uint32 __PPO__Playlist() { return STRUCT_OFFSET(UMediaPlayer, Playlist); } FORCEINLINE static uint32 __PPO__PlaylistIndex() { return STRUCT_OFFSET(UMediaPlayer, PlaylistIndex); } FORCEINLINE static uint32 __PPO__HorizontalFieldOfView() { return STRUCT_OFFSET(UMediaPlayer, HorizontalFieldOfView); } FORCEINLINE static uint32 __PPO__VerticalFieldOfView() { return STRUCT_OFFSET(UMediaPlayer, VerticalFieldOfView); } FORCEINLINE static uint32 __PPO__ViewRotation() { return STRUCT_OFFSET(UMediaPlayer, ViewRotation); } FORCEINLINE static uint32 __PPO__PlayerGuid() { return STRUCT_OFFSET(UMediaPlayer, PlayerGuid); }"),   # 
+        1032: ("0d59b5b86a7a", ""),   # UPROPERTY(BlueprintReadOnly, Category=Playback)
+        1033: ("a77f21b3fdaa", ""),   # FTimespan TimeDelay;
+    },
+    "Runtime/MediaAssets/Private/Assets/MediaPlayer.cpp": {
+        38: ("55d4cc44f7ea", ""),   # , TimeDelay(FTimespan::Zero())
+        288: ("0ec9d2f04648", Blank(291)),   # FTimespan UMediaPlayer::GetTimeDelay() const .. }
+        543: ("e54f74c2a22e", Blank(547)),   # void UMediaPlayer::SetBlockOnTime(const FTimespan& .. }
+        574: ("98666fb7901f", Blank(577)),   # bool UMediaPlayer::SetNativeVolume(float Volume) .. }
+        607: ("49964c9ddd97", Blank(611)),   # void UMediaPlayer::SetTimeDelay(FTimespan InTimeDe .. }
+        781: ("00c6349bcf67", ""),   # PlayerFacade->TimeDelay = TimeDelay;
+    },
+    GENERATED + "Build/Win64/UE4/Inc/MediaAssets/MediaPlayer.gen.cpp": {
+        48: ("7a76605d8635", ""),   # MEDIAASSETS_API UFunction* Z_Construct_UFunction_UMediaPlayer_GetTimeD
+        83: ("9440fc36944d", ""),   # MEDIAASSETS_API UFunction* Z_Construct_UFunction_UMediaPlayer_SetBlock
+        86: ("f7080c9df329", ""),   # MEDIAASSETS_API UFunction* Z_Construct_UFunction_UMediaPlayer_SetNativ
+        88: ("43b91fe2eab1", ""),   # MEDIAASSETS_API UFunction* Z_Construct_UFunction_UMediaPlayer_SetTimeD
+        271: ("6005d4523b45", ""),   # { "GetTimeDelay", &UMediaPlayer::execGetTimeDelay },
+        304: ("5b8ea1af5919", ""),   # { "SetBlockOnTime", &UMediaPlayer::execSetBlockOnTime },
+        307: ("9315e6d1fc8d", ""),   # { "SetNativeVolume", &UMediaPlayer::execSetNativeVolume },
+        309: ("c85b04613929", ""),   # { "SetTimeDelay", &UMediaPlayer::execSetTimeDelay },
+        1094: ("8ad71cfa0393", Blank(1127)),   # struct Z_Construct_UFunction_UMediaPlayer_GetTimeD .. }
+        2477: ("c6f4b65752bb", Blank(2518)),   # struct Z_Construct_UFunction_UMediaPlayer_SetBlock .. }
+        2601: ("5291ec0d4a15", Blank(2643)),   # struct Z_Construct_UFunction_UMediaPlayer_SetNativ .. }
+        2687: ("bd76cef498f5", Blank(2720)),   # struct Z_Construct_UFunction_UMediaPlayer_SetTimeD .. }
+        3106: ("8d4256b5410c", Blank(3109)),   # #if WITH_METADATA .. static const UE4CodeGen_Privat
+        3213: ("249dc8bdf8a7", ""),   # { &Z_Construct_UFunction_UMediaPlayer_GetTimeDelay, "GetTimeDelay" }, 
+        3246: ("7b90590f266e", ""),   # { &Z_Construct_UFunction_UMediaPlayer_SetBlockOnTime, "SetBlockOnTime"
+        3249: ("650a4817f954", ""),   # { &Z_Construct_UFunction_UMediaPlayer_SetNativeVolume, "SetNativeVolum
+        3251: ("fe6c1b38cb7d", ""),   # { &Z_Construct_UFunction_UMediaPlayer_SetTimeDelay, "SetTimeDelay" }, 
+        3314: ("105a8888a4c8", Blank(3321)),   # #if WITH_METADATA .. const UE4CodeGen_Private::FStr
+        3482: ("ca1415e6e5d7", ""),   # (const UE4CodeGen_Private::FPropertyParamsBase*)&Z_Construct_UClass_UM
     },
 }
 

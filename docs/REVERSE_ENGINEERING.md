@@ -3195,6 +3195,158 @@ function fewer.
 - The engine share (`module_split.py`): 40,828 of 87,413 functions (46.71 %), 40,730 of 87,414
   before.
 
+### Twenty-seventh batch: 4.19's media player, material parameter values and four vtables (2026-12-12)
+
+**Choosing it.** After batch 26, `vtable_shifts.py` still found 8 classes with shifted slots. The
+new near-miss survey (3,533 displacement-only near misses) was led by `FAudioDevice` (49), whose
+members move by `0x8`, `0x10`, `0x18` and `0x30` at several points, and by `FMediaPlayerFacade`
+(45) and `UMediaPlayer` (32), which each move by one amount after one point. This batch takes the
+media player, the material parameter value structs measured in the twenty-sixth batch (#66), and
+four groups of shifted vtables whose missing slots the reference's bodies identify. `FAudioDevice`,
+and the vtables of `UCheatManager` and `ARecastNavMesh`, whose slots do not line up cleanly, are
+left.
+
+**Measuring it** (ENGINE_DIFFERENCES #66–#73):
+- **The parameter values.** The reference's struct records give `ParameterName` at 0 with the
+  deprecated flag (`0x20000000`) and no editor-only flag, `ParameterInfo` at 8 and the value at
+  `0x18`. UHT strips `_DEPRECATED` from a property's name and sets that flag, so this is 4.20's
+  `ParameterName_DEPRECATED` compiled in shipping. `UMaterialInstance::GetScalarParameterValue`
+  (`0x020EAE40`) steps through `ScalarParameterValues` `0x30` bytes at a time and reads the value
+  at `+0x18`; ours step `0x28` and read `+0x10`.
+- **`UOnlineEngineInterface`.** Its vtable (`0x037FD428`) has 114 slots (ours 116). After
+  `GetDefaultOnlineSubsystemName` (slot 76) come the two shared-pointer getters (slots 77 and 78,
+  one body that zeroes 16 bytes) and `GetPlayerNickname`, which returns `"INVALID"`: 4.20's
+  `GetReplicationHashForSubsystem` and `GetSubsystemFromReplicationHash` are absent.
+- **The instanced static mesh components.** `AddInstance` (slot 275) is followed by
+  `UpdateInstanceTransform`, `RemoveInstance` and `ClearInstances`, then
+  `GetInstancesOverlappingSphere` at 279 (ours 280): 4.20's `PreAllocateInstancesMemory` is
+  absent.
+- **The navigation filter.** In `UNavFilter_AIControllerDefault`'s vtable, slot 71 is the folded
+  empty body and slot 72 the three-argument `InitializeFilter` (it walks `Areas` with `Filter` in
+  `r9`). 4.19 keeps the deprecated two-argument overload, empty. MSVC lays overloads out in reverse
+  order of declaration, so it is declared after the other.
+- **`UMovieSceneSequence`.** `UWidgetAnimation`'s vtable has 81 slots (ours 84). After
+  `LocateBoundObjects` come `GetMovieScene` (slot 74, the member at `0x3C8`), `GetParentObject`,
+  `AllowsSpawnableObjects`, `UnbindPossessableObjects`, `MakeSpawnableTemplateFromInstance`,
+  `CanRebindPossessable` and `CanAnimateObject`, the last. 4.20's `GatherExpiredObjects`,
+  `CreatePossessable` and `CreateSpawnable` are absent.
+- **`FMediaPlayerFacade`.** Its constructor (`0x025CF080`, in name order before
+  `FMediaSampleCache`'s) stores three vtables, then:
+  - zeroes `DesiredPlayerName` at `0x18` and the five sample sinks at `0x20`–`0x6F`: no
+    `TimeDelay`;
+  - stores a new `FMediaSampleCache` (`0x178` bytes) at `0x70`: no `BlockOnTime`;
+  - initializes `CriticalSection` at `0x78`, then zeroes `CurrentUrl` (`0xA0`) and `LastRate`
+    (`0xB0`) and builds `MediaEvent` at `0xC0`;
+  - zeroes `Player` at `0x130` (no `NextVideoSampleTime`) and `PlayerGuid` at `0x140`, and builds
+    `QueuedEvents` at `0x150`.
+
+  The class is `0x160` bytes, ours `0x180`. Its code is 4.19's, without the three members:
+  `GetTime` (`0x025D1A00`) returns the player's time without subtracting a delay; `TickFetch`
+  (`0x025D3AC0`) processes the caption, subtitle and video samples once, with no block on fetch;
+  and `ProcessVideoSamples` (`0x025D2CD0`) has `ProcessSubtitleSamples`' form and size (`0x175`
+  bytes), without 4.20's log or next sample time.
+- **`IMediaPlayer`.** `TickFetch` calls the player's `TickFetch` at `+0x78` and `TickInput` its
+  `TickInput` at `+0x80`; ours `+0x80` and `+0x88`. 4.20's `SetNativeVolume` is absent.
+- **`UMediaPlayer`.** Its reflection lists 62 functions (ours 66), without `GetTimeDelay`,
+  `SetTimeDelay`, `SetBlockOnTime` and `SetNativeVolume`, and no `TimeDelay` property:
+  `HorizontalFieldOfView` is at `0xD4` (ours `0xE0`) and `PlayerGuid` at `0x170` (ours `0x180`).
+  Without `TimeDelay`, our layout gives those offsets.
+
+**Modelled** (`tools/engine/layout.py`):
+- the four parameter value structs with `ParameterName_DEPRECATED` in shipping, and its
+  generated records without the editor-only flag (`FScalarParameterValue`'s `AtlasData` stays
+  editor-only; its records move after `ParameterName`'s);
+- `UOnlineEngineInterface`'s two hash functions, `PreAllocateInstancesMemory` (with the
+  hierarchical component's override) and `UMovieSceneSequence`'s three functions (with
+  `ULevelSequence`'s overrides) non-virtual;
+- the empty two-argument `InitializeFilter`;
+- `IMediaPlayer::SetNativeVolume` non-virtual;
+- `FMediaPlayerFacade` without `TimeDelay`, `BlockOnTime` and `NextVideoSampleTime`, without
+  `BlockOnFetch`, `SetBlockOnTime` and `SetNativeVolume`, and with 4.19's constructor, `Close`,
+  `FlushSinks`, `GetTime`, `TickFetch` and `ProcessVideoSamples`;
+- `UMediaPlayer` without `TimeDelay` and the four functions: their definitions, their records
+  (creators, native table, function list, property) and the uses in its constructor and media
+  event handler. Its private property offset macro is redefined without `TimeDelay`, as in the
+  twenty-sixth batch.
+
+**Measured, not modelled.**
+- The callers of the removed virtuals stay 4.20's (`FUniqueNetIdRepl`'s serialization,
+  `FMovieSceneObjectCache`'s expired-object pass and the foliage's preallocation).
+  `OnlineSubsystemUtils`, which overrides the hash functions, is not built.
+- `FMediaPlayerFacade::TickFetch` (`0x025D3AC0`) reads the time with
+  `Player->GetControls().GetTime()` and no second validity check. Ours calls `GetTime()`, whose
+  inlined check makes the frame `0x10` bytes larger and the body 10 bytes longer, and it is not
+  placed.
+- The reference has no font value instance of `CompareValueArraysByExpressionGUID` or of its
+  sorts. The only caller of the scalar, vector and texture instances (`0x00A138C0`) lies among
+  Fortnite building-actor code. It compares three arrays at `+0x78`, `+0x88` and `+0x98` of
+  `0xB0`-byte records. 4.20's `UMaterialInstance::Equivalent`, which also compares font values,
+  has no placement, and our font value instances stay unplaced.
+
+**Corrections and rotated names.** 6 exact addresses changed name, and none was lost:
+- `0x01EC1B20`, placed as `UCheatManager::DumpPartyState`, is `DumpChatState`. Each of the four
+  online dump commands calls one `UOnlineEngineInterface` virtual through
+  `UOnlineEngineInterface::Get()`, and with 4.20's two extra slots our `DumpPartyState` compiled
+  to the bytes of the reference's `DumpChatState`. With the vtable fixed:
+  - `DumpChatState` (`0x01EC1B20`), `DumpOnlineSessionState` (`0x01EC1B70`) and `DumpPartyState`
+    (`0x01EC1BC0`) are exact;
+  - `DumpVoiceMutingState` (`0x01EC1C10`) is relocation-equivalent.
+- The heap and intro sorts at `0x00A06760` and `0x00A07360` had been placed as the font value
+  instances; they are the scalar value instances. Those at `0x00A06A70` and `0x00A07780` had been
+  placed as the vector value instances; they are the texture value instances. The sorts compare
+  `ExpressionGUID`, so their bodies depend only on the element size and the GUID's offset:
+  - with 4.20's layouts our font values had the fork's scalar values' size and offset (`0x30`
+    bytes, `+0x1C`);
+  - our vector values had the fork's texture values' (`0x30` bytes, `+0x20`).
+
+  The vector value instances are newly exact at `0x00A06D80` and `0x00A07BA0` (stride `0x38`).
+- A folded lambda destructor in `MediaPlayerFacade.cpp` (`0x00AD1E60`) is now under another
+  lambda's name, of the same body: editing the file changed our lambdas' names.
+
+**Results.**
+- 60,903 exact (60,748 before): 155 more and none fewer. 136 were not placed before; 19 were
+  relocation-equivalent.
+- **The 155:**
+  - MediaAssets 45: `UMediaPlayer` 42 (20 functions, their 21 exec thunks and the destructor),
+    two deleting destructors and `FMediaAssetsModule::Exec`;
+  - MediaUtils 43, all `FMediaPlayerFacade`: the constructor, `GetTime`, `TickInput`, `Open`,
+    `Close`, the caption, subtitle and audio sample passes, and the player's getters and
+    setters;
+  - Engine 66:
+    - 40 from the parameter values: the three comparisons and two sorts (above),
+      `UMaterialInstance`'s scalar and vector getters and internal setters,
+      `UMaterialInstanceDynamic`'s setters and interpolation, `UMaterialInstanceConstant`'s
+      K2 getters with their exec thunks, and the render-thread parameter commands
+      (`GameThread_GetScalarParameterValue`, ...);
+    - 23 from `UOnlineEngineInterface`: `AGameSession` 6, `UKismetSystemLibrary` 6 (`IsLoggedIn`
+      and the platform achievements and leaderboard screens, with their exec thunks),
+      `APlayerController` 3, `APlayerState` 2, `FPlayerMuteList` 2, `UCheatManager` 2,
+      `AGameModeBase::InitGame` and `UGameInstance::ClientTravelToSession`;
+    - `UInstancedStaticMeshComponent::execGetInstancesOverlappingBox`;
+    - 2 relocation-equivalent before, whose data neighbours are now observed: a deleting
+      destructor (`0x01FC2940`) and `TGlobalResource<FGlobalDynamicMeshIndexPool>`'s
+      destructor;
+  - AIModule 1: `INavLinkHostInterface::GetNavigationLinksClasses`, relocation-equivalent
+    before.
+- 30 more functions are placed as relocation-equivalent:
+  - `FMediaPlayerFacade` 8 (`ProcessVideoSamples`, `FlushSinks`, the destructor, ...);
+  - `UMaterialInstance` 6, `UMaterialInstanceDynamic` 5 and `UMediaPlayer` 3;
+  - one each in `UCheatManager`, `AGameSession`, MovieSceneTracks and UMG;
+  - four free functions and container instances.
+- `map.py` places 34,457 engine functions (34,291 before). Functions whose masked bytes match
+  exactly one reference function rose from 16,342 to 16,412 in the Engine module, from 195 to
+  217 in MediaAssets and from 122 to 173 in MediaUtils.
+- `vtable_shifts.py`: of 1,438 classes, 2 still have shifted slots (8 before), `UCheatManager`
+  and `ARecastNavMesh`. `UOnlineEngineInterface`, the three instanced static mesh components,
+  `UNavFilter_AIControllerDefault` and `UWidgetAnimation` line up.
+- The engine share (`module_split.py`): 40,983 of 87,462 functions (46.86 %), 40,828 of 87,413
+  before. 49 functions moved from game to engine:
+  - the five newly placed comparisons and sorts are classed by their module;
+  - with them as anchors, 44 unplaced functions around them follow ("Engine and game shares",
+    "Limits").
+
+  With the twenty-sixth batch's regions, the share would be 40,983 of 87,418 (46.88 %).
+
 ## Engine and game shares (`tools/analysis/module_split.py`, 2026-12-08)
 
 The progress denominator mixes engine code, game code and prebuilt libraries. `module_split.py`
@@ -3244,25 +3396,32 @@ SubtitlesWidgets, TencentTSS, UACCommon and Vivox.
   identical to a library's) still place a few anchors among the libraries; without the density
   rule the libraries would start at `0x029885C0`.
 
-**Results** (after the twenty-sixth batch):
+**Results** (after the twenty-seventh batch):
 
 | Group | Functions | Exact | % | Relocation-equivalent | Partial | Not placed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| engine | 87,413 | 40,828 | 46.71 | 10,998 | 292 | 35,295 |
-| game | 51,884 | 19,918 | 38.39 | 304 | 1 | 31,661 |
+| engine | 87,462 | 40,983 | 46.86 | 11,009 | 292 | 35,178 |
+| game | 51,835 | 19,918 | 38.43 | 304 | 1 | 31,612 |
 | third-party | 13,622 | 0 | 0.00 | 0 | 0 | 13,622 |
 | eh-tail | 4,800 | 2 | 0.04 | 0 | 0 | 4,798 |
-| all | 157,719 | 60,748 | 38.52 | 11,302 | 293 | 85,376 |
+| all | 157,719 | 60,903 | 38.61 | 11,313 | 293 | 85,210 |
 
-1,221 functions lie between anchors of different groups: 682 were classed engine and 539 game.
-The engine share is the one to quote for engine code that is not part of the game: 40,828 of
-87,413 functions (46.71 %). After the twenty-fifth batch it was 40,730 of 87,414 (46.59 %), after
-the twenty-fourth 40,603 (46.45 %), after the twenty-third 40,389 of 87,412 (46.21 %), and before
+1,230 functions lie between anchors of different groups: 690 were classed engine and 540 game.
+The engine share is the one to quote for engine code that is not part of the game: 40,983 of
+87,462 functions (46.86 %). After the twenty-sixth batch it was 40,828 of 87,413 (46.71 %), after
+the twenty-fifth 40,730 of 87,414 (46.59 %), after the twenty-fourth 40,603 (46.45 %), after the twenty-third 40,389 of 87,412 (46.21 %), and before
 it 39,715 of 87,450 (45.41 %).
 
 **Limits.**
 - The split is by region, not by symbol: an engine inline or template copy that `map.py` has not
   placed and that lies in a game object is counted as game, and the reverse.
+- Placed template copies are anchors (weight 1). Where game code has few anchors, a run of them
+  can outvote it. After the twenty-seventh batch, five newly placed engine template copies at
+  `0x00A02530`–`0x00A07BA0` (parameter value comparisons and sorts) turned 44 unplaced functions
+  around them from game to engine. The copies' only caller (`0x00A138C0`) lies among Fortnite
+  building-actor code, so the 44 are most likely game code. Leaving all template copies out of
+  the anchors would move 1,666 functions from engine to game. That rule is not adopted without
+  evidence that it is better elsewhere.
 - The eh-tail is not split by module, though its destructors are in module order.
 - Third-party code is counted apart even where the engine ships it (`Engine/Source/ThirdParty`):
   none of it is compiled from the tree.

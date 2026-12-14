@@ -10,18 +10,18 @@
  },
  "groups": {
   "engine": {
-   "functions": 87413,
-   "exact": 40828,
-   "relocation-equivalent": 10998,
+   "functions": 87462,
+   "exact": 40983,
+   "relocation-equivalent": 11009,
    "partial": 292,
-   "unplaced": 35295
+   "unplaced": 35178
   },
   "game": {
-   "functions": 51884,
+   "functions": 51835,
    "exact": 19918,
    "relocation-equivalent": 304,
    "partial": 1,
-   "unplaced": 31661
+   "unplaced": 31612
   },
   "third-party": {
    "functions": 13622,
@@ -39,7 +39,7 @@
   }
  },
  "boundary_functions": {
-  "classed_engine": 682,
-  "classed_game": 539
+  "classed_engine": 690,
+  "classed_game": 540
  }
 }
